@@ -557,11 +557,25 @@ body.dragging{cursor:grabbing;user-select:none}
 @media(max-height:640px){.gbadge{display:none!important}}
 .revs{margin-top:clamp(70px,10vw,120px)}.revs[hidden],#revList[hidden]{display:none}
 .revsum{color:var(--mute);margin:8px 0 0}
-.revtrack{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;scrollbar-width:none}
-.revtrack::-webkit-scrollbar{display:none}
-.rev{flex:0 0 min(84%,380px);scroll-snap-align:center;margin:0;padding:22px;border:1px solid var(--line);border-radius:22px;background:rgba(20,20,20,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:grid;gap:10px;align-content:start}
-.rev blockquote{margin:0;font:italic 400 19px/1.45 "Cormorant Garamond",serif;color:#e8e8e8}
-.rev figcaption{color:var(--mute);font-size:13.5px}
+.revtrack{display:grid;gap:0;max-width:600px;margin:0 auto;padding:6px 0 18px}
+.rp{display:grid;grid-template-rows:1fr;transition:grid-template-rows .6s cubic-bezier(.2,.8,.2,1),opacity .5s,transform .6s cubic-bezier(.34,1.56,.64,1)}
+.rp>.rpc{overflow:hidden;min-height:0}
+.rp.pre{grid-template-rows:0fr;opacity:0;transform:translateY(-14px) scale(.92)}
+.rp.out{grid-template-rows:0fr;opacity:0;transform:scale(.94)}
+.rpc{margin:0 0 12px;display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1px solid var(--line);border-radius:20px;background:rgba(22,22,22,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.rp.pre .rpc,.rp.out .rpc{margin-bottom:0;padding-top:0;padding-bottom:0;border-width:0}
+.rpc{transition:margin .6s,padding .6s,border-width .6s}
+.rpa{flex:0 0 40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#0a0a0a;font:500 17px Jost,sans-serif}
+.rpb{min-width:0;display:grid;gap:5px}
+.rph{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.rph b{font-weight:500;color:#fff;font-size:15px}
+.rpc blockquote{margin:0;font:italic 400 18px/1.4 "Cormorant Garamond",serif;color:#e8e8e8;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.rpc figcaption{color:var(--mute);font-size:12px;letter-spacing:.04em}
+.revtrack .rp{opacity:0;transform:translateY(26px) scale(.9)}
+.revtrack.on .rp{opacity:1;transform:none}
+.revtrack.on .rp:nth-child(2){transition-delay:.18s}.revtrack.on .rp:nth-child(3){transition-delay:.36s}
+.revtrack.on .rp.pre{opacity:0;transform:translateY(-14px) scale(.92);transition-delay:0s}
+.revtrack.on .rp.out{opacity:0;transform:scale(.94);transition-delay:0s}
+@media (prefers-reduced-motion:reduce){.rp,.rpc{transition:none}.revtrack .rp{opacity:1;transform:none}}
 .revs .more{gap:10px;flex-wrap:wrap}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
 .seg button{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--mute);font:400 14px Jost,sans-serif;cursor:pointer;transition:all .3s}
@@ -960,7 +974,7 @@ html.js .rv.on{opacity:1;transform:none}
 <script>
 {
 document.documentElement.classList.add('js');
-const BUILD='1795895232';
+const BUILD='1795896063';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PAYPAL='FeffysLinienwerk',OWNER='FeffysLinienwerk',REPO='FeffysLinienwerk.github.io',BR='main';
@@ -1058,7 +1072,7 @@ function applySettings(){
  const gr=String(S.gRating||'').trim(),gc=String(S.gCount||'').trim(),rv=(Array.isArray(S.gReviews)?S.gReviews:[]).filter(x=>x&&x.x);
  $('#gBadge').hidden=!gr;$('#gBadgeTxt').textContent=gr?`${gr} · ${gc?gc+' ':''}Google-Bewertungen`:'';
  $('#revSum').textContent=gr?`${gr} von 5 Sternen${gc?' · '+gc+' Bewertungen':''} auf Google`:'';
- $('#revList').innerHTML=rv.map(x=>`<figure class="rev"><span class="stars" aria-label="5 Sterne">★★★★★</span><blockquote>${esc(x.x)}</blockquote><figcaption>${esc(x.n||'Google-Bewertung')}</figcaption></figure>`).join('');
+ revPop(rv);
  $('#revList').hidden=!rv.length;$('#revSec').hidden=!(gr||rv.length);
  if($('#worksSec').hidden&&(gr||rv.length))$('#worksSec').hidden=false;
  const dep=`<div class="prices rv on"><div class="pr"><span>Kleines Tattoo</span><small>bis 3 Std.</small><i></i><b>${esc(DEP.klein)} €</b></div><div class="pr"><span>Halbtagessitzung</span><small>ab 3 Std.</small><i></i><b>${esc(DEP.halb)} €</b></div><div class="pr"><span>Größere Projekte</span><small>mehrere Sitzungen</small><i></i><b>individuell</b></div></div>`;
@@ -1363,6 +1377,19 @@ function route(){const v=location.hash.slice(1);const sec=views.includes(v)?v:'s
  if(document.startViewTransition&&!reduce)document.startViewTransition(go);else go();}
 addEventListener('hashchange',route);
 $('#s-tag').min=todayK;
+/* Aufploppende Google-Bewertungen */
+var revT=0,revI=0,revData=[],revVis=false;
+function revCard(x,cls){const n=String(x.n||'Google-Bewertung');const d=document.createElement('div');d.className='rp'+(cls?' '+cls:'');
+ d.innerHTML=`<figure class="rpc"><span class="rpa" aria-hidden="true">${esc(n.trim().charAt(0).toUpperCase()||'G')}</span><div class="rpb"><div class="rph"><b>${esc(n)}</b><span class="stars" aria-label="5 von 5 Sternen">★★★★★</span></div><blockquote>${esc(x.x)}</blockquote><figcaption>Google-Bewertung</figcaption></div></figure>`;return d}
+function revShow(){const st=$('#revList');const max=Math.min(3,revData.length);st.innerHTML='';for(let k=0;k<max;k++){st.appendChild(revCard(revData[(revI+k)%revData.length]))}revI=(revI+max)%Math.max(1,revData.length)}
+function revTick(){const st=$('#revList');if(!revVis||document.hidden||revData.length<=3)return;
+ const nw=revCard(revData[revI],'pre');revI=(revI+1)%revData.length;st.prepend(nw);requestAnimationFrame(()=>requestAnimationFrame(()=>nw.classList.remove('pre')));
+ const all=st.querySelectorAll('.rp:not(.out)');const last=all[all.length-1];if(all.length>3&&last){last.classList.add('out');setTimeout(()=>last.remove(),700)}}
+function revPop(rv){revData=rv;revI=0;clearInterval(revT);const st=$('#revList');if(!rv.length){st.innerHTML='';return}
+ revShow();st.classList.remove('on');
+ if(!window.__revIO){window.__revIO=new IntersectionObserver(es=>es.forEach(e=>{revVis=e.isIntersecting;if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.2});window.__revIO.observe(st)}
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)revT=setInterval(revTick,4200)}
+
 pava();applySettings();route();loadAll();loadTaken();
 /* Neue Version automatisch laden (GitHub speichert die Seite bis zu 10 Min. zwischen) */
 setTimeout(async()=>{try{const h=await fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=h.match(/const BUILD='(\d+)'/);
