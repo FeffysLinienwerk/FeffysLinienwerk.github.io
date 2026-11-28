@@ -107,6 +107,13 @@ window.__WEBDEF={
  styles:[{t:'Filigran',x:'Feine Linien, viel Gefühl'},{t:'Minimalistisch',x:'Reduziert aufs Wesentliche'},{t:'Ausdrucksstark',x:'Motive mit Wirkung'},{t:'Ausgefallen',x:'Deine verrückte Idee'}],
  pflegeTabs:['Vor dem Termin','Nach dem Termin','Während der Heilung'],
  cta:{kick:'Bereit?',head:'Lass uns etwas *Bleibendes* machen.'},
+ care:{
+  general:[{i:'haende',t:'Hände waschen',x:'Wasche dir vor jeder Berührung des Tattoos gründlich die Hände mit Seife.'},{i:'tropfen',t:'Sauber halten',x:'Halte dein Tattoo sauber und trocken. Reinige es 2–3 Mal täglich vorsichtig mit lauwarmem Wasser und einer parfümfreien, milden Seife.'},{i:'tube',t:'Pflegen',x:'Trage nach dem Reinigen eine dünne Schicht der empfohlenen Pflegecreme auf. Ich empfehle Pegasus Pro aus der Apotheke.'},{i:'sonne',t:'Vor Sonne schützen',x:'Schütze dein frisches Tattoo vor direkter Sonneneinstrahlung und besuche keine Solarien. Nach der Heilung immer mit hohem Lichtschutzfaktor eincremen.'},{i:'shirt',t:'Lockere Kleidung',x:'Trage lockere und saubere Kleidung, um Reibung und Irritationen auf dem frischen Tattoo zu vermeiden.'},{i:'wasser',t:'Kein Wasserbad',x:'Verzichte auf Schwimmbäder, Seen, Whirlpools und Saunen, bis dein Tattoo vollständig abgeheilt ist.'}],
+  avoid:[{i:'kratzen',t:'Nicht kratzen, reiben oder knibbeln',x:'Es ist ganz normal, dass das Tattoo nach ein paar Tagen heller wird und eine Silberhaut entsteht. Bitte nicht kratzen, nicht reiben und nicht knibbeln.'},{i:'flasche',t:'Keine parfümierten Produkte',x:'Vermeide Cremes, Lotionen oder Deos mit Duftstoffen auf dem frischen Tattoo.'},{i:'pflaster',t:'Second Skin',x:'Trage den Second Skin nach Anleitung – maximal aber drei Tage. Danach pflegen. Pflegehinweise beachten.'},{i:'hantel',t:'Kein Sport',x:'Vermeide intensiven Sport und starkes Schwitzen in den ersten Tagen, um Reizungen zu vermeiden.'}],
+  heal:'Die Heilungsphase beträgt in der Regel acht Wochen. Die Haut kann schuppen, spannen oder jucken – das ist ganz normal.',
+  help:'Melde dich jederzeit bei mir! Ich bin für dich da.',
+  thanks:'Danke, dass du mir dein Vertrauen schenkst. Viel Freude mit deinem neuen Tattoo!',
+  sheet:'img/website/pflegehinweise.jpg'},
  hero:{kick:'Tattoo Studio · Horn-Bad Meinberg',sub:'No fixed style · nur nach Termin',tag:'fresh ink'},
  marquee:['Filigran','Minimalistisch','Ausdrucksstark','Ausgefallen','No fixed style'],
  quote:'Feel comfortable. Be yourself. Ein Ort zum Ankommen, Wohlfühlen und Ideen schmieden.',
@@ -136,7 +143,7 @@ async function gh(p,o={}){const r=await fetch(p.startsWith('http')?p:API+p,{...o
  if(!r.ok){const e=new Error('GitHub '+r.status);e.status=r.status;throw e}return o.raw?r.text():r.json()}
 async function readJSON(p,def){try{return JSON.parse(await gh('/contents/'+p+'?ref='+BR,{raw:true}))}catch(e){if(e.status===404)return def;throw e}}
 function mergeW(c){c=c&&typeof c==='object'?c:{};const D=clone(window.__WEBDEF),o={...D,...c};o.hero={...D.hero,...(c.hero||{})};
- o.pages={};Object.keys(D.pages).forEach(k=>o.pages[k]={...D.pages[k],...((c.pages||{})[k]||{})});o.cta={...D.cta,...(c.cta||{})};['tiles','styles','pflegeTabs'].forEach(k=>{const v=Array.isArray(c[k])?c[k]:[];o[k]=D[k].map((x,i)=>typeof x==='string'?(v[i]||x):{...x,...(v[i]||{})})});if(!Array.isArray(o.pflege)||o.pflege.length!==3)o.pflege=D.pflege;if(!Array.isArray(o.steps)||o.steps.length!==3)o.steps=D.steps;['faq','studio','marquee'].forEach(k=>{if(!Array.isArray(o[k]))o[k]=D[k]});return o}
+ o.care={...D.care,...(c.care||{})};['general','avoid'].forEach(k=>{if(!Array.isArray(o.care[k]))o.care[k]=clone(D.care[k])});o.pages={};Object.keys(D.pages).forEach(k=>o.pages[k]={...D.pages[k],...((c.pages||{})[k]||{})});o.cta={...D.cta,...(c.cta||{})};['tiles','styles','pflegeTabs'].forEach(k=>{const v=Array.isArray(c[k])?c[k]:[];o[k]=D[k].map((x,i)=>typeof x==='string'?(v[i]||x):{...x,...(v[i]||{})})});if(!Array.isArray(o.pflege)||o.pflege.length!==3)o.pflege=D.pflege;if(!Array.isArray(o.steps)||o.steps.length!==3)o.steps=D.steps;['faq','studio','marquee'].forEach(k=>{if(!Array.isArray(o[k]))o[k]=D[k]});return o}
 const snap=()=>JSON.stringify([W,A,S,[...files.keys()],[...dels]]);
 function dirty(){return snap()!==ORIG}
 function setStatus(){const d=dirty();$('#st').textContent=d?'● Ungespeicherte Änderungen – noch nicht live':'✓ Alles veröffentlicht';$('#st').className='st '+(d?'dirty':'ok');
@@ -147,7 +154,7 @@ let pvT=0;function changed(){setStatus();saveDraft();clearTimeout(pvT);pvT=setTi
 /* Vorschau */
 const PAGE={start:'start',ueber:'ueber',arbeiten:'arbeiten',studio:'ueber',ablauf:'ablauf',pflege:'pflege',faq:'faq',bewertungen:'start',kontakt:'kontakt'};
 let FOCUS='';
-function selFor(k){const p=k.split('.')[0];return({hero:'.hero2',marquee:'.mq',quote:'#qtStart',hsKick:'#hs',hsHead:'#hs',tilesKick:'.tiles',tilesHead:'.tiles',tiles:'.tiles',cta:'.cta',pages:'.pg.a .ph',head:'#aboutHead',about:'#aboutTxt',quote2:'#q2',quote2by:'#q2',styles:'.styles',steps:'.steps',dep:'.prices',priceNote:'.prices',pflege:'#tabs',pflegeTabs:'#tabs',faq:'#faqList',addr:'.pg.a .info',hours:'.pg.a .info',phone:'.pg.a .info',wa:'.pg.a .info',mail:'.pg.a .info',insta:'.pg.a .cta',rev:'#stack',gRating:'#stack',gCount:'#stack'})[p]||''}
+function selFor(k){const p=k.split('.')[0];return({hero:'.hero2',marquee:'.mq',quote:'#qtStart',hsKick:'#hs',hsHead:'#hs',tilesKick:'.tiles',tilesHead:'.tiles',tiles:'.tiles',cta:'.cta',pages:'.pg.a .ph',head:'#aboutHead',about:'#aboutTxt',quote2:'#q2',quote2by:'#q2',styles:'.styles',steps:'.steps',dep:'.prices',priceNote:'.prices',pflege:'#tabs',pflegeTabs:'#tabs',care:'#care',faq:'#faqList',addr:'.pg.a .info',hours:'.pg.a .info',phone:'.pg.a .info',wa:'.pg.a .info',mail:'.pg.a .info',insta:'.pg.a .cta',rev:'#stack',gRating:'#stack',gCount:'#stack'})[p]||''}
 function jump(){const s=FOCUS&&selFor(FOCUS);if(!s)return;try{const d=$('#frame').contentWindow.document,e=d.querySelector(s);if(e)e.scrollIntoView({block:'center'})}catch(x){}}
 $('#main').addEventListener('focusin',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;FOCUS=k;jump()});
 function preview(){const pv={t:Date.now(),json:{'data/website.json':JSON.stringify(W),'data/arbeiten.json':JSON.stringify(A),'data/settings.json':JSON.stringify(S)},files:{}};
@@ -159,7 +166,7 @@ function preview(){const pv={t:Date.now(),json:{'data/website.json':JSON.stringi
 function resize(file,max=1600,q=.84){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',q).split(',')[1])};im.onerror=()=>rej(new Error('Bild konnte nicht gelesen werden – bitte JPG oder PNG.'));im.src=u})}
 const src=p=>files.has(p)?'data:image/jpeg;base64,'+files.get(p):(/^img\/[\w\/.-]+$/.test(p||'')?'/'+p:'');
 function dropImg(p){if(files.has(p))files.delete(p);else dels.add(p)}
-async function addImgs(fl,dir){const out=[];let n=0;busy(true,'Bereite Bilder vor …');try{for(const f of fl){const b=await resize(f);const p=`img/${dir}/${Date.now()}-${n++}.jpg`;files.set(p,b);out.push(p)}}catch(e){toast(e.message)}busy(false);return out}
+async function addImgs(fl,dir,max=1600){const out=[];let n=0;busy(true,'Bereite Bilder vor …');try{for(const f of fl){const b=await resize(f,max);const p=`img/${dir}/${Date.now()}-${n++}.jpg`;files.set(p,b);out.push(p)}}catch(e){toast(e.message)}busy(false);return out}
 /* Bereiche */
 const SECT=[['start','⌂','Startseite'],['ueber','◐','Über mich'],['arbeiten','▦','Arbeiten'],['studio','◫','Studio-Fotos'],['ablauf','€','Ablauf & Preise'],['pflege','✚','Pflege'],['faq','?','Fragen'],['bewertungen','★','Bewertungen'],['kontakt','✉','Kontakt']].map(s=>(s[1]+='\uFE0E',s));
 function nav(){$('#nav').innerHTML=SECT.map(([k,i,t])=>`<button data-s="${k}" class="${k===cur?'on':''}"><i>${i}</i>${t}</button>`).join('')}
@@ -193,7 +200,12 @@ function render(){const m=$('#main');let h='';
  if(cur==='ablauf')h=`<h1>Ablauf &amp; Preise</h1><p>Die drei Schritte und deine Anzahlungen.</p>${head('ablauf')}
   ${W.steps.map((s,i)=>`<div class="card"><h3>Schritt ${i+1}</h3>${F('Titel','steps.'+i+'.t',s.t,{max:40})}${F('Text','steps.'+i+'.x',s.x,{area:1,max:300})}</div>`).join('')}
   <div class="card"><h3>Anzahlung</h3><div class="two">${F('Kleines Tattoo bis 3 Std. (€)','dep.klein',S.dep?.klein??50,{num:1,max:5})}${F('Halbtag ab 3 Std. (€)','dep.halb',S.dep?.halb??100,{num:1,max:5})}</div><p class="note">Gilt auch für die Buchungsseite und die Mails.</p>${F('Hinweis unter den Preisen','priceNote',W.priceNote,{area:1,max:500})}</div>`;
- if(cur==='pflege')h=`<h1>Vorbereitung &amp; Pflege</h1><p>Die drei Reiter auf der Pflege-Seite.</p>${head('pflege')}${[0,1,2].map(i=>`<div class="card"><h3>Reiter ${i+1}</h3>${F('Name des Reiters','pflegeTabs.'+i,W.pflegeTabs[i],{max:40})}${F('Text','pflege.'+i,W.pflege[i],{area:1,max:900})}</div>`).join('')}`;
+ const ICONS=[['haende','Hände'],['tropfen','Tropfen'],['tube','Creme'],['sonne','Sonne'],['shirt','Kleidung'],['wasser','Wasser'],['kratzen','Kratzen'],['flasche','Flasche'],['pflaster','Pflaster'],['hantel','Sport'],['herz','Herz']];
+const careList=(k,title)=>`<div class="card"><h3>${title}</h3>${W.care[k].map((x,i)=>`<div class="item"><div class="two">${F('Überschrift','care.'+k+'.'+i+'.t',x.t,{max:60})}<label>Symbol<select data-k="care.${k}.${i}.i">${ICONS.map(([v,l])=>`<option value="${v}" ${x.i===v?'selected':''}>${l}</option>`).join('')}</select></label></div>${F('Text','care.'+k+'.'+i+'.x',x.x,{area:1,max:500})}<div class="row"><button class="btn sm" data-cup="${k}:${i}" ${i?'':'disabled'}>↑ nach oben</button><button class="btn sm danger" data-cdel="${k}:${i}">Entfernen</button></div></div>`).join('')}<button class="btn" data-cadd="${k}">+ Punkt hinzufügen</button></div>`;
+ if(cur==='pflege')h=`<h1>Vorbereitung &amp; Pflege</h1><p>Von oben nach unten wie auf der Pflege-Seite.</p>${head('pflege')}${[0,1,2].map(i=>`<div class="card"><h3>Reiter ${i+1}</h3>${F('Name des Reiters','pflegeTabs.'+i,W.pflegeTabs[i],{max:40})}${F('Text','pflege.'+i,W.pflege[i],{area:1,max:900})}</div>`).join('')}
+  ${careList('general','Pflegehinweise · Allgemeine Pflege')}${careList('avoid','Pflegehinweise · Was du vermeiden solltest')}
+  <div class="card"><h3>Heilungsphase &amp; Fragen</h3>${F('Heilungsphase','care.heal',W.care.heal,{area:1,max:400})}${F('Bei Fragen oder Unsicherheiten','care.help',W.care.help,{area:1,max:300})}${F('Dankeschön-Satz','care.thanks',W.care.thanks,{area:1,max:200})}</div>
+  <div class="card"><h3>Pflegeblatt zum Speichern</h3>${imgPick(W.care.sheet,'sheet','Neues Pflegeblatt wählen','kein Blatt – Knopf ausgeblendet')}</div>`;
  if(cur==='faq')h=`<h1>Häufige Fragen</h1><p>Frage antippen, Antwort klappt auf der Website auf.</p>${head('faq')}<div class="card"><h3>Fragen</h3>${W.faq.map((f,i)=>`<div class="item">${F('Frage','faq.'+i+'.q',f.q,{max:140})}${F('Antwort','faq.'+i+'.a',f.a,{area:1,max:900})}<div class="row"><button class="btn sm" data-fup="${i}" ${i?'':'disabled'}>↑ nach oben</button><button class="btn sm danger" data-fdel="${i}">Entfernen</button></div></div>`).join('')}<button class="btn" data-fadd>+ Frage hinzufügen</button></div>`;
  if(cur==='bewertungen')h=`<h1>Google-Bewertungen</h1><p>So wie in deinem Google-Profil. <a href="https://search.google.com/local/reviews?placeid=ChIJP2ntEYgc9UUR-fxTvsOPRhw" target="_blank" rel="noopener" style="color:inherit">Profil öffnen ↗</a></p>
   <div class="card"><div class="two">${F('Sterne (z. B. 5,0)','gRating',S.gRating||'',{max:4})}${F('Anzahl Bewertungen','gCount',S.gCount||'',{num:1,max:5})}</div></div>
@@ -212,15 +224,18 @@ function setK(k,v){const p=k.split('.');
  let o=W;for(let i=0;i<p.length-1;i++)o=o[/^\d+$/.test(p[i])?+p[i]:p[i]];o[/^\d+$/.test(p[p.length-1])?+p[p.length-1]:p[p.length-1]]=v}
 $('#main').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;setK(k,e.target.value);changed()});
 $('#main').addEventListener('change',async e=>{const kind=e.target.dataset.up;if(!kind)return;const fl=[...e.target.files];if(!fl.length)return;
- const ps=await addImgs(fl,(kind==='portrait'||kind.startsWith('tile'))?'website':kind);if(!ps.length)return;
+ const ps=await addImgs(fl,(kind==='portrait'||kind==='sheet'||kind.startsWith('tile'))?'website':kind,kind==='sheet'?2400:1600);if(!ps.length)return;
  if(kind.startsWith('tile')){const t=W.tiles[+kind.slice(4)];if(t.img)dropImg(t.img);t.img=ps[0]}
+ if(kind==='sheet'){if(W.care.sheet&&W.care.sheet!=='img/website/pflegehinweise.jpg')dropImg(W.care.sheet);W.care.sheet=ps[0]}
  if(kind==='arbeiten')A=[...ps.map(p=>({src:p})),...A];if(kind==='studio')W.studio=[...W.studio,...ps.map(p=>({src:p}))];
  if(kind==='portrait'){if(W.portrait)dropImg(W.portrait);W.portrait=ps[0]}
  render();changed();toast(ps.length+' Bild'+(ps.length>1?'er':'')+' hinzugefügt – in der Vorschau prüfen')});
 $('#main').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(d.mv){const [kind,i,dir]=d.mv.split(':'),a=kind==='arbeiten'?A:W.studio,j=+i+ +dir;[a[+i],a[j]]=[a[j],a[+i]]}
  else if(d.del){const [kind,i]=d.del.split(':'),a=kind==='arbeiten'?A:W.studio;if(!confirmDel())return;dropImg(a[+i].src);a.splice(+i,1)}
+ else if(d.rmimg==='sheet'){if(W.care.sheet!=='img/website/pflegehinweise.jpg')dropImg(W.care.sheet);W.care.sheet=''}
  else if(d.rmimg){if(d.rmimg==='portrait'){dropImg(W.portrait);W.portrait=''}else{const t=W.tiles[+d.rmimg.slice(4)];dropImg(t.img);t.img=''}}
+ else if(d.cadd){W.care[d.cadd].push({i:'herz',t:'Neuer Punkt',x:''})}else if(d.cdel){const [k,i]=d.cdel.split(':');W.care[k].splice(+i,1)}else if(d.cup){const [k,i]=d.cup.split(':'),n=+i,l=W.care[k];[l[n-1],l[n]]=[l[n],l[n-1]]}
  else if('fadd' in d)W.faq.push({q:'Neue Frage',a:'Antwort'});else if(d.fdel)W.faq.splice(+d.fdel,1);else if(d.fup){const i=+d.fup;[W.faq[i-1],W.faq[i]]=[W.faq[i],W.faq[i-1]]}
  else if('radd' in d){S.gReviews=S.gReviews||[];S.gReviews.push({n:'',x:''})}else if(d.rdel)S.gReviews.splice(+d.rdel,1);
  else return;render();changed()});
