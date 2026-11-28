@@ -139,9 +139,9 @@ let W,A,S,ORIG='',files=new Map(),dels=new Set(),cur='start';
 const clone=o=>JSON.parse(JSON.stringify(o));
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200)}
 function busy(on,t){$('#busy').textContent=t||'Einen Moment …';$('#busy').classList.toggle('on',!!on)}
-async function gh(p,o={}){const r=await fetch(p.startsWith('http')?p:API+p,{...o,headers:{Authorization:'Bearer '+TOK,Accept:o.raw?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(o.body?{'Content-Type':'application/json'}:{})}});
+async function gh(p,o={}){const r=await fetch(p.startsWith('http')?p:API+p,{cache:'no-store',...o,headers:{Authorization:'Bearer '+TOK,Accept:o.raw?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(o.body?{'Content-Type':'application/json'}:{})}});
  if(!r.ok){const e=new Error('GitHub '+r.status);e.status=r.status;throw e}return o.raw?r.text():r.json()}
-async function readJSON(p,def){try{return JSON.parse(await gh('/contents/'+p+'?ref='+BR,{raw:true}))}catch(e){if(e.status===404)return def;throw e}}
+async function readJSON(p,def){try{return JSON.parse(await gh('/contents/'+p+'?ref='+BR+'&format=raw',{raw:true}))}catch(e){if(e.status===404)return def;throw e}}
 function mergeW(c){c=c&&typeof c==='object'?c:{};const D=clone(window.__WEBDEF),o={...D,...c};o.hero={...D.hero,...(c.hero||{})};
  o.care={...D.care,...(c.care||{})};['general','avoid'].forEach(k=>{if(!Array.isArray(o.care[k]))o.care[k]=clone(D.care[k])});o.pages={};Object.keys(D.pages).forEach(k=>o.pages[k]={...D.pages[k],...((c.pages||{})[k]||{})});o.cta={...D.cta,...(c.cta||{})};['tiles','styles','pflegeTabs'].forEach(k=>{const v=Array.isArray(c[k])?c[k]:[];o[k]=D[k].map((x,i)=>typeof x==='string'?(v[i]||x):{...x,...(v[i]||{})})});if(!Array.isArray(o.pflege)||o.pflege.length!==3)o.pflege=D.pflege;if(!Array.isArray(o.steps)||o.steps.length!==3)o.steps=D.steps;['faq','studio','marquee'].forEach(k=>{if(!Array.isArray(o[k]))o[k]=D[k]});return o}
 const snap=()=>JSON.stringify([W,A,S,[...files.keys()],[...dels]]);

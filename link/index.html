@@ -987,7 +987,7 @@ html.js .rv.on{opacity:1;transform:none}
 <script>
 {
 document.documentElement.classList.add('js');
-const BUILD='1795901079';
+const BUILD='1795906889';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PAYPAL='FeffysLinienwerk',OWNER='FeffysLinienwerk',REPO='FeffysLinienwerk.github.io',BR='main';
@@ -1204,7 +1204,7 @@ $('#reqForm').addEventListener('submit',async e=>{e.preventDefault();if($('#f-hp
 /* ---------- Admin (speichert über GitHub) ---------- */
 let TOKEN=null;try{TOKEN=localStorage.getItem('fl_tok')}catch(e){}
 const st=t=>{$('#admStatus').textContent=t};
-const api=(path,opt={})=>fetch(`https://api.github.com/repos/${OWNER}/${REPO}${path}`,{...opt,headers:{Authorization:'Bearer '+TOKEN,Accept:'application/vnd.github+json',...(opt.body?{'Content-Type':'application/json'}:{})}}).then(async r=>{if(!r.ok){const t=await r.text();const er=new Error(r.status+' '+t.slice(0,160));er.status=r.status;throw er}return r.status===204?null:r.json()});
+const api=(path,opt={})=>fetch(`https://api.github.com/repos/${OWNER}/${REPO}${path}`,{cache:'no-store',...opt,headers:{Authorization:'Bearer '+TOKEN,Accept:'application/vnd.github+json',...(opt.body?{'Content-Type':'application/json'}:{})}}).then(async r=>{if(!r.ok){const t=await r.text();const er=new Error(r.status+' '+t.slice(0,160));er.status=r.status;throw er}return r.status===204?null:r.json()});
 async function getSha(p){try{return (await api('/contents/'+p+'?ref='+BR)).sha}catch(e){if(e.status===404)return null;throw e}}
 async function realPut(p,b64,msg){const sha=await getSha(p);return api('/contents/'+p,{method:'PUT',body:JSON.stringify({message:msg,content:b64,branch:BR,...(sha?{sha}:{})})})}
 async function realDel(p,msg){const sha=await getSha(p);if(sha)await api('/contents/'+p,{method:'DELETE',body:JSON.stringify({message:msg,sha,branch:BR})})}
@@ -1227,7 +1227,7 @@ async function publish(){if(!dirty())return;st('Veröffentliche …');$('#admAre
  finally{$('#admArea').classList.remove('busy');$('#pvBar').classList.remove('busy');pubUI()}}
 function discard(){draft.files.clear();draft.dels.clear();draft.json.clear();pubUI();st('Änderungen verworfen.');adminLogin()}
 addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.returnValue=''}});
-async function readAPI(p,def){try{const r=await api('/contents/'+p+'?ref='+BR);const bin=atob(r.content.replace(/\n/g,''));return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))))}catch(e){if(e.status===404)return def;throw e}}
+async function readAPI(p,def){try{const r=await api('/contents/'+p+'?ref='+BR);if(!r||typeof r.content!=='string')return (r&&typeof r==='object'&&!('sha' in r))?r:def;const bin=atob(r.content.replace(/\n/g,''));return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))))}catch(e){if(e.status===404)return def;throw e}}
 function resize(file,max=1600,q=.82){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',q).split(',')[1])};im.onerror=()=>rej(new Error('Bild konnte nicht gelesen werden – bitte als JPG oder PNG versuchen.'));im.src=u})}
 let queue=Promise.resolve();
 const run=(label,fn)=>{st(label+' …');$('#admArea').classList.add('busy');queue=queue.then(fn).then(()=>{st('In der Vorschau übernommen – noch nicht veröffentlicht.');renderAll();pubUI()}).catch(e=>{st('Fehler: '+(e.status===401?'Schlüssel ungültig oder abgelaufen – bitte neu anmelden.':e.message))}).finally(()=>$('#admArea').classList.remove('busy'));};
