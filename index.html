@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://eixresoktnoejcfoesxm.supabase.co; connect-src 'self' https://api.github.com https://eixresoktnoejcfoesxm.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Feffy's Linienwerk – Tattoo Studio in Horn-Bad Meinberg. Tattoo-Anfragen, freie Termine und Wannados.">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -549,6 +551,18 @@ html.on-start.scrolled .top{opacity:1;pointer-events:auto}
 body.dragging{cursor:grabbing;user-select:none}
 .selbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding:10px 12px;border:1px solid #fff;border-radius:16px}
 .selbar button:disabled{opacity:.4;pointer-events:none}
+.gbadge{display:inline-flex;align-items:center;gap:8px;align-self:center;margin:-4px 0 clamp(10px,1.8svh,16px);padding:4px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.18);text-decoration:none;color:#e6e6e6;font-size:13px;background:rgba(18,18,18,.5);transition:border-color .3s}
+.gbadge:hover{border-color:#fff}.gbadge[hidden]{display:none}
+.stars{letter-spacing:.12em;color:#fff;font-size:12px}
+@media(max-height:640px){.gbadge{display:none!important}}
+.revs{margin-top:clamp(70px,10vw,120px)}.revs[hidden],#revList[hidden]{display:none}
+.revsum{color:var(--mute);margin:8px 0 0}
+.revtrack{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;scrollbar-width:none}
+.revtrack::-webkit-scrollbar{display:none}
+.rev{flex:0 0 min(84%,380px);scroll-snap-align:center;margin:0;padding:22px;border:1px solid var(--line);border-radius:22px;background:rgba(20,20,20,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:grid;gap:10px;align-content:start}
+.rev blockquote{margin:0;font:italic 400 19px/1.45 "Cormorant Garamond",serif;color:#e8e8e8}
+.rev figcaption{color:var(--mute);font-size:13.5px}
+.revs .more{gap:10px;flex-wrap:wrap}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
 .seg button{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--mute);font:400 14px Jost,sans-serif;cursor:pointer;transition:all .3s}
 .seg button[aria-pressed=true]{background:#fff;color:#0a0a0a}
@@ -615,6 +629,7 @@ html.js .rv.on{opacity:1;transform:none}
     <h1 class="name lname"><span class="it" data-split>Feffy's</span><span data-split>Linienwerk</span></h1>
     <p class="bio l-in" style="--d:.5">No fixed style – filigran, minimalistisch oder ausdrucksstark. Ohne Stress, ohne Zeitdruck.</p>
     <svg class="inkline" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8 C60 2 120 11 180 6 S270 3 298 7"/></svg>
+    <a class="gbadge l-in" style="--d:.8" id="gBadge" hidden href="https://search.google.com/local/reviews?placeid=ChIJP2ntEYgc9UUR-fxTvsOPRhw" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span><span id="gBadgeTxt"></span></a>
     <nav class="tiles" aria-label="Hauptmenü">
       <a class="tile pri l-in" style="--d:1" href="#anfrage" data-sheet><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.6L16.5 4.1a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z"/><path d="M14.5 6l3.5 3.5"/></svg></span><span class="tt"><b>Tattoo-Anfrage</b><small>Idee, Größe &amp; Referenzbild</small></span><span class="ta">→</span></a>
       <a class="tile l-in" style="--d:2" href="#termin"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="15.5" cy="15" r="1.4"/></svg></span><span class="tt"><b>Freie Termine</b><small>direkt Wunschtermin wählen</small></span><span class="ta">→</span></a>
@@ -635,6 +650,11 @@ html.js .rv.on{opacity:1;transform:none}
   <div class="car wv" id="car"><div class="track" id="sgrid" tabindex="0" aria-label="Meine Arbeiten – zum Blättern wischen"></div></div>
   <div class="carnav"><button class="rnd" id="cPrev" type="button" aria-label="Vorheriges Bild">←</button><span class="dots" id="cDots"></span><button class="rnd" id="cNext" type="button" aria-label="Nächstes Bild">→</button></div>
   <div class="more"><a class="btn pri" href="https://feffyslinienwerk.de/galerie" rel="noopener">Alle Arbeiten ansehen <span class="ar">→</span></a></div>
+  <div class="revs" id="revSec">
+    <div class="wh"><p class="kick">Google-Bewertungen</p><h2>Das sagen meine <em>Kunden</em></h2><p class="revsum" id="revSum"></p></div>
+    <div class="revtrack" id="revList"></div>
+    <div class="more"><a class="btn" href="https://search.google.com/local/reviews?placeid=ChIJP2ntEYgc9UUR-fxTvsOPRhw" rel="noopener">Alle Bewertungen auf Google</a><a class="btn pri" href="https://search.google.com/local/writereview?placeid=ChIJP2ntEYgc9UUR-fxTvsOPRhw" rel="noopener">Bewertung schreiben <span class="ar">→</span></a></div>
+  </div>
   <p class="mini" style="margin-top:40px"><a href="#anfrage">Tattoo anfragen</a><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a><a href="#agb">AGB</a></p>
 </div></section></div>
 
@@ -904,6 +924,11 @@ html.js .rv.on{opacity:1;transform:none}
             <div class="fld"><label for="st-insta">Instagram-Name (ohne @, leer = Button ausblenden)</label><input id="st-insta" maxlength="40"></div>
             <div class="fld"><label for="st-wa">WhatsApp-Nummer (mit Ländervorwahl, z. B. 4915566573966)</label><input id="st-wa" inputmode="numeric" maxlength="20"></div>
             <div class="two"><div class="fld"><label for="st-mail">E-Mail für Anfragen</label><input id="st-mail" type="email" maxlength="120"></div><div class="fld"><label for="st-pp">PayPal.me-Name</label><input id="st-pp" maxlength="60"></div></div></div>
+          <div class="sgrp"><h4>Google-Bewertungen</h4>
+            <p class="note">Werte so eintragen, wie sie in deinem Google-Profil stehen. Leer lassen = nichts anzeigen. <a href="https://search.google.com/local/reviews?placeid=ChIJP2ntEYgc9UUR-fxTvsOPRhw" target="_blank" rel="noopener">Mein Google-Profil öffnen</a></p>
+            <div class="two"><div class="fld"><label for="st-gr">Sterne (z. B. 5,0)</label><input id="st-gr" inputmode="decimal" maxlength="4"></div><div class="fld"><label for="st-gc">Anzahl Bewertungen</label><input id="st-gc" inputmode="numeric" maxlength="5"></div></div>
+            <p class="note">Lieblings-Bewertungen für die Startseite – nur echte Bewertungen von Google, wörtlich übernehmen.</p>
+            <div id="revEd" style="display:grid;gap:10px"></div><button type="button" class="btn sm" id="revAdd">+ Bewertung hinzufügen</button></div>
           <div class="sgrp"><h4>Anfrage-Formular</h4>
             <div class="fld"><label for="st-intro">Begrüßungstext</label><textarea id="st-intro" maxlength="800"></textarea></div></div>
           <div class="sgrp"><h4>Infos &amp; Preise</h4><p class="note">Die Anzahlungs-Tabelle wird automatisch nach dem ersten Abschnitt eingefügt.</p><div id="infEd"></div><button type="button" class="btn sm" id="infAdd">+ Abschnitt hinzufügen</button></div>
@@ -935,7 +960,7 @@ html.js .rv.on{opacity:1;transform:none}
 <script>
 {
 document.documentElement.classList.add('js');
-const BUILD='1795894665';
+const BUILD='1795895232';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PAYPAL='FeffysLinienwerk',OWNER='FeffysLinienwerk',REPO='FeffysLinienwerk.github.io',BR='main';
@@ -964,13 +989,13 @@ async function loadAll(){
  works=Array.isArray(w)?w:[];flash=Array.isArray(f)?f:[];slots=s&&typeof s==='object'?s:{};mergeS(cfg);applySettings();
  const fd=futureDays()[0];if(fd){const d=new Date(fd+'T12:00');mon=new Date(d.getFullYear(),d.getMonth(),1)}
  renderAll();}
-function mergeS(c){c=c&&typeof c==='object'?c:{};S={...JSON.parse(JSON.stringify(DEF)),...c,dep:{...DEF.dep,...(c.dep||{})},legal:{...(c.legal||{})},infos:Array.isArray(c.infos)?c.infos:JSON.parse(JSON.stringify(DEF.infos))}}
+function mergeS(c){c=c&&typeof c==='object'?c:{};S={...JSON.parse(JSON.stringify(DEF)),...c,gReviews:Array.isArray(c.gReviews)?c.gReviews:[],dep:{...DEF.dep,...(c.dep||{})},legal:{...(c.legal||{})},infos:Array.isArray(c.infos)?c.infos:JSON.parse(JSON.stringify(DEF.infos))}}
 function renderAll(){renderStrip();renderGallery();renderFlash();renderCal();renderAdmin();}
 /* Reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
 const watch=()=>$$('.rv:not(.on),.draw:not(.on),.steps>div:not(.on),.prices:not(.on)').forEach(el=>io.observe(el));
 /* Meine Arbeiten: Leiste + Galerie + Großansicht */
-function renderStrip(){const has=works.length>0;$('#hint').hidden=!has;$('#worksSec').hidden=!has;
+function renderStrip(){const has=works.length>0,hasRev=!!(String(S.gRating||'').trim()||(S.gReviews||[]).some(x=>x&&x.x));$('#hint').hidden=!(has||hasRev);$('#worksSec').hidden=!(has||hasRev);$('#car').hidden=!has;$('.carnav').hidden=!has;
  const six=works.slice(0,6);
  $('#sgrid').innerHTML=six.map((w,i)=>`<button type="button" class="ci" data-ci="${i}" aria-label="Tattoo ${i+1} von ${six.length}"><img src="${esc(imgSrc(w.src))}" alt="Tattoo von Feffy" loading="lazy"></button>`).join('');
  $('#cDots').innerHTML=six.map(()=>'<i></i>').join('');
@@ -1010,7 +1035,7 @@ $('#lb').addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTou
 /* ---------- Einstellungen / Texte (im Admin bearbeitbar) ---------- */
 const DEF={kick:'Tattoo Studio · Horn-Bad Meinberg',bio:'No fixed style – filigran, minimalistisch oder ausdrucksstark. Ohne Stress, ohne Zeitdruck.',
  open:true,avText:'',dep:{klein:50,halb:100},depNote:'Die Anzahlung zahlst du per PayPal, sobald ich deinen Termin bestätigt habe. Sie wird vollständig auf den Endpreis angerechnet. Den Rest zahlst du am Termin in bar.',
- wa:'4915566573966',insta:'feffys_linienwerk',mail:'feffyslinienwerk@gmail.com',paypal:'FeffysLinienwerk',
+ wa:'4915566573966',insta:'feffys_linienwerk',gRating:'',gCount:'',gReviews:[],mail:'feffyslinienwerk@gmail.com',paypal:'FeffysLinienwerk',
  intro:'Schön, dass du da bist und dir die Zeit für mein Formular nimmst! Bitte gib deine Daten wahrheitsgemäß an – das erleichtert mir die Kontaktaufnahme und die Beratung zu deinem Tattoo.',
  infos:[{t:'Booking Info',x:'Tattoo-Anfragen am liebsten über das Anfrage-Formular. Dort fragst du alles Wichtige ab – Motiv, Körperstelle, Größe und Referenzbilder. So habe ich alles im Überblick und kann dich am besten beraten.\n\nNach deiner Anfrage melde ich mich zeitnah per WhatsApp oder E-Mail bei dir. Danach besprechen wir alles Weitere zu Termin, Preis und Anzahlung.'},
   {t:'Termine',x:'Termine gibt es ausschließlich nach Vereinbarung. Meine freien Tage siehst du unter „Freie Termine“.'},
@@ -1030,6 +1055,12 @@ function applySettings(){
  const wa=String(S.wa||'').replace(/\D/g,'');$$('a[href^="https://wa.me/"]').forEach(a=>a.href='https://wa.me/'+wa);
  const ig=$('#igChip');if(ig){const h=String(S.insta||'').replace(/[^\w.]/g,'');ig.hidden=!h;ig.href='https://www.instagram.com/'+h+'/'}
  $('#fIntro').textContent=S.intro;
+ const gr=String(S.gRating||'').trim(),gc=String(S.gCount||'').trim(),rv=(Array.isArray(S.gReviews)?S.gReviews:[]).filter(x=>x&&x.x);
+ $('#gBadge').hidden=!gr;$('#gBadgeTxt').textContent=gr?`${gr} · ${gc?gc+' ':''}Google-Bewertungen`:'';
+ $('#revSum').textContent=gr?`${gr} von 5 Sternen${gc?' · '+gc+' Bewertungen':''} auf Google`:'';
+ $('#revList').innerHTML=rv.map(x=>`<figure class="rev"><span class="stars" aria-label="5 Sterne">★★★★★</span><blockquote>${esc(x.x)}</blockquote><figcaption>${esc(x.n||'Google-Bewertung')}</figcaption></figure>`).join('');
+ $('#revList').hidden=!rv.length;$('#revSec').hidden=!(gr||rv.length);
+ if($('#worksSec').hidden&&(gr||rv.length))$('#worksSec').hidden=false;
  const dep=`<div class="prices rv on"><div class="pr"><span>Kleines Tattoo</span><small>bis 3 Std.</small><i></i><b>${esc(DEP.klein)} €</b></div><div class="pr"><span>Halbtagessitzung</span><small>ab 3 Std.</small><i></i><b>${esc(DEP.halb)} €</b></div><div class="pr"><span>Größere Projekte</span><small>mehrere Sitzungen</small><i></i><b>individuell</b></div></div>`;
  const inf=(S.infos||[]).map(s=>`<h3>${esc(s.t)}</h3>${paras(s.x)}`);
  inf.splice(Math.min(1,inf.length),0,`<h3>Anzahlung</h3>${dep}${paras(S.depNote)}`);
@@ -1237,16 +1268,20 @@ $('#admFlash').addEventListener('click',e=>{const g=e.target.closest('[data-fset
 /* ---------- Admin: Texte & Einstellungen ---------- */
 function collectInf(){S.infos=$$('#infEd .ied').map(d=>({t:d.querySelector('input').value.trim(),x:d.querySelector('textarea').value.trim()})).filter(s=>s.t||s.x)}
 function renderInfEd(){$('#infEd').innerHTML=(S.infos||[]).map((s,i)=>`<div class="ied"><div class="fld"><label>Überschrift</label><input value="${esc(s.t)}" maxlength="80"></div><div class="fld"><label>Text</label><textarea maxlength="3000">${esc(s.x)}</textarea></div><div class="row">${i>0?`<button type="button" class="btn sm" data-iup="${i}">↑ nach oben</button>`:''}<button type="button" class="btn sm" data-idel="${i}">Entfernen</button></div></div>`).join('')}
-function fillSet(){const g=id=>$('#st-'+id);g('kick').value=S.kick;g('bio').value=S.bio;g('open').checked=S.open!==false;g('av').value=S.avText||'';g('dk').value=S.dep.klein;g('dh').value=S.dep.halb;g('dn').value=S.depNote;g('wa').value=S.wa;g('insta').value=S.insta||'';g('mail').value=S.mail;g('pp').value=S.paypal;g('intro').value=S.intro;
+function fillSet(){const g=id=>$('#st-'+id);g('kick').value=S.kick;g('bio').value=S.bio;g('open').checked=S.open!==false;g('av').value=S.avText||'';g('dk').value=S.dep.klein;g('dh').value=S.dep.halb;g('dn').value=S.depNote;g('wa').value=S.wa;g('gr').value=S.gRating||'';g('gc').value=S.gCount||'';renderRevEd();g('insta').value=S.insta||'';g('mail').value=S.mail;g('pp').value=S.paypal;g('intro').value=S.intro;
  ['impressum','agb','datenschutz'].forEach(k=>g(k).value=(S.legal&&S.legal[k])||legalOrig[k]||'');renderInfEd();}
 $('#infAdd').onclick=()=>{collectInf();S.infos.push({t:'Neuer Abschnitt',x:''});renderInfEd();const l=$$('#infEd .ied input');l[l.length-1].select()};
 $('#infEd').addEventListener('click',e=>{const u=e.target.closest('[data-iup]'),d=e.target.closest('[data-idel]');if(!u&&!d)return;collectInf();
  if(u){const i=+u.dataset.iup;[S.infos[i-1],S.infos[i]]=[S.infos[i],S.infos[i-1]]}if(d)S.infos.splice(+d.dataset.idel,1);renderInfEd()});
 $('#setForm').addEventListener('submit',e=>{e.preventDefault();const g=id=>$('#st-'+id).value.trim();collectInf();
  const mail=g('mail');if(!/^\S+@\S+\.\S+$/.test(mail)){st('Bitte eine gültige E-Mail-Adresse eintragen.');return}
- S.kick=g('kick')||DEF.kick;S.bio=g('bio');S.open=$('#st-open').checked;S.avText=g('av');S.dep={klein:+g('dk')||DEF.dep.klein,halb:+g('dh')||DEF.dep.halb};S.depNote=g('dn');S.wa=g('wa').replace(/\D/g,'')||DEF.wa;S.mail=mail;S.insta=g('insta').replace(/^@/,'').replace(/[^\w.]/g,'');S.paypal=g('pp')||DEF.paypal;S.intro=g('intro');
+ S.kick=g('kick')||DEF.kick;S.bio=g('bio');S.open=$('#st-open').checked;S.avText=g('av');S.dep={klein:+g('dk')||DEF.dep.klein,halb:+g('dh')||DEF.dep.halb};S.depNote=g('dn');S.wa=g('wa').replace(/\D/g,'')||DEF.wa;S.mail=mail;S.gRating=g('gr').replace(/[^\d,.]/g,'').slice(0,4);S.gCount=g('gc').replace(/\D/g,'').slice(0,5);collectRev();S.insta=g('insta').replace(/^@/,'').replace(/[^\w.]/g,'');S.paypal=g('pp')||DEF.paypal;S.intro=g('intro');
  S.legal=S.legal||{};['impressum','agb','datenschutz'].forEach(k=>{const v=g(k);S.legal[k]=v&&v!==(legalOrig[k]||'').trim()?v:''});
  run('Speichere Texte',async()=>{await saveJSON('data/settings.json',S,'Texte & Einstellungen');applySettings()});});
+function collectRev(){S.gReviews=$$('#revEd .ied').map(d=>({n:d.querySelector('input').value.trim().slice(0,60),x:d.querySelector('textarea').value.trim().slice(0,800)})).filter(r=>r.x)}
+function renderRevEd(){$('#revEd').innerHTML=(S.gReviews||[]).map((r,i)=>`<div class="ied"><div class="fld"><label>Name (wie bei Google, z. B. „Lena K.“)</label><input value="${esc(r.n)}" maxlength="60"></div><div class="fld"><label>Bewertungstext (wörtlich von Google kopieren)</label><textarea maxlength="800">${esc(r.x)}</textarea></div><div class="row"><button type="button" class="btn sm" data-rdel="${i}">Entfernen</button></div></div>`).join('')}
+$('#revAdd').onclick=()=>{collectRev();S.gReviews.push({n:'',x:''});renderRevEd();const l=$$('#revEd .ied input');l[l.length-1].focus()};
+$('#revEd').addEventListener('click',e=>{const d=e.target.closest('[data-rdel]');if(!d)return;collectRev();S.gReviews.splice(+d.dataset.rdel,1);renderRevEd()});
 /* Wannado bearbeiten */
 let editIdx=null;
 function editFlash(i){const f=flash[i];editIdx=i;$('#a-tit').value=f.t;$('#a-cm').value=f.cm||'';$('#a-pr').value=f.p;$('#a-dauer').value=f.d;$('#flName').textContent='Neues Bild wählen (optional)';
