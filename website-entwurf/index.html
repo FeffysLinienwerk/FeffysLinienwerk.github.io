@@ -1,4 +1,4 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:image" content="https://feffyslinienwerk.github.io/og.jpg"><meta name="description" content="Feffy's Linienwerk – Tattoo Studio in Horn-Bad Meinberg. No fixed style, nur nach Termin."><meta name="viewport" content="width=device-width,initial-scale=1"><title>Feffy's Linienwerk</title></head><body><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#070707"><meta property="og:image" content="https://feffyslinienwerk.de/og.jpg"><meta name="description" content="Feffy's Linienwerk – Tattoo Studio in Horn-Bad Meinberg. No fixed style, nur nach Termin."><meta name="viewport" content="width=device-width,initial-scale=1"><title>Feffy's Linienwerk</title></head><body><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#070707;--ink:#f3f1ed;--mute:#9a968f;--line:rgba(255,255,255,.12);--card:rgba(255,255,255,.035)}
@@ -256,6 +256,51 @@ main,footer{position:relative;z-index:2}.menu{z-index:45}.nav{position:fixed}
 .col{perspective:1200px}.col figure{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .mag{will-change:transform}
 .pvbadge{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:95;background:#f3f1ed;color:#070707;padding:8px 16px;border-radius:99px;font:500 13px Jost;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+/* ===== Handy ===== */
+@media(max-width:760px){
+ body{font-size:18px;line-height:1.65}
+ .wrap{padding:0 22px}
+ .nav .wrap{height:64px}.logo{font-size:14px;letter-spacing:.18em}
+ .kick{font-size:12.5px;letter-spacing:.26em;gap:10px}.kick:before{width:22px}
+ h2{font-size:clamp(40px,11vw,52px)}
+ .ph{padding:112px 0 34px}.ph h1{font-size:clamp(46px,13vw,62px)}.ph p{font-size:18px}
+ .hero2{padding:92px 0 40px;min-height:auto}
+ .hero2 .wrap{gap:26px}
+ .name{font-size:clamp(40px,11.4vw,50px);letter-spacing:.02em;line-height:1.04}
+ .hero2 .hsub{font-size:13px;letter-spacing:.22em;margin:16px 0 24px}
+ .hcta{gap:10px}.hcta .btn{flex:1 1 auto;justify-content:center;min-height:56px;font-size:16px}
+ .gb{font-size:14px;padding:9px 16px}
+ .col{height:min(58svh,470px)}
+ .lead{font-size:24px}
+ .about p{font-size:18px}
+ .facts span{font-size:12.5px}.facts b{font-size:40px}
+ .quote p{font-size:clamp(34px,9.6vw,44px)}.quote small{font-size:12.5px}
+ .step h3{font-size:22px}.step p,.price p,.note,.info div{font-size:17px}
+ .price span,.info span{font-size:12.5px}
+ .tabs button{font-size:15px;padding:13px 18px}
+ .panel{font-size:25px}
+ .faq summary{font-size:24px;padding:24px 44px 24px 0}.faq p{font-size:18px}
+ .styles b{font-size:28px}.styles span{font-size:16px}
+ .tile{min-height:260px;padding:24px}.tile small{font-size:12.5px}
+ .rc q{font-size:22px}.rc .who{font-size:15px}
+ .hs-track a{height:min(52svh,440px)}
+ footer{font-size:15px}footer .wrap{flex-direction:column;gap:10px}footer a{margin:0 18px 0 0}
+ .wa{width:56px;height:56px;right:16px;bottom:16px}
+ .menu a{font-size:40px}
+ /* Arbeiten als Karussell */
+ .grid{display:flex;columns:auto;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -22px;padding:4px 22px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .grid::-webkit-scrollbar{display:none}
+ .grid a{flex:0 0 80vw;margin:0;aspect-ratio:3/4;scroll-snap-align:center;clip-path:none!important;border-radius:20px}
+ .grid a img{width:100%;height:100%;object-fit:cover;transform:none!important}
+ .grid a:after{opacity:1;transform:none;width:34px;height:34px;font-size:18px}
+ .carnav{display:flex!important}
+}
+.carnav{display:none;align-items:center;justify-content:space-between;gap:14px;margin-top:16px}
+.carnav span{font:400 14px Jost;letter-spacing:.14em;color:var(--mute)}
+.carnav .bar2{flex:1;height:1px;background:var(--line);position:relative;overflow:hidden}
+.carnav .bar2 i{position:absolute;left:0;top:0;bottom:0;background:#fff;transition:width .3s,left .3s}
+.carnav button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;font-size:18px}
+@media(max-width:760px){.styles div{padding:24px 10px 24px 0}.styles b{font-size:23px}.styles span{font-size:15px}.hero2 .kick{letter-spacing:.17em;font-size:12px}}
 </style>
 <div class="fx" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i>
 <svg class="lines" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
@@ -287,7 +332,7 @@ main,footer{position:relative;z-index:2}.menu{z-index:45}.nav{position:fixed}
    <div class="hcta"><a class="btn pri mag" href="/link/#anfrage">Tattoo anfragen <span class="ar">→</span></a><a class="btn" href="#arbeiten">Arbeiten ansehen</a></div>
    <a class="gb" href="https://search.google.com/local/reviews?placeid=ChIJP2ntEYgc9UUR-fxTvsOPRhw" target="_blank" rel="noopener"><b>★★★★★</b> <span id="gbTxt">5,0 · 25 Google-Bewertungen</span></a>
   </div>
-  <div class="col"><figure class="c1"><img src="https://feffyslinienwerk.github.io/img/arbeiten/feffy-03.jpg" alt="Tattoo"></figure><figure class="c2"><img src="https://feffyslinienwerk.github.io/img/arbeiten/feffy-07.jpg" alt="Tattoo"></figure><figure class="c3"><img src="https://feffyslinienwerk.github.io/img/arbeiten/feffy-12.jpg" alt="Tattoo"></figure><span class="tag">fresh ink</span></div>
+  <div class="col"><figure class="c1"><img src="/img/arbeiten/feffy-01.jpg" alt="Tattoo" fetchpriority="high" decoding="async"></figure><figure class="c2"><img src="/img/arbeiten/feffy-14.jpg" alt="Tattoo" fetchpriority="high" decoding="async"></figure><figure class="c3"><img src="/img/arbeiten/feffy-02.jpg" alt="Tattoo" fetchpriority="high" decoding="async"></figure><span class="tag">fresh ink</span></div>
  </div></section>
  <div class="mq" aria-hidden="true"><div><span>Filigran</span><span>✦</span><span>Minimalistisch</span><span>✦</span><span>Ausdrucksstark</span><span>✦</span><span>Ausgefallen</span><span>✦</span><span>No fixed style</span><span>✦</span><span>Filigran</span><span>✦</span><span>Minimalistisch</span><span>✦</span><span>Ausdrucksstark</span><span>✦</span><span>Ausgefallen</span><span>✦</span><span>No fixed style</span><span>✦</span></div></div>
  <div class="quote"><div class="wrap"><p class="qt" id="qtStart"></p><small>Ohne Stress · ohne Zeitdruck</small></div></div>
@@ -296,8 +341,8 @@ main,footer{position:relative;z-index:2}.menu{z-index:45}.nav{position:fixed}
  <section style="padding-top:0"><div class="wrap">
   <p class="kick rv">Entdecken</p><h2 class="split">Alles über dein <em>Tattoo</em></h2>
   <div class="tiles">
-   <a class="tile rv" href="#arbeiten"><img src="https://feffyslinienwerk.github.io/img/arbeiten/feffy-05.jpg" alt=""><span class="ar">→</span><small>Portfolio</small><b>Meine Arbeiten</b></a>
-   <a class="tile t2 rv d1" href="#ueber"><img src="https://feffyslinienwerk.github.io/img/arbeiten/feffy-10.jpg" alt=""><span class="ar">→</span><small>Hey, ich bin Feffy</small><b>Über mich</b></a>
+   <a class="tile rv" href="#arbeiten"><img src="/img/arbeiten/feffy-03.jpg" alt="" loading="lazy" decoding="async"><span class="ar">→</span><small>Portfolio</small><b>Meine Arbeiten</b></a>
+   <a class="tile t2 rv d1" href="#ueber"><img src="/img/arbeiten/feffy-04.jpg" alt="" loading="lazy" decoding="async"><span class="ar">→</span><small>Hey, ich bin Feffy</small><b>Über mich</b></a>
    <a class="tile t3 rv d2" href="#ablauf"><span class="ar">→</span><small>50 € · 100 € · individuell</small><b>Ablauf &amp; Preise</b></a>
   </div>
  </div></section>
@@ -337,6 +382,7 @@ main,footer{position:relative;z-index:2}.menu{z-index:45}.nav{position:fixed}
  <div class="ph"><div class="wrap"><p class="kick">My Work</p><h1>Meine <em>Arbeiten</em></h1><p>No fixed style. Ob filigran, minimalistisch, ausdrucksstark oder ausgefallen – jedes Motiv bringt etwas Eigenes mit.</p></div></div>
  <section style="padding-top:0"><div class="wrap">
   <div class="grid" id="grid"></div>
+  <div class="carnav" id="carnav"><button type="button" id="cvPrev" aria-label="Vorheriges Bild">←</button><span id="cvNum">1 / 1</span><div class="bar2"><i id="cvBar"></i></div><button type="button" id="cvNext" aria-label="Nächstes Bild">→</button></div>
   
   <div class="styles"><div class="rv"><b>Filigran</b><span>Feine Linien, viel Gefühl</span></div><div class="rv d1"><b>Minimalistisch</b><span>Reduziert aufs Wesentliche</span></div><div class="rv d2"><b>Ausdrucksstark</b><span>Motive mit Wirkung</span></div><div class="rv d3"><b>Ausgefallen</b><span>Deine verrückte Idee</span></div></div>
   <a class="next rv" href="#ablauf"><span>Weiter</span><b>Ablauf &amp; Preise →</b></a>
@@ -426,7 +472,7 @@ var fine=matchMedia('(hover:hover) and (pointer:fine)').matches,still=matchMedia
 /* Intro (einmal pro Besuch) */
 var intro=$('#intro'),seen=false;try{seen=sessionStorage.getItem('fl_intro')}catch(e){}
 if(seen||still||PV){intro.classList.add('gone')}else{try{sessionStorage.setItem('fl_intro','1')}catch(e){}
- var n=0,num=$('#inum'),iv=setInterval(function(){n=Math.min(100,n+Math.ceil(Math.random()*9));num.textContent=n;if(n>=100){clearInterval(iv);setTimeout(function(){intro.classList.add('done');setTimeout(function(){intro.classList.add('gone')},1200)},250)}},45)}
+ var n=0,num=$('#inum'),iv=setInterval(function(){n=Math.min(100,n+Math.ceil(Math.random()*14)+6);num.textContent=n;if(n>=100){clearInterval(iv);setTimeout(function(){intro.classList.add('done');setTimeout(function(){intro.classList.add('gone')},1100)},120)}},28)}
 
 /* Wort-Masken */
 function split(el){if(el.dataset.sp)return;el.dataset.sp=1;var walk=function(node){Array.prototype.slice.call(node.childNodes).forEach(function(c){if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w));return}var o=document.createElement('span');o.className='w';var i=document.createElement('span');i.textContent=w;o.appendChild(i);f.appendChild(o)});c.parentNode.replaceChild(f,c)}else if(c.nodeType===1)walk(c)})};walk(el);
@@ -436,8 +482,8 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 function observe(ctx){$$('.ph h1',ctx).forEach(function(h){h.classList.add('split')});$$('.split',ctx).forEach(split);$$('.rv,.split,.rimg',ctx).forEach(function(e){io.observe(e)})}
 
 /* Name */
-var nm=$('#nm'),k=0;nm.innerHTML=nm.textContent.split(' ').map(function(w){return '<b class="wd">'+w.split('').map(function(c){k++;return '<span style="animation-delay:'+((seen||PV?.4:2.1)+k*.05)+'s">'+c+'</span>'}).join('')+'</b>'}).join(' ');
-if(!seen&&!PV&&!still){$$('.hero2 .kick,.hero2 .hsub,.hero2 .hcta,.hero2 .gb,.col figure,.col .tag').forEach(function(e){e.style.animationDelay=(parseFloat(getComputedStyle(e).animationDelay)+1.6)+'s'})}
+var nm=$('#nm'),k=0;nm.innerHTML=nm.textContent.split(' ').map(function(w){return '<b class="wd">'+w.split('').map(function(c){k++;return '<span style="animation-delay:'+((seen||PV?.3:1.1)+k*.035)+'s">'+c+'</span>'}).join('')+'</b>'}).join(' ');
+if(!seen&&!PV&&!still){$$('.hero2 .kick,.hero2 .hsub,.hero2 .hcta,.hero2 .gb,.col figure,.col .tag').forEach(function(e){e.style.animationDelay=(parseFloat(getComputedStyle(e).animationDelay)+.8)+'s'})}
 
 /* Inhalte laden */
 var works=[],R=[],imgs=[];
@@ -445,7 +491,7 @@ Promise.all([load('data/arbeiten.json',[]),load('data/settings.json',{}),load('d
  works=(Array.isArray(r[0])?r[0]:[]).map(function(w){return img(w.src)}).filter(Boolean);var S=r[1]||{},W=r[2]||{};
  if(works.length){imgs=works;var c=$$('.col img');c.forEach(function(im,i){if(works[i])im.src=works[i]});$$('.tile img').forEach(function(im,i){if(works[i+3])im.src=works[i+3]})}
  else{imgs=[];for(var i=1;i<=23;i++)imgs.push(ROOT+'img/arbeiten/feffy-'+(i<10?'0':'')+i+'.jpg')}
- renderGrid();renderHS();
+ renderGrid();renderHS();setTimeout(cv,50);
  var gr=String(S.gRating||'5,0'),gc=String(S.gCount||'25');$('#gScore').textContent=gr;$('#gCnt').textContent='aus '+gc+' Bewertungen';$('#gbTxt').textContent=gr+' · '+gc+' Google-Bewertungen';
  var dep=S.dep||{};$('#pK').textContent=(+dep.klein||50)+' €';$('#pH').textContent=(+dep.halb||100)+' €';
  if(S.wa){var wa=String(S.wa).replace(/\D/g,'');$$('a[href^="https://wa.me/"]').forEach(function(a){a.href='https://wa.me/'+wa})}
@@ -501,6 +547,8 @@ $('#grid').addEventListener('click',function(e){var a=e.target.closest('a');if(!
 lb.querySelector('.x').onclick=function(){lb.classList.remove('o')};lb.querySelector('.p').onclick=function(){show(cI-1)};lb.querySelector('.n').onclick=function(){show(cI+1)};
 lb.onclick=function(e){if(e.target===lb)lb.classList.remove('o')};addEventListener('keydown',function(e){if(!lb.classList.contains('o'))return;if(e.key==='Escape')lb.classList.remove('o');if(e.key==='ArrowLeft')show(cI-1);if(e.key==='ArrowRight')show(cI+1)});
 var tb=$$('#tabs button');tb.forEach(function(b){b.onclick=function(){tb.forEach(function(x){x.classList.remove('a')});[0,1,2].forEach(function(i){$('#pf'+i).classList.remove('a')});b.classList.add('a');$('#pf'+b.dataset.t).classList.add('a')}});
+var G=$('#grid');function cv(){var a=G.querySelectorAll('a'),n=a.length;if(!n)return;var w=a[0].offsetWidth+12,i=Math.min(n-1,Math.round(G.scrollLeft/w));$('#cvNum').textContent=(i+1)+' / '+n;var bw=100/n;$('#cvBar').style.width=bw+'%';$('#cvBar').style.left=(i*bw)+'%'}
+G.addEventListener('scroll',cv,{passive:true});$('#cvPrev').onclick=function(){G.scrollBy({left:-(G.querySelector('a').offsetWidth+12),behavior:'smooth'})};$('#cvNext').onclick=function(){G.scrollBy({left:G.querySelector('a').offsetWidth+12,behavior:'smooth'})};setTimeout(cv,600);
 addEventListener('hashchange',function(){route()});route(true);
 })();
 </script></body></html>
