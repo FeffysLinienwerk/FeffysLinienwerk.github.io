@@ -975,7 +975,7 @@ html.js .rv.on{opacity:1;transform:none}
 <script>
 {
 document.documentElement.classList.add('js');
-const BUILD='1795896318';
+const BUILD='1795896558';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PAYPAL='FeffysLinienwerk',OWNER='FeffysLinienwerk',REPO='FeffysLinienwerk.github.io',BR='main';
@@ -1049,7 +1049,7 @@ let tx=null;$('#lb').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},
 $('#lb').addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)openLB(lbI+(d<0?1:-1));tx=null});
 /* ---------- Einstellungen / Texte (im Admin bearbeitbar) ---------- */
 const DEF={kick:'Tattoo Studio · Horn-Bad Meinberg',bio:'No fixed style – filigran, minimalistisch oder ausdrucksstark. Ohne Stress, ohne Zeitdruck.',
- open:true,avText:'',dep:{klein:50,halb:100},tips:'Komm bitte ausgeschlafen und mit vollem Magen, und trink vorher keinen Alkohol. Zieh bequeme Kleidung an, bei der die Stelle fürs Tattoo gut erreichbar ist. Und bring bitte deinen Ausweis mit.',depNote:'Die Anzahlung zahlst du per PayPal, sobald ich deinen Termin bestätigt habe. Sie wird vollständig auf den Endpreis angerechnet. Den Rest zahlst du am Termin in bar.',
+ open:true,avText:'',dep:{klein:50,halb:100},tips:'Komm bitte ausgeschlafen und mit vollem Magen, und nimm vorher keinen Alkohol und keine Drogen. Zieh bequeme Kleidung an, bei der die Stelle fürs Tattoo gut erreichbar ist. Und bring bitte deinen Ausweis mit.',depNote:'Die Anzahlung zahlst du per PayPal, sobald ich deinen Termin bestätigt habe. Sie wird vollständig auf den Endpreis angerechnet. Den Rest zahlst du am Termin in bar.',
  wa:'4915566573966',insta:'feffys_linienwerk',gRating:'',gCount:'',gReviews:[],mail:'feffyslinienwerk@gmail.com',paypal:'FeffysLinienwerk',
  intro:'Schön, dass du da bist und dir die Zeit für mein Formular nimmst! Bitte gib deine Daten wahrheitsgemäß an – das erleichtert mir die Kontaktaufnahme und die Beratung zu deinem Tattoo.',
  infos:[{t:'Booking Info',x:'Tattoo-Anfragen am liebsten über das Anfrage-Formular. Dort fragst du alles Wichtige ab – Motiv, Körperstelle, Größe und Referenzbilder. So habe ich alles im Überblick und kann dich am besten beraten.\n\nNach deiner Anfrage melde ich mich zeitnah per WhatsApp oder E-Mail bei dir. Danach besprechen wir alles Weitere zu Termin, Preis und Anzahlung.'},
