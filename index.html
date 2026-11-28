@@ -259,6 +259,36 @@ html.on-start .top{opacity:0;pointer-events:none}html.on-start footer{display:no
 .fl .p,.pr b{color:#fff}
 .kick::before,.mark i{background:#fff}
 
+
+.strip{margin-top:clamp(10px,1.6svh,16px)}
+.sh{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--mute);margin-bottom:6px;letter-spacing:.04em}
+.sh a{color:var(--ink);text-decoration:none;min-height:28px;display:inline-flex;align-items:center}
+.sr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.sr button{height:clamp(54px,9svh,100px);padding:0;border:1px solid rgba(255,255,255,.12);border-radius:12px;overflow:hidden;background:#151515;cursor:pointer}
+.sr img,.wgrid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s var(--ease)}
+.sr button:hover img,.wgrid button:hover img{transform:scale(1.06)}
+@media(max-height:600px){.strip{display:none!important}}
+.wgrid{columns:3 220px;column-gap:12px}
+.wgrid button{display:block;width:100%;margin:0 0 12px;padding:0;border:0;border-radius:16px;overflow:hidden;background:#151515;cursor:zoom-in;break-inside:avoid}
+.wgrid img{height:auto}
+.lb{position:fixed;inset:0;z-index:120;background:rgba(5,5,5,.94);display:grid;place-items:center;padding:56px 12px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:fade .3s ease}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;animation:pageIn .4s var(--ease)}
+.lbx,.lbn{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(20,20,20,.6);color:#fff;font-size:20px;cursor:pointer}
+.lbx{top:max(12px,env(safe-area-inset-top));right:12px}.lbp{left:12px;top:50%;margin-top:-24px}.lbnx{right:12px;top:50%;margin-top:-24px}
+.lbc{position:absolute;bottom:max(16px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:13px;color:#aaa}
+.athumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:16px}
+.ath{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#111}
+.ath img{width:100%;height:100%;object-fit:cover}
+.ath button{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.7);color:#fff;cursor:pointer}
+.ath .up{right:auto;left:4px}
+.arow{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line)}
+.arow>div{flex:1 1 160px}
+.arow img{width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--paper)}
+.how{margin-top:14px;color:var(--mute);font-size:14.5px}.how summary{cursor:pointer;color:var(--ink);min-height:44px;display:flex;align-items:center}
+.how ol{padding-left:1.2em;margin:4px 0 0}.how li{margin:6px 0}
+#admArea.busy .adm{opacity:.55;pointer-events:none}
+.fl .im img{width:100%;height:100%;object-fit:cover}
+
 /* Reveal */
 html.js .rv{opacity:0;transform:translateY(34px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
 html.js .rv.on{opacity:1;transform:none}
@@ -287,10 +317,11 @@ html.js .rv.on{opacity:1;transform:none}
       <a class="tile l-in" style="--d:2" href="#termin"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="15.5" cy="15" r="1.4"/></svg></span><span class="tt"><b>Freie Termine</b><small>direkt Wunschtermin wählen</small></span><span class="ta">→</span></a>
       <a class="tile l-in" style="--d:3" href="#wannado"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4a8 8 0 1 0 5 13.5A6.5 6.5 0 0 1 15 4z"/><path d="M19 4l.6 1.6 1.6.6-1.6.6L19 8.4l-.6-1.6-1.6-.6 1.6-.6z"/></svg></span><span class="tt"><b>Wannados</b><small>fertige Motive, feste Preise</small></span><span class="ta">→</span></a>
     </nav>
+    <div class="strip l-in" style="--d:3.6" id="strip" hidden><div class="sh"><span>Meine Arbeiten</span><a href="#arbeiten" id="stripAll">Ansehen →</a></div><div class="sr" id="stripRow"></div></div>
     <nav class="chips" aria-label="Weitere Links">
       <a class="chip l-in" style="--d:4" href="https://wa.me/4915566573966" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"/><path d="M9 10.5c.3 1.8 2 3.6 4 4"/></svg><span>WhatsApp</span></a>
       <a class="chip l-in" style="--d:4.5" href="#infos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.1"/></svg><span>Infos</span></a>
-      <a class="chip l-in" style="--d:5" href="https://feffyslinienwerk.de" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 16l5-5 4 4 2.5-2.5 5.5 5"/><circle cx="15.5" cy="9" r="1.5"/></svg><span>Portfolio</span></a>
+      <a class="chip l-in" style="--d:5" href="#arbeiten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 16l5-5 4 4 2.5-2.5 5.5 5"/><circle cx="15.5" cy="9" r="1.5"/></svg><span>Arbeiten</span></a>
       <a class="chip l-in" style="--d:5.5" href="https://www.google.com/maps/search/?api=1&amp;query=Externsteiner+Stra%C3%9Fe+1+32805+Horn-Bad+Meinberg" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Anfahrt</span></a>
     </nav>
     <p class="mini l-in" style="--d:6"><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a><a href="#agb">AGB</a></p>
@@ -321,7 +352,7 @@ html.js .rv.on{opacity:1;transform:none}
   <a class="back" href="#start">← Zurück</a>
   <h2>Wanna<em>dos</em></h2><p class="intro-t">Fertige Motive zum festen Preis. Jedes wird nur ein einziges Mal gestochen – danach ist es vergeben.</p>
   <div class="flash" id="flashList"></div>
-  <p class="note" style="margin-top:18px">Beispielmotive für die Vorschau.</p>
+  
 </div></section>
 
 <section class="page" id="v-termin" hidden><div class="in" style="max-width:1140px">
@@ -488,27 +519,51 @@ html.js .rv.on{opacity:1;transform:none}
 <h3>Umsatzsteuer-ID</h3>
 <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz:<br>DE454630769</p></div></section>
 
-<section class="page" id="v-admin" hidden><div class="in" style="max-width:1240px">
+<section class="page" id="v-admin" hidden><div class="in" style="max-width:1140px">
   <a class="back" href="#start">← Zurück</a>
-  <h2>Atelier-<em>Admin</em></h2><p class="intro-t">Vorschau: später mit Passwort geschützt. Änderungen gelten hier nur bis zum Neuladen.</p>
-  <div class="adm">
-    <div class="box"><h3>Freie Termine</h3>
-      <form id="slotForm"><div class="two"><div class="fld"><label for="s-tag">Tag</label><input type="date" id="s-tag"></div><div class="fld"><label for="s-zeit">Uhrzeit</label><input type="time" id="s-zeit" value="11:00"></div></div>
-      <button class="btn sm pri" type="submit">Freigeben</button></form>
-      <div id="slotList" class="slots"></div></div>
-    <div class="box"><h3>Anfragen</h3><div id="reqList"></div></div>
-    <div class="box"><h3>Wannado hochladen</h3>
-      <form id="flForm">
-        <label class="drop"><span class="th">＋</span><span style="color:var(--ink)">Motiv-Bild wählen</span><input type="file" id="a-img" accept="image/*"></label>
-        <div class="fld"><label for="a-tit">Titel</label><input id="a-tit" placeholder="z. B. Mondsichel"></div>
-        <div class="two"><div class="fld"><label for="a-cm">Größe in cm</label><input id="a-cm" placeholder="6 × 6"></div><div class="fld"><label for="a-pr">Preis in €</label><input id="a-pr" inputmode="numeric"></div></div>
-        <div class="fld"><label for="a-dauer">Dauer</label><select id="a-dauer"><option value="klein">bis 3 Std. – 50 € Anzahlung</option><option value="halb">ab 3 Std. – 100 € Anzahlung</option></select></div>
-        <button class="btn sm pri" type="submit">Motiv hinzufügen</button>
-      </form></div>
-    <div class="box"><h3>Meine Arbeiten</h3>
-      <form id="wkForm"><label class="drop"><span class="th">＋</span><span style="color:var(--ink)">Foto wählen</span><input type="file" id="w-img" accept="image/*"></label><button class="btn sm pri" type="submit">Hinzufügen</button></form></div>
+  <h2>Atelier-<em>Admin</em></h2>
+  <div class="box" id="admLogin" style="max-width:620px">
+    <h3>Anmelden</h3>
+    <p class="note">Gib einmalig deinen GitHub-Schlüssel ein. Er bleibt nur auf diesem Gerät gespeichert.</p>
+    <form id="tokForm"><div class="fld"><label for="tok">GitHub-Schlüssel</label><input id="tok" type="password" autocomplete="off" spellcheck="false"></div><button class="btn sm pri" type="submit">Anmelden</button></form>
+    <p class="err" id="tokErr" role="alert"></p>
+    <details class="how"><summary>So bekommst du den Schlüssel</summary><ol>
+      <li>Auf github.com mit dem Konto FeffysLinienwerk anmelden.</li>
+      <li>Profilbild → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.</li>
+      <li>Name „Website“, Ablauf z. B. 1 Jahr. Bei „Repository access“: Only select repositories → FeffysLinienwerk.github.io.</li>
+      <li>Unter Permissions → Repository permissions → Contents: Read and write.</li>
+      <li>Generate token, den Schlüssel kopieren und hier einfügen.</li></ol></details>
+  </div>
+  <div id="admArea" hidden>
+    <div class="row" style="justify-content:space-between;margin-bottom:18px"><p class="note" id="admStatus" role="status" style="margin:0"></p><button class="btn sm" id="logout" type="button">Abmelden</button></div>
+    <div class="adm">
+      <div class="box"><h3>Freie Termine</h3>
+        <form id="slotForm"><div class="two"><div class="fld"><label for="s-tag">Tag</label><input type="date" id="s-tag"></div><div class="fld"><label for="s-zeit">Uhrzeit</label><input type="time" id="s-zeit" value="11:00"></div></div>
+        <button class="btn sm pri" type="submit">Freigeben</button></form>
+        <div id="admSlots" class="slots"></div><p class="note">Antippen entfernt einen Termin.</p></div>
+      <div class="box"><h3>Meine Arbeiten</h3>
+        <form id="wkForm"><label class="drop"><span class="th">＋</span><span id="wkName" style="color:var(--ink)">Fotos wählen (mehrere möglich)</span><input type="file" id="w-img" accept="image/*" multiple></label><button class="btn sm pri" type="submit">Hochladen</button></form>
+        <div class="athumbs" id="admWorks"></div><p class="note">Die ersten 4 Fotos erscheinen auf der Startseite. ← schiebt ein Foto nach vorne.</p></div>
+      <div class="box" style="grid-column:1/-1"><h3>Wannados</h3>
+        <form id="flForm">
+          <label class="drop"><span class="th">＋</span><span id="flName" style="color:var(--ink)">Motiv-Bild wählen</span><input type="file" id="a-img" accept="image/*"></label>
+          <div class="fld"><label for="a-tit">Titel</label><input id="a-tit" placeholder="z. B. Mondsichel" maxlength="80"></div>
+          <div class="two"><div class="fld"><label for="a-cm">Größe in cm</label><input id="a-cm" placeholder="6 × 6" maxlength="30"></div><div class="fld"><label for="a-pr">Preis in €</label><input id="a-pr" inputmode="decimal" maxlength="8"></div></div>
+          <div class="fld"><label for="a-dauer">Dauer</label><select id="a-dauer"><option value="klein">bis 3 Std. – 50 € Anzahlung</option><option value="halb">ab 3 Std. – 100 € Anzahlung</option></select></div>
+          <button class="btn sm pri" type="submit">Wannado hinzufügen</button>
+        </form>
+        <div id="admFlash" style="margin-top:18px"></div></div>
+    </div>
   </div>
 </div></section>
+
+<section class="page" id="v-arbeiten" hidden><div class="in" style="max-width:1240px">
+  <a class="back" href="#start">← Zurück</a>
+  <h2>Meine <em>Arbeiten</em></h2><p class="intro-t">Eine Auswahl meiner Tattoos – frisch gestochen und abgeheilt.</p>
+  <div class="wgrid" id="wgrid"></div>
+</div></section>
+
+<div class="lb" id="lb" hidden role="dialog" aria-label="Bild groß"><button class="lbx" id="lbX" type="button" aria-label="Schließen">✕</button><button class="lbn lbp" id="lbP" type="button" aria-label="Vorheriges Bild">‹</button><img id="lbImg" alt="Tattoo von Feffy"><button class="lbn lbnx" id="lbN" type="button" aria-label="Nächstes Bild">›</button><span class="lbc" id="lbC"></span></div>
 
 <footer><div class="fin">
   <div><div class="big">Feffy's Linienwerk</div><p class="note" style="margin:10px 0 0">Externsteiner Straße 1 · 32805 Horn-Bad Meinberg<br>Termine nur nach Vereinbarung</p></div>
@@ -520,55 +575,54 @@ html.js .rv.on{opacity:1;transform:none}
 document.documentElement.classList.add('js');
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const PAYPAL='FeffysLinienwerk';
+const PAYPAL='FeffysLinienwerk',OWNER='FeffysLinienwerk',REPO='FeffysLinienwerk.github.io',BR='main';
 const DEP={klein:50,halb:100,gross:null};
 const DLAB={klein:'bis 3 Std.',halb:'ab 3 Std.',gross:'Großes Projekt'};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* Buchstaben-Animation im Namen */
 let delay=reduce?0:1.45;
 $$('[data-split]').forEach(el=>{el.innerHTML=[...el.textContent].map(c=>`<span class="ch" style="animation-delay:${(delay+=.055).toFixed(2)}s">${c===' '?'&nbsp;':esc(c)}</span>`).join('');delay+=.1});
-if($('#mq'))$('#mq').innerHTML=Array(2).fill(['Feel comfortable','Be yourself','Filigran','Minimalistisch','Ausdrucksstark','Wannados','No fixed style']).flat().map(w=>`<span>${w}</span>`).join('');
-/* Linien-Motive (zeichnen sich selbst) */
-const L='pathLength="1" fill="none" stroke="#1a1513" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
-const art={
- mond:`<svg class="draw" viewBox="0 0 100 100"><path ${L} d="M62 22a30 30 0 1 0 0 56a24 24 0 1 1 0-56z"/><path ${L} d="M74 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path ${L} d="M80 58l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></svg>`,
- auge:`<svg class="draw" viewBox="0 0 100 100"><path ${L} d="M18 50q32-30 64 0q-32 30-64 0z"/><circle ${L} cx="50" cy="50" r="11"/><circle ${L} cx="50" cy="50" r="4"/><path ${L} d="M50 24v-10M34 28l-5-8M66 28l5-8M50 76v10M34 72l-5 8M66 72l5 8"/></svg>`,
- blume:`<svg class="draw" viewBox="0 0 100 100"><path ${L} d="M50 90V48"/><path ${L} d="M50 72q-16-2-20-15q15 0 20 15zM50 63q13-2 17-13q-13 0-17 13z"/><path ${L} d="M50 48q-15-6-11-24q7 9 11 4q4 5 11-4q4 18-11 24z"/></svg>`,
- welle:`<svg class="draw" viewBox="0 0 100 100"><circle ${L} cx="50" cy="50" r="31"/><path ${L} d="M21 58q8-10 16 0t16 0t16 0t11-2"/><path ${L} d="M25 67q8-8 14 0t14 0t14 0t10-2"/><circle ${L} cx="62" cy="37" r="7"/></svg>`,
- schlange:`<svg class="draw" viewBox="0 0 100 100"><path ${L} d="M30 84q-14-14 8-24t18-24q-6-12 12-16"/><path ${L} d="M68 20q8-2 10 4t-8 6"/><path ${L} d="M30 84q6 4 14 0"/></svg>`,
- dolch:`<svg class="draw" viewBox="0 0 100 100"><path ${L} d="M50 12v54"/><path ${L} d="M44 18l6-6 6 6v44h-12z"/><path ${L} d="M34 66h32M46 66v14h8V66M50 80v8"/><circle ${L} cx="50" cy="90" r="2"/></svg>`};
-const flash=[
- {t:'Mondsichel',cm:'6 × 6',p:80,d:'klein',a:art.mond},
- {t:'Allsehendes Auge',cm:'8 × 5',p:120,d:'klein',a:art.auge},
- {t:'Wildblume',cm:'12 × 5',p:150,d:'klein',a:art.blume,gone:true},
- {t:'Welle im Kreis',cm:'10 × 10',p:260,d:'halb',a:art.welle},
- {t:'Schlange',cm:'14 × 6',p:220,d:'halb',a:art.schlange},
- {t:'Dolch',cm:'10 × 3',p:110,d:'klein',a:art.dolch}];
-const works=[art.welle,art.mond,art.schlange,art.auge,art.dolch,art.blume].map(a=>({a}));
+/* Daten */
+let works=[],flash=[],slots={};
 const fmt=d=>d.toISOString().slice(0,10);
-const today=new Date();today.setHours(0,0,0,0);
-const slots={};
-[3,4,9,12,16,17,24,31].forEach((o,i)=>{const d=new Date(Date.UTC(today.getFullYear(),today.getMonth(),today.getDate()+o));slots[fmt(d)]=i%2?['10:00','14:30']:['12:00']});
-const reqs=[{name:'Lena K.',mail:'lena@example.de',tag:Object.keys(slots)[0],zeit:'12:00',idee:'Kleine Mondsichel hinterm Ohr',cm:'4 × 4',ort:'hinter dem Ohr',d:'klein',st:'neu'}];
-let mode='termin',mon=new Date(today.getFullYear(),today.getMonth(),1),selDay=null,selTime=null,selMotiv=null,refUrl=null;
-/* Reveal + Zeichnen beim Scrollen */
+const now=new Date(),todayK=fmt(new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())));
+let mode='termin',mon=new Date(now.getFullYear(),now.getMonth(),1),selDay=null,selTime=null,selMotiv=null,refName=null;
+const futureDays=()=>Object.keys(slots).filter(k=>k>=todayK&&slots[k]&&slots[k].length).sort();
+const fresh={};
+const imgSrc=p=>fresh[p]||(/^img\/[\w\/.-]+$/.test(p||'')?p:'');
+async function loadJSON(p,def){try{const r=await fetch(p+'?v='+Date.now(),{cache:'no-store'});return r.ok?await r.json():def}catch(e){return def}}
+async function loadAll(){
+ const [w,f,s]=await Promise.all([loadJSON('data/arbeiten.json',[]),loadJSON('data/wannados.json',[]),loadJSON('data/termine.json',{})]);
+ works=Array.isArray(w)?w:[];flash=Array.isArray(f)?f:[];slots=s&&typeof s==='object'?s:{};
+ const fd=futureDays()[0];if(fd){const d=new Date(fd+'T12:00');mon=new Date(d.getFullYear(),d.getMonth(),1)}
+ renderAll();}
+function renderAll(){renderStrip();renderGallery();renderFlash();renderCal();renderAdmin();}
+/* Reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
 const watch=()=>$$('.rv:not(.on),.draw:not(.on)').forEach(el=>io.observe(el));
-/* Galerie */
-function renderWorks(){if(!$('#gal'))return;$('#gal').innerHTML=works.map(w=>`<figure>${w.img?`<img src="${w.img}" alt="Tattoo von Feffy">`:w.a}</figure>`).join('');watch();}
-const gStep=d=>{const g=$('#gal'),f=g.querySelector('figure');g.scrollBy({left:d*(f?f.offsetWidth+14:300),behavior:'smooth'})};
-if($('#gal')){$('#gPrev').onclick=()=>gStep(-1);$('#gNext').onclick=()=>gStep(1);}
-$('#gal')&&$('#gal').addEventListener('keydown',e=>{if(e.key==='ArrowRight')gStep(1);if(e.key==='ArrowLeft')gStep(-1)});
-/* Flash */
+/* Meine Arbeiten: Leiste + Galerie + Großansicht */
+function renderStrip(){const s=$('#strip');if(!s)return;s.hidden=!works.length;
+ $('#stripRow').innerHTML=works.slice(0,4).map((w,i)=>`<button type="button" data-lb="${i}" aria-label="Tattoo ${i+1} groß ansehen"><img src="${esc(imgSrc(w.src))}" alt="" loading="lazy"></button>`).join('');
+ $('#stripAll').textContent=works.length>4?`Alle ${works.length} ansehen →`:'Ansehen →';}
+function renderGallery(){$('#wgrid').innerHTML=works.length?works.map((w,i)=>`<button type="button" class="rv" data-lb="${i}" aria-label="Tattoo ${i+1} groß ansehen"><img src="${esc(imgSrc(w.src))}" alt="Tattoo von Feffy" loading="lazy"></button>`).join(''):'<p class="note">Hier erscheinen bald meine Arbeiten. Bis dahin findest du welche auf <a href="https://feffyslinienwerk.de" rel="noopener">feffyslinienwerk.de</a>.</p>';watch();}
+let lbI=0;
+function openLB(i){if(!works.length)return;lbI=(i+works.length)%works.length;$('#lbImg').src=imgSrc(works[lbI].src);$('#lbC').textContent=`${lbI+1} / ${works.length}`;$('#lb').hidden=false;document.body.style.overflow='hidden';}
+function closeLB(){$('#lb').hidden=true;document.body.style.overflow='';}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(b)openLB(+b.dataset.lb)});
+$('#lbX').onclick=closeLB;$('#lbP').onclick=()=>openLB(lbI-1);$('#lbN').onclick=()=>openLB(lbI+1);
+$('#lb').addEventListener('click',e=>{if(e.target.id==='lb')closeLB()});
+addEventListener('keydown',e=>{if($('#lb').hidden)return;if(e.key==='Escape')closeLB();if(e.key==='ArrowRight')openLB(lbI+1);if(e.key==='ArrowLeft')openLB(lbI-1)});
+let tx=null;$('#lb').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+$('#lb').addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)openLB(lbI+(d<0?1:-1));tx=null});
+/* Wannados */
 function renderFlash(){
- $('#flashList').innerHTML=flash.map((f,i)=>`<article class="fl rv${f.gone?' gone':''}" style="transition-delay:${(i%3)*.08}s"><div class="card"><div class="im">${f.img?`<img src="${f.img}" alt="${esc(f.t)}">`:f.a}</div>
- <div class="tx"><div class="row1"><h3>${esc(f.t)}</h3><span class="p">${esc(f.p)} €</span></div><span class="me">${esc(f.cm)} cm · ${DLAB[f.d]} · Anzahlung ${DEP[f.d]} €</span></div>
- ${f.gone?'':`<button class="btn sm" data-m="${i}">Dieses Motiv anfragen <span class="ar">→</span></button>`}</div></article>`).join('');watch();}
-$('#flashList').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;selMotiv=+b.dataset.m;location.hash='termin';});
+ $('#flashList').innerHTML=flash.length?flash.map((f,i)=>`<article class="fl rv${f.gone?' gone':''}" style="transition-delay:${(i%3)*.08}s"><div class="card"><div class="im"><img src="${esc(imgSrc(f.src))}" alt="${esc(f.t)}" loading="lazy"></div>
+ <div class="tx"><div class="row1"><h3>${esc(f.t)}</h3><span class="p">${esc(f.p)} €</span></div><span class="me">${f.cm?esc(f.cm)+' cm · ':''}${DLAB[f.d]||''} · Anzahlung ${DEP[f.d]||50} €</span></div>
+ ${f.gone?'':`<button class="btn sm" data-m="${i}">Dieses Motiv anfragen <span class="ar">→</span></button>`}</div></article>`).join(''):'<p class="note">Gerade sind keine Wannados online – schau bald wieder vorbei oder schick mir eine <a href="#anfrage">Tattoo-Anfrage</a>.</p>';watch();}
+$('#flashList').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;selMotiv=+b.dataset.m;location.hash=futureDays().length?'termin':'anfrage';});
 if(matchMedia('(pointer:fine)').matches&&!reduce){
- $('#flashList').addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-4px)`});
+ $('#flashList').addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*6}deg) rotateX(${-y*6}deg) translateY(-4px)`});
  $('#flashList').addEventListener('pointerout',e=>{const c=e.target.closest('.card');if(c&&!c.contains(e.relatedTarget))c.style.transform=''});
- const g=$('#glow');addEventListener('pointermove',e=>{g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'});
 }
 /* Kalender */
 function renderCal(){
@@ -576,22 +630,25 @@ function renderCal(){
  $('#mon').textContent=mon.toLocaleDateString('de-DE',{month:'long',year:'numeric'});
  const first=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate();
  let h=['Mo','Di','Mi','Do','Fr','Sa','So'].map(w=>`<span class="wd">${w}</span>`).join('')+'<span></span>'.repeat(first);
- for(let d=1;d<=days;d++){const k=fmt(new Date(Date.UTC(y,m,d)));const f=slots[k]&&slots[k].length&&new Date(y,m,d)>=today;
+ for(let d=1;d<=days;d++){const k=fmt(new Date(Date.UTC(y,m,d)));const f=k>=todayK&&slots[k]&&slots[k].length;
   h+=`<button type="button" ${f?`class="free${k===selDay?' sel':''}" data-d="${k}" aria-label="${d}. – freie Zeiten"`:'disabled'}>${d}</button>`}
  $('#grid').innerHTML=h;
- $('#slots').innerHTML=selDay&&slots[selDay]&&slots[selDay].length?slots[selDay].map((t,i)=>`<button type="button" class="slot${t===selTime?' sel':''}" data-t="${t}" style="animation-delay:${i*.06}s">${t} Uhr</button>`).join(''):'<span class="note">Tage mit rotem Punkt haben freie Zeiten. (Vorschau: Beispieltermine)</span>';}
+ const any=futureDays().length;
+ $('#slots').innerHTML=selDay&&slots[selDay]&&slots[selDay].length?slots[selDay].map((t,i)=>`<button type="button" class="slot${t===selTime?' sel':''}" data-t="${esc(t)}" style="animation-delay:${i*.06}s">${esc(t)} Uhr</button>`).join(''):
+  any?'<span class="note">Tage mit Punkt haben freie Zeiten.</span>':'<span class="note">Gerade sind keine freien Termine eingetragen. Schick mir gern eine <a href="#anfrage">Tattoo-Anfrage</a> – ich melde mich mit einem Vorschlag.</span>';}
 $('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;selDay=b.dataset.d;selTime=null;renderCal();});
 $('#slots').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;selTime=b.dataset.t;renderCal();});
 $('#prev').onclick=()=>{mon.setMonth(mon.getMonth()-1);renderCal()};$('#next').onclick=()=>{mon.setMonth(mon.getMonth()+1);renderCal()};
-function depText(){const d=selMotiv!=null?flash[selMotiv].d:$('#f-dauer').value;const v=DEP[d];
+function depText(){const d=selMotiv!=null&&flash[selMotiv]?flash[selMotiv].d:$('#f-dauer').value;const v=DEP[d];
  $('#depInfo').textContent=v?`Anzahlung ${v} € per PayPal – fällig erst nach meiner Bestätigung und mit dem Endpreis verrechnet.`:'Die Anzahlung legen wir bei größeren Projekten gemeinsam fest.';}
 $('#f-dauer').onchange=depText;
-function renderMotiv(){const b=$('#motivBox');$('#ideeF').hidden=selMotiv!=null;$('#refL').hidden=selMotiv!=null;
- if(selMotiv==null){b.hidden=true;$('#f-dauer').disabled=false;return}
- const f=flash[selMotiv];b.hidden=false;$('#f-dauer').value=f.d;$('#f-dauer').disabled=true;
- b.innerHTML=`<div class="th">${f.img?`<img src="${f.img}" alt="">`:f.a.replace('class="draw"','')}</div><div style="flex:1"><h3 style="font-size:24px">${esc(f.t)}</h3><span class="note">Wannado · ${esc(f.cm)} cm · ${esc(f.p)} €</span></div><button type="button" class="btn sm" id="noM">Entfernen</button>`;
+function renderMotiv(){const b=$('#motivBox');const f=selMotiv!=null?flash[selMotiv]:null;$('#ideeF').hidden=!!f;$('#refL').hidden=!!f;
+ if(!f){selMotiv=null;b.hidden=true;$('#f-dauer').disabled=false;return}
+ b.hidden=false;$('#f-dauer').value=f.d;$('#f-dauer').disabled=true;
+ b.innerHTML=`<div class="th"><img src="${esc(imgSrc(f.src))}" alt=""></div><div style="flex:1"><h3 style="font-size:24px">${esc(f.t)}</h3><span class="note">Wannado · ${f.cm?esc(f.cm)+' cm · ':''}${esc(f.p)} €</span></div><button type="button" class="btn sm" id="noM">Entfernen</button>`;
  $('#noM').onclick=()=>{selMotiv=null;renderMotiv();depText()};}
-$('#f-ref').onchange=e=>{const f=e.target.files[0];refUrl=f?URL.createObjectURL(f):null;$('#refTh').innerHTML=refUrl?`<img src="${refUrl}" alt="">`:'＋'};
+$('#f-ref').onchange=e=>{const f=e.target.files[0];refName=f?f.name:null;$('#refTh').innerHTML=f?`<img src="${URL.createObjectURL(f)}" alt="">`:'＋'};
+const dDE=k=>new Date(k+'T12:00').toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'});
 $('#reqForm').addEventListener('submit',e=>{e.preventDefault();const via=e.submitter&&e.submitter.dataset.via||'mail';
  const v=id=>$(id).value.trim();let err='';
  if(mode==='termin'&&(!selDay||!selTime))err='Bitte wähle im Kalender einen Tag und eine Uhrzeit.';
@@ -600,43 +657,61 @@ $('#reqForm').addEventListener('submit',e=>{e.preventDefault();const via=e.submi
  else if(!/^\S+@\S+\.\S+$/.test(v('#f-mail')))err='Bitte gib eine gültige E-Mail an.';
  else if(!$('#f-agb').checked)err='Bitte bestätige AGB und Datenschutz.';
  $('#err').textContent=err;if(err)return;
- const f=selMotiv!=null?flash[selMotiv]:null;
- reqs.unshift({name:v('#f-name'),mail:v('#f-mail'),tel:v('#f-tel'),tag:mode==='termin'?selDay:null,zeit:mode==='termin'?selTime:'',idee:f?`Wannado: ${f.t}`:v('#f-idee'),cm:f?f.cm:v('#f-cm'),ort:v('#f-ort'),d:f?f.d:$('#f-dauer').value,ref:refUrl,st:'neu'});
- const rq=reqs[0],dep=DEP[rq.d];
- const msg=['Hallo Feffy, hier ist meine Tattoo-Anfrage:','',rq.tag?`Wunschtermin: ${dDE(rq.tag)} um ${rq.zeit} Uhr`:'Wunschtermin: nach Absprache',`Idee: ${rq.idee}`,rq.cm&&`Größe: ca. ${rq.cm} cm`,rq.ort&&`Körperstelle: ${rq.ort}`,`Dauer: ${DLAB[rq.d]}${dep?` (Anzahlung ${dep} €)`:''}`,'',`Name: ${rq.name}`,`E-Mail: ${rq.mail}`,rq.tel&&`Telefon: ${rq.tel}`,'',refUrl?'Mein Referenzbild hänge ich an.':'','AGB und Datenschutz habe ich gelesen, ich bin mindestens 18.'].filter(x=>x!==''&&x!=null&&x!==false).join('\n');
- const url=via==='wa'?'https://wa.me/4915566573966?text='+encodeURIComponent(msg):'mailto:feffyslinienwerk@gmail.com?subject='+encodeURIComponent('Tattoo-Anfrage von '+rq.name)+'&body='+encodeURIComponent(msg);
+ const f=selMotiv!=null?flash[selMotiv]:null,d=f?f.d:$('#f-dauer').value,dep=DEP[d];
+ const msg=['Hallo Feffy, hier ist meine Tattoo-Anfrage:','',mode==='termin'?`Wunschtermin: ${dDE(selDay)} um ${selTime} Uhr`:'Wunschtermin: nach Absprache',f?`Wannado: ${f.t} (${f.p} €)`:`Idee: ${v('#f-idee')}`,(f?f.cm:v('#f-cm'))&&`Größe: ca. ${f?f.cm:v('#f-cm')} cm`,v('#f-ort')&&`Körperstelle: ${v('#f-ort')}`,`Dauer: ${DLAB[d]}${dep?` (Anzahlung ${dep} €)`:''}`,'',`Name: ${v('#f-name')}`,`E-Mail: ${v('#f-mail')}`,v('#f-tel')&&`Telefon: ${v('#f-tel')}`,'',refName?'Mein Referenzbild hänge ich an.':'','AGB und Datenschutz habe ich gelesen, ich bin mindestens 18.'].filter(x=>x!==''&&x!=null&&x!==false).join('\n');
+ const url=via==='wa'?'https://wa.me/4915566573966?text='+encodeURIComponent(msg):'mailto:feffyslinienwerk@gmail.com?subject='+encodeURIComponent('Tattoo-Anfrage von '+v('#f-name'))+'&body='+encodeURIComponent(msg);
  const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
- if(mode==='termin')slots[selDay]=slots[selDay].filter(t=>t!==selTime);
  $('#book').hidden=true;$('#tIntro').hidden=true;$('#tTitle').hidden=true;$('#okBox').hidden=false;
- e.target.reset();$('#refTh').textContent='＋';selDay=selTime=selMotiv=null;refUrl=null;renderAdmin();scrollTo({top:0,behavior:'smooth'});});
-/* Admin */
-const dDE=k=>new Date(k+'T12:00').toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'});
-function renderAdmin(){
- $('#slotList').innerHTML=Object.keys(slots).sort().flatMap(k=>slots[k].map(t=>`<button type="button" class="slot" data-k="${k}" data-t="${t}" aria-label="Termin entfernen">${dDE(k)} · ${t} ✕</button>`)).join('')||'<span class="note">Noch keine freien Termine.</span>';
- $('#reqList').innerHTML=reqs.map((r,i)=>{const dep=DEP[r.d];const link=`paypal.me/${PAYPAL}/${dep||'…'}EUR`;
-  return `<div class="req"><div class="row" style="justify-content:space-between"><h3 style="font-size:22px">${esc(r.name)}</h3><span class="st">${esc(r.st)}</span></div>
-  <span>${r.tag?dDE(r.tag)+' · '+esc(r.zeit)+' Uhr':'Wunschtermin offen'} · ${DLAB[r.d]}</span>
-  <span class="note">${esc(r.idee)} · ${esc(r.cm)} cm · ${esc(r.ort)}<br>${esc(r.mail)} ${esc(r.tel||'')}</span>
-  ${r.ref?`<img src="${r.ref}" alt="Referenzbild" style="max-width:140px;border-radius:12px">`:''}
-  ${r.st==='neu'?`<div class="row"><button class="btn sm pri" data-ok="${i}">Bestätigen + Zahllink</button><button class="btn sm" data-no="${i}">Absagen</button></div>`:''}
-  ${r.st==='bestätigt – Anzahlung offen'?`<span class="note">Gesendet: ${esc(link)}</span><div class="row"><button class="btn sm" data-paid="${i}">Anzahlung erhalten</button></div>`:''}</div>`}).join('');}
-$('#reqList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.ok)reqs[b.dataset.ok].st='bestätigt – Anzahlung offen';
- if(b.dataset.no){const r=reqs[b.dataset.no];r.st='abgesagt';if(r.tag)(slots[r.tag]=slots[r.tag]||[]).push(r.zeit)}
- if(b.dataset.paid)reqs[b.dataset.paid].st='fest gebucht ✓ · Erinnerungen geplant';
- renderAdmin();renderCal();});
-$('#slotList').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;slots[b.dataset.k]=slots[b.dataset.k].filter(t=>t!==b.dataset.t);renderAdmin();renderCal();});
-$('#slotForm').addEventListener('submit',e=>{e.preventDefault();const k=$('#s-tag').value,t=$('#s-zeit').value;if(!k||!t)return;
- const a=slots[k]=slots[k]||[];if(!a.includes(t)){a.push(t);a.sort()}renderAdmin();renderCal();});
-$('#flForm').addEventListener('submit',e=>{e.preventDefault();const f=$('#a-img').files[0];if(!f||!$('#a-tit').value.trim())return;
- flash.unshift({t:$('#a-tit').value.trim(),cm:$('#a-cm').value.trim(),p:$('#a-pr').value.trim(),d:$('#a-dauer').value,img:URL.createObjectURL(f)});e.target.reset();renderFlash();});
-$('#wkForm').addEventListener('submit',e=>{e.preventDefault();const f=$('#w-img').files[0];if(!f)return;works.unshift({img:URL.createObjectURL(f)});e.target.reset();renderWorks();});
+ e.target.reset();$('#refTh').textContent='＋';selDay=selTime=selMotiv=null;refName=null;scrollTo({top:0,behavior:'smooth'});});
+/* ---------- Admin (speichert über GitHub) ---------- */
+let TOKEN=null;try{TOKEN=localStorage.getItem('fl_tok')}catch(e){}
+const st=t=>{$('#admStatus').textContent=t};
+const api=(path,opt={})=>fetch(`https://api.github.com/repos/${OWNER}/${REPO}${path}`,{...opt,headers:{Authorization:'Bearer '+TOKEN,Accept:'application/vnd.github+json',...(opt.body?{'Content-Type':'application/json'}:{})}}).then(async r=>{if(!r.ok){const t=await r.text();const er=new Error(r.status+' '+t.slice(0,160));er.status=r.status;throw er}return r.status===204?null:r.json()});
+async function getSha(p){try{return (await api('/contents/'+p+'?ref='+BR)).sha}catch(e){if(e.status===404)return null;throw e}}
+async function putFile(p,b64,msg){const sha=await getSha(p);return api('/contents/'+p,{method:'PUT',body:JSON.stringify({message:msg,content:b64,branch:BR,...(sha?{sha}:{})})})}
+async function delFile(p,msg){const sha=await getSha(p);if(sha)await api('/contents/'+p,{method:'DELETE',body:JSON.stringify({message:msg,sha,branch:BR})})}
+const b64u=s=>{const b=new TextEncoder().encode(s);let o='';for(let i=0;i<b.length;i+=8192)o+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(o)};
+const saveJSON=(p,d,m)=>putFile(p,b64u(JSON.stringify(d,null,1)),m);
+async function readAPI(p,def){try{const r=await api('/contents/'+p+'?ref='+BR);const bin=atob(r.content.replace(/\n/g,''));return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))))}catch(e){if(e.status===404)return def;throw e}}
+function resize(file,max=1600,q=.82){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',q).split(',')[1])};im.onerror=()=>rej(new Error('Bild konnte nicht gelesen werden – bitte als JPG oder PNG versuchen.'));im.src=u})}
+let queue=Promise.resolve();
+const run=(label,fn)=>{st(label+' …');$('#admArea').classList.add('busy');queue=queue.then(fn).then(()=>{st('Gespeichert ✓ – für alle sichtbar in ca. 1 Minute.');renderAll()}).catch(e=>{st('Fehler: '+(e.status===401?'Schlüssel ungültig oder abgelaufen – bitte neu anmelden.':e.message))}).finally(()=>$('#admArea').classList.remove('busy'));};
+async function adminLogin(){
+ $('#admLogin').hidden=!!TOKEN;$('#admArea').hidden=!TOKEN;if(!TOKEN)return;
+ st('Lade Daten …');
+ try{const r=await api('');if(!r.permissions||!r.permissions.push)throw Object.assign(new Error('Der Schlüssel darf nicht schreiben (Contents: Read and write fehlt).'),{status:403});
+  const [w,f,s]=await Promise.all([readAPI('data/arbeiten.json',[]),readAPI('data/wannados.json',[]),readAPI('data/termine.json',{})]);works=w;flash=f;slots=s;renderAll();st('Angemeldet ✓');}
+ catch(e){st('');$('#tokErr').textContent=e.status===401?'Der Schlüssel stimmt nicht oder ist abgelaufen.':e.message;logout(false)}}
+function logout(clear=true){TOKEN=null;try{localStorage.removeItem('fl_tok')}catch(e){}$('#admLogin').hidden=false;$('#admArea').hidden=true;if(clear)$('#tokErr').textContent='';}
+$('#tokForm').addEventListener('submit',e=>{e.preventDefault();const t=$('#tok').value.trim();if(!t)return;TOKEN=t;try{localStorage.setItem('fl_tok',t)}catch(e){}$('#tok').value='';$('#tokErr').textContent='';adminLogin();});
+$('#logout').onclick=()=>logout();
+function renderAdmin(){if(!$('#admSlots'))return;
+ const ks=Object.keys(slots).filter(k=>k>=todayK).sort();
+ $('#admSlots').innerHTML=ks.flatMap(k=>(slots[k]||[]).map(t=>`<button type="button" class="slot" data-k="${esc(k)}" data-t="${esc(t)}" aria-label="Termin entfernen">${dDE(k)} · ${esc(t)} ✕</button>`)).join('')||'<span class="note">Noch keine freien Termine eingetragen.</span>';
+ $('#admWorks').innerHTML=works.map((w,i)=>`<div class="ath"><img src="${esc(imgSrc(w.src))}" alt=""><button type="button" data-wdel="${i}" aria-label="Foto löschen">✕</button>${i>0?`<button type="button" class="up" data-wup="${i}" aria-label="Nach vorne">←</button>`:''}</div>`).join('')||'<span class="note">Noch keine Fotos.</span>';
+ $('#admFlash').innerHTML=flash.map((f,i)=>`<div class="arow"><img src="${esc(imgSrc(f.src))}" alt=""><div><b>${esc(f.t)}</b><br><span class="note">${esc(f.cm)} cm · ${esc(f.p)} € · ${DLAB[f.d]}${f.gone?' · vergeben':''}</span></div><button type="button" class="btn sm" data-fgone="${i}">${f.gone?'Wieder frei':'Vergeben'}</button><button type="button" class="btn sm" data-fdel="${i}">Löschen</button></div>`).join('')||'<span class="note">Noch keine Wannados.</span>';}
+$('#slotForm').addEventListener('submit',e=>{e.preventDefault();const k=$('#s-tag').value,t=$('#s-zeit').value;if(!k||!t)return;if(k<todayK){st('Der Tag liegt in der Vergangenheit.');return}
+ run('Speichere Termin',async()=>{const a=slots[k]=slots[k]||[];if(!a.includes(t)){a.push(t);a.sort()}for(const x of Object.keys(slots))if(x<todayK||!slots[x].length)delete slots[x];await saveJSON('data/termine.json',slots,'Termin '+k+' '+t)});});
+$('#admSlots').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k,t=b.dataset.t;
+ run('Entferne Termin',async()=>{slots[k]=(slots[k]||[]).filter(x=>x!==t);if(!slots[k].length)delete slots[k];await saveJSON('data/termine.json',slots,'Termin entfernt '+k+' '+t)});});
+$('#wkForm').addEventListener('submit',e=>{e.preventDefault();const fs=[...$('#w-img').files];if(!fs.length)return;
+ run(`Lade ${fs.length} Foto${fs.length>1?'s':''} hoch`,async()=>{let n=0;for(const f of fs){const b=await resize(f);const p=`img/arbeiten/${Date.now()}-${n++}.jpg`;await putFile(p,b,'Foto hinzugefügt');fresh[p]='data:image/jpeg;base64,'+b;works.unshift({src:p})}await saveJSON('data/arbeiten.json',works,'Arbeiten aktualisiert');e.target.reset();$('#wkName').textContent='Fotos wählen (mehrere möglich)'});});
+$('#w-img').onchange=e=>{const n=e.target.files.length;$('#wkName').textContent=n?`${n} Foto${n>1?'s':''} ausgewählt`:'Fotos wählen (mehrere möglich)'};
+$('#a-img').onchange=e=>{const f=e.target.files[0];$('#flName').textContent=f?f.name:'Motiv-Bild wählen'};
+$('#admWorks').addEventListener('click',e=>{const d=e.target.closest('[data-wdel]'),u=e.target.closest('[data-wup]');
+ if(d){const i=+d.dataset.wdel,w=works[i];run('Lösche Foto',async()=>{works.splice(i,1);await saveJSON('data/arbeiten.json',works,'Foto entfernt');await delFile(w.src,'Foto gelöscht')})}
+ if(u){const i=+u.dataset.wup;run('Sortiere',async()=>{[works[i-1],works[i]]=[works[i],works[i-1]];await saveJSON('data/arbeiten.json',works,'Reihenfolge geändert')})}});
+$('#flForm').addEventListener('submit',e=>{e.preventDefault();const f=$('#a-img').files[0],t=$('#a-tit').value.trim(),p=$('#a-pr').value.trim();if(!f||!t||!p){st('Bitte Bild, Titel und Preis angeben.');return}
+ run('Lade Wannado hoch',async()=>{const b=await resize(f,1400);const path=`img/wannados/${Date.now()}.jpg`;await putFile(path,b,'Wannado-Bild');fresh[path]='data:image/jpeg;base64,'+b;flash.unshift({id:Date.now(),t,cm:$('#a-cm').value.trim(),p:+p.replace(',','.')||p,d:$('#a-dauer').value,src:path,gone:false});await saveJSON('data/wannados.json',flash,'Wannado: '+t);e.target.reset();$('#flName').textContent='Motiv-Bild wählen'});});
+$('#admFlash').addEventListener('click',e=>{const g=e.target.closest('[data-fgone]'),d=e.target.closest('[data-fdel]');
+ if(g){const i=+g.dataset.fgone;run('Speichere',async()=>{flash[i].gone=!flash[i].gone;await saveJSON('data/wannados.json',flash,'Wannado-Status')})}
+ if(d){const i=+d.dataset.fdel,f=flash[i];run('Lösche Wannado',async()=>{flash.splice(i,1);await saveJSON('data/wannados.json',flash,'Wannado entfernt');await delFile(f.src,'Wannado-Bild gelöscht')})}});
 /* Kopfzeile + Parallax */
 const top=$('#top'),hi=$('#heroImg');let ticking=false;
 addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{top.classList.toggle('solid',scrollY>20||!document.documentElement.classList.contains('on-start'));ticking=false})},{passive:true});
 if(!reduce&&matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>{if(!document.documentElement.classList.contains('on-start'))return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;hi.style.translate=`${x*-14}px ${y*-10}px`});
 /* Seiten */
-const views=['start','wannado','termin','infos','agb','datenschutz','impressum','admin'];
+const views=['start','wannado','termin','infos','arbeiten','agb','datenschutz','impressum','admin'];
 function route(){let v=location.hash.slice(1);
  const isA=v==='anfrage';const sec=isA?'termin':(views.includes(v)?v:'start');
  const go=()=>{views.forEach(x=>{const el=$('#v-'+x);if(el){el.hidden=x!==sec;el.classList.toggle('show',x===sec&&x!=='start')}});
@@ -645,12 +720,13 @@ function route(){let v=location.hash.slice(1);
    $('#tIntro').textContent=isA?'Erzähl mir von deiner Idee. Ich melde mich persönlich mit einem Terminvorschlag.':'Wähle einen freien Tag und eine Uhrzeit. Ich melde mich mit Bestätigung und dem PayPal-Link für die Anzahlung.';
    $('#book').style.gridTemplateColumns=isA?'minmax(0,1fr)':'';$('#book').style.maxWidth=isA?'680px':'';
    renderMotiv();depText();renderCal();}
+  if(sec==='admin')adminLogin();
   top.classList.toggle('solid',sec!=='start');document.documentElement.classList.toggle('on-start',sec==='start');
-  scrollTo(0,0);
-  watch();};
+  closeLB();scrollTo(0,0);watch();};
  if(document.startViewTransition&&!reduce)document.startViewTransition(go);else go();}
 addEventListener('hashchange',route);
-$('#s-tag').min=fmt(new Date(Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())));
-renderFlash();renderWorks();renderAdmin();route();
+$('#s-tag').min=todayK;
+route();loadAll();
 }
+
 </script></body></html>
