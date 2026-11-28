@@ -292,6 +292,7 @@ html.on-start .top{opacity:0;pointer-events:none}html.on-start footer{display:no
 .sgrid button{display:block;width:100%;margin:0 0 10px;padding:0;border:0;border-radius:14px;overflow:hidden;background:#151515;cursor:zoom-in;break-inside:avoid}
 .sgrid img{width:100%;height:auto;display:block;transition:transform .9s var(--ease)}
 .sgrid button:hover img{transform:scale(1.04)}
+.more{display:flex;justify-content:center;margin-top:clamp(20px,4vw,40px)}
 html.js .wv{opacity:0;transform:translateY(60px) scale(.96);filter:blur(8px);transition:opacity 1.6s var(--ease),transform 1.6s var(--ease),filter 1.6s var(--ease)}
 html.js .wv.on{opacity:1;transform:none;filter:none}
 html.on-start.scrolled .top{opacity:1;pointer-events:auto}
@@ -366,6 +367,7 @@ html.js .rv.on{opacity:1;transform:none}
 <section class="worksec" id="worksSec" hidden><div class="in" style="max-width:1240px">
   <div class="wh"><p class="kick">Portfolio</p><h2>Meine <em>Arbeiten</em></h2></div>
   <div class="sgrid" id="sgrid"></div>
+  <div class="more"><a class="btn pri" href="https://feffyslinienwerk.de" rel="noopener">Alle Arbeiten ansehen <span class="ar">→</span></a></div>
   <p class="mini" style="margin-top:40px"><a href="#anfrage">Tattoo anfragen</a><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a><a href="#agb">AGB</a></p>
 </div></section></div>
 
@@ -643,7 +645,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 const watch=()=>$$('.rv:not(.on),.draw:not(.on)').forEach(el=>io.observe(el));
 /* Meine Arbeiten: Leiste + Galerie + Großansicht */
 function renderStrip(){const has=works.length>0;$('#hint').hidden=!has;$('#worksSec').hidden=!has;
- $('#sgrid').innerHTML=works.map((w,i)=>`<button type="button" class="wv" style="transition-delay:${(i%2)*.15}s" data-lb="${i}" aria-label="Tattoo ${i+1} groß ansehen"><img src="${esc(imgSrc(w.src))}" alt="Tattoo von Feffy" loading="lazy"></button>`).join('');
+ $('#sgrid').innerHTML=works.slice(0,6).map((w,i)=>`<button type="button" class="wv" style="transition-delay:${(i%2)*.15}s" data-lb="${i}" aria-label="Tattoo ${i+1} groß ansehen"><img src="${esc(imgSrc(w.src))}" alt="Tattoo von Feffy" loading="lazy"></button>`).join('');
  $$('#sgrid .wv').forEach(el=>io.observe(el));}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-go="works"]');if(!a||!works.length)return;e.preventDefault();if(location.hash&&location.hash!=='#start'){history.pushState(null,'','#start');route();}setTimeout(()=>$('#worksSec').scrollIntoView({behavior:reduce?'auto':'smooth'}),60)});
 function renderGallery(){$('#wgrid').innerHTML=works.length?works.map((w,i)=>`<button type="button" class="rv" data-lb="${i}" aria-label="Tattoo ${i+1} groß ansehen"><img src="${esc(imgSrc(w.src))}" alt="Tattoo von Feffy" loading="lazy"></button>`).join(''):'<p class="note">Hier erscheinen bald meine Arbeiten. Bis dahin findest du welche auf <a href="https://feffyslinienwerk.de" rel="noopener">feffyslinienwerk.de</a>.</p>';watch();}
