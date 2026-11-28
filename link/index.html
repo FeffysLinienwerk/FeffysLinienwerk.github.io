@@ -533,6 +533,10 @@ html.on-start.scrolled .top{opacity:1;pointer-events:auto}
 .sheet.open .sh-opt:nth-of-type(2){animation-delay:.08s}.sheet.open .sh-opt:nth-of-type(3){animation-delay:.16s}.sheet.open .sh-opt:nth-of-type(4){animation-delay:.24s}
 @media(min-width:700px){.sheet{align-items:center}.sh-in{border-radius:26px;border-bottom:1px solid var(--line);transform:translateY(30px) scale(.97);opacity:0;transition:transform .45s var(--ease),opacity .35s}.sheet.open .sh-in{opacity:1}}
 
+.webbtn{display:grid;text-align:left;grid-template-columns:1fr auto;align-items:center;gap:0 12px;width:100%;margin-top:clamp(8px,1.4svh,12px);padding:12px 20px;border-radius:99px;border:1px solid rgba(255,255,255,.28);text-decoration:none;color:var(--ink);background:rgba(255,255,255,.03);transition:border-color .3s,background .3s}
+.webbtn span{font:400 17px/1.2 "Cormorant Garamond",serif;letter-spacing:.02em}.webbtn small{grid-row:2;font:400 11.5px Jost,sans-serif;color:var(--mute);letter-spacing:.06em}
+.webbtn i{grid-row:1/3;grid-column:2;font-style:normal;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;transition:transform .3s}
+.webbtn:hover{border-color:#fff;background:rgba(255,255,255,.07)}.webbtn:hover i{transform:translateX(3px)}
 .setf{display:grid;gap:8px}.sgrp{border-top:1px solid var(--line);padding:18px 0 6px;display:grid;gap:10px}.sgrp:first-child{border-top:0;padding-top:0}
 .sgrp h4{margin:0;font:500 13px Jost,sans-serif;letter-spacing:.08em;color:var(--mute)}
 .fld textarea.big{min-height:260px;font-size:14px;line-height:1.5}
@@ -656,6 +660,7 @@ html.js .rv.on{opacity:1;transform:none}
       <a class="chip l-in" style="--d:5" id="igChip" href="https://www.instagram.com/feffys_linienwerk/" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r=".6"/></svg><span>Instagram</span></a>
       <a class="chip l-in" style="--d:5.5" href="https://www.google.com/maps/search/?api=1&amp;query=Externsteiner+Stra%C3%9Fe+1+32805+Horn-Bad+Meinberg" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Anfahrt</span></a>
     </nav>
+    <a class="webbtn l-in" style="--d:5.8" href="/"><span>Zur Website</span><small>Über mich · Arbeiten · Pflege · Fragen</small><i aria-hidden="true">→</i></a>
     <p class="mini l-in" style="--d:6"><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a><a href="#agb">AGB</a></p>
   </div>
   <a class="hint" id="hint" href="#start" data-go="works" hidden><span>Meine Arbeiten</span><i aria-hidden="true"></i></a>
@@ -979,7 +984,7 @@ html.js .rv.on{opacity:1;transform:none}
 <script>
 {
 document.documentElement.classList.add('js');
-const BUILD='1795899661';
+const BUILD='1795899799';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PAYPAL='FeffysLinienwerk',OWNER='FeffysLinienwerk',REPO='FeffysLinienwerk.github.io',BR='main';
