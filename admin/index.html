@@ -14,7 +14,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .top .logo small{display:block;font:400 11px Jost;letter-spacing:.2em;color:var(--mute)}
 .st{font-size:13px;color:var(--mute);white-space:nowrap}.st.dirty{color:#f3d38a}.st.ok{color:var(--ok)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:none;cursor:pointer;font-size:15px;white-space:nowrap;text-decoration:none}
-.btn:hover{border-color:#fff}.btn.pri{background:var(--ink);color:#0a0a0a;border-color:var(--ink)}.btn:disabled{opacity:.4;cursor:default}
+a.btn,a.btn:visited{color:var(--ink)}a.btn.pri{color:#0a0a0a}.btn:hover{border-color:#fff}.btn.pri{background:var(--ink);color:#0a0a0a;border-color:var(--ink)}.btn:disabled{opacity:.4;cursor:default}
 .btn.sm{min-height:36px;padding:0 14px;font-size:14px}.btn.danger{border-color:rgba(255,120,120,.5);color:#ffb3b3}
 .app{display:grid;grid-template-columns:230px minmax(0,1fr) minmax(0,46%);height:calc(100vh - 69px);height:calc(100dvh - 69px)}
 nav{border-right:1px solid var(--line);padding:16px 10px;overflow:auto}
@@ -100,6 +100,13 @@ input:focus,textarea:focus{outline:none;border-color:rgba(255,255,255,.55)}
 <script>
 'use strict';
 window.__WEBDEF={
+ pages:{ueber:{kick:'About me',h1:'Hey, ich bin *Feffy!*',p:''},arbeiten:{kick:'My Work',h1:'Meine *Arbeiten*',p:'No fixed style. Ob filigran, minimalistisch, ausdrucksstark oder ausgefallen – jedes Motiv bringt etwas Eigenes mit.'},ablauf:{kick:'The Process',h1:'Ablauf & *Preise*',p:'Von deiner Idee bis zum fertigen Tattoo – entspannt, ehrlich und ohne Zeitdruck.'},pflege:{kick:'Ink Guide',h1:'Vorbereitung & *Pflege*',p:'Alle Pflegehinweise findest du hier – und du bekommst sie nach deinem Termin noch einmal persönlich.'},faq:{kick:'Häufige Fragen',h1:'Gut zu *wissen*',p:''},kontakt:{kick:'Kontakt & Termine',h1:'Lass uns *reden.*',p:''}},
+ tilesKick:'Entdecken',tilesHead:'Alles über dein *Tattoo*',
+ tiles:[{small:'Portfolio',title:'Meine Arbeiten',img:''},{small:'Hey, ich bin Feffy',title:'Über mich',img:''},{small:'50 € · 100 € · individuell',title:'Ablauf & Preise',img:''}],
+ quote2:'Ich nehme meine Arbeit ernst. Mich selbst allerdings nicht immer.',quote2by:'Feffy',
+ styles:[{t:'Filigran',x:'Feine Linien, viel Gefühl'},{t:'Minimalistisch',x:'Reduziert aufs Wesentliche'},{t:'Ausdrucksstark',x:'Motive mit Wirkung'},{t:'Ausgefallen',x:'Deine verrückte Idee'}],
+ pflegeTabs:['Vor dem Termin','Nach dem Termin','Während der Heilung'],
+ cta:{kick:'Bereit?',head:'Lass uns etwas *Bleibendes* machen.'},
  hero:{kick:'Tattoo Studio · Horn-Bad Meinberg',sub:'No fixed style · nur nach Termin',tag:'fresh ink'},
  marquee:['Filigran','Minimalistisch','Ausdrucksstark','Ausgefallen','No fixed style'],
  quote:'Feel comfortable. Be yourself. Ein Ort zum Ankommen, Wohlfühlen und Ideen schmieden.',
@@ -129,7 +136,7 @@ async function gh(p,o={}){const r=await fetch(p.startsWith('http')?p:API+p,{...o
  if(!r.ok){const e=new Error('GitHub '+r.status);e.status=r.status;throw e}return o.raw?r.text():r.json()}
 async function readJSON(p,def){try{return JSON.parse(await gh('/contents/'+p+'?ref='+BR,{raw:true}))}catch(e){if(e.status===404)return def;throw e}}
 function mergeW(c){c=c&&typeof c==='object'?c:{};const D=clone(window.__WEBDEF),o={...D,...c};o.hero={...D.hero,...(c.hero||{})};
- if(!Array.isArray(o.pflege)||o.pflege.length!==3)o.pflege=D.pflege;if(!Array.isArray(o.steps)||o.steps.length!==3)o.steps=D.steps;['faq','studio','marquee'].forEach(k=>{if(!Array.isArray(o[k]))o[k]=D[k]});return o}
+ o.pages={};Object.keys(D.pages).forEach(k=>o.pages[k]={...D.pages[k],...((c.pages||{})[k]||{})});o.cta={...D.cta,...(c.cta||{})};['tiles','styles','pflegeTabs'].forEach(k=>{const v=Array.isArray(c[k])?c[k]:[];o[k]=D[k].map((x,i)=>typeof x==='string'?(v[i]||x):{...x,...(v[i]||{})})});if(!Array.isArray(o.pflege)||o.pflege.length!==3)o.pflege=D.pflege;if(!Array.isArray(o.steps)||o.steps.length!==3)o.steps=D.steps;['faq','studio','marquee'].forEach(k=>{if(!Array.isArray(o[k]))o[k]=D[k]});return o}
 const snap=()=>JSON.stringify([W,A,S,[...files.keys()],[...dels]]);
 function dirty(){return snap()!==ORIG}
 function setStatus(){const d=dirty();$('#st').textContent=d?'● Ungespeicherte Änderungen – noch nicht live':'✓ Alles veröffentlicht';$('#st').className='st '+(d?'dirty':'ok');
@@ -139,11 +146,15 @@ function saveDraft(){try{const f={};files.forEach((v,k)=>f[k]=v);localStorage.se
 let pvT=0;function changed(){setStatus();saveDraft();clearTimeout(pvT);pvT=setTimeout(preview,600)}
 /* Vorschau */
 const PAGE={start:'start',ueber:'ueber',arbeiten:'arbeiten',studio:'ueber',ablauf:'ablauf',pflege:'pflege',faq:'faq',bewertungen:'start',kontakt:'kontakt'};
+let FOCUS='';
+function selFor(k){const p=k.split('.')[0];return({hero:'.hero2',marquee:'.mq',quote:'#qtStart',hsKick:'#hs',hsHead:'#hs',tilesKick:'.tiles',tilesHead:'.tiles',tiles:'.tiles',cta:'.cta',pages:'.pg.a .ph',head:'#aboutHead',about:'#aboutTxt',quote2:'#q2',quote2by:'#q2',styles:'.styles',steps:'.steps',dep:'.prices',priceNote:'.prices',pflege:'#tabs',pflegeTabs:'#tabs',faq:'#faqList',addr:'.pg.a .info',hours:'.pg.a .info',phone:'.pg.a .info',wa:'.pg.a .info',mail:'.pg.a .info',insta:'.pg.a .cta',rev:'#stack',gRating:'#stack',gCount:'#stack'})[p]||''}
+function jump(){const s=FOCUS&&selFor(FOCUS);if(!s)return;try{const d=$('#frame').contentWindow.document,e=d.querySelector(s);if(e)e.scrollIntoView({block:'center'})}catch(x){}}
+$('#main').addEventListener('focusin',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;FOCUS=k;jump()});
 function preview(){const pv={t:Date.now(),json:{'data/website.json':JSON.stringify(W),'data/arbeiten.json':JSON.stringify(A),'data/settings.json':JSON.stringify(S)},files:{}};
  files.forEach((v,k)=>pv.files[k]='data:image/jpeg;base64,'+v);
  try{localStorage.setItem('fl_webpv',JSON.stringify(pv))}catch(e){try{pv.files={};localStorage.setItem('fl_webpv',JSON.stringify(pv));toast('Vorschau ohne neue Bilder (zu groß) – nach dem Veröffentlichen sind sie da.')}catch(e2){}}
  const f=$('#frame');let y=0;try{y=f.contentWindow.scrollY;const h=f.contentWindow.location.hash.slice(1);if(PAGE[cur]!==h)y=0}catch(e){}
- f.onload=()=>{try{setTimeout(()=>f.contentWindow.scrollTo(0,y),350)}catch(e){}};f.src='/?vorschau=1&t='+Date.now()+'#'+PAGE[cur]}
+ f.onload=()=>{setTimeout(()=>{if(FOCUS&&selFor(FOCUS))jump();else try{f.contentWindow.scrollTo(0,y)}catch(e){}},700)};f.src='/?vorschau=1&t='+Date.now()+'#'+PAGE[cur]}
 /* Bilder */
 function resize(file,max=1600,q=.84){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',q).split(',')[1])};im.onerror=()=>rej(new Error('Bild konnte nicht gelesen werden – bitte JPG oder PNG.'));im.src=u})}
 const src=p=>files.has(p)?'data:image/jpeg;base64,'+files.get(p):(/^img\/[\w\/.-]+$/.test(p||'')?'/'+p:'');
@@ -152,52 +163,64 @@ async function addImgs(fl,dir){const out=[];let n=0;busy(true,'Bereite Bilder vo
 /* Bereiche */
 const SECT=[['start','⌂','Startseite'],['ueber','◐','Über mich'],['arbeiten','▦','Arbeiten'],['studio','◫','Studio-Fotos'],['ablauf','€','Ablauf & Preise'],['pflege','✚','Pflege'],['faq','?','Fragen'],['bewertungen','★','Bewertungen'],['kontakt','✉','Kontakt']].map(s=>(s[1]+='\uFE0E',s));
 function nav(){$('#nav').innerHTML=SECT.map(([k,i,t])=>`<button data-s="${k}" class="${k===cur?'on':''}"><i>${i}</i>${t}</button>`).join('')}
-$('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;cur=b.dataset.s;nav();render();preview();$('#main').scrollTo(0,0);window.scrollTo(0,0)});
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;cur=b.dataset.s;FOCUS='';nav();render();preview();$('#main').scrollTo(0,0);window.scrollTo(0,0)});
 const F=(lbl,key,val,opt={})=>`<label>${lbl}${opt.area?`<textarea data-k="${key}" class="${opt.big?'big':''}" maxlength="${opt.max||2000}">${esc(val)}</textarea>`:`<input data-k="${key}" value="${esc(val)}" maxlength="${opt.max||200}" ${opt.num?'inputmode="numeric"':''}>`}</label>`;
 function thumbs(list,kind){return `<div class="thumbs">${list.map((p,i)=>`<div class="th"><img src="${esc(src(p))}" alt="" loading="lazy"><span class="n">${i+1}</span>${files.has(p)?'<span class="new">neu</span>':''}<div class="bar"><button data-mv="${kind}:${i}:-1" ${i?'':'disabled'} aria-label="Nach vorne">←</button><button class="x" data-del="${kind}:${i}" aria-label="Löschen">✕</button><button data-mv="${kind}:${i}:1" ${i<list.length-1?'':'disabled'} aria-label="Nach hinten">→</button></div></div>`).join('')||'<p class="note">Noch keine Bilder.</p>'}</div>`}
 const up=(kind,txt)=>`<label class="drop"><span>＋</span><b style="font-weight:400">${txt}</b><input type="file" accept="image/*" multiple data-up="${kind}"></label>`;
+const HN='<p class="note">Tipp: Wort zwischen *Sternchen* wird kursiv, z. B. „Meine *Arbeiten*“.</p>';
+function head(k){const P=W.pages[k];return `<div class="card"><h3>Seitenkopf</h3>${F('Kleine Zeile','pages.'+k+'.kick',P.kick,{max:50})}${F('Große Überschrift','pages.'+k+'.h1',P.h1,{max:80})}${F('Text darunter (leer = keiner)','pages.'+k+'.p',P.p,{area:1,max:300})}${HN}</div>`}
+const imgPick=(cur,kind,label,def)=>`<div style="display:flex;gap:14px;align-items:center"><div class="th" style="width:96px;flex:none">${cur?`<img src="${esc(src(cur))}" alt="">`:`<p class="note" style="padding:8px">${def}</p>`}</div><div style="display:grid;gap:8px;flex:1">${up(kind,label).replace('multiple','')}${cur?`<button class="btn sm" data-rmimg="${kind}">Standard benutzen</button>`:''}</div></div>`;
+const ctaCard=()=>`<div class="card"><h3>Abschluss („Bereit?“) – steht auf Startseite und Kontakt</h3>${F('Kleine Zeile','cta.kick',W.cta.kick,{max:40})}${F('Überschrift','cta.head',W.cta.head,{max:90})}${HN}</div>`;
 function render(){const m=$('#main');let h='';
- if(cur==='start')h=`<h1>Startseite</h1><p>Das sehen Besucher zuerst.</p>
-  <div class="card"><h3>Oben</h3>${F('Zeile über dem Namen','hero.kick',W.hero.kick)}${F('Zeile unter dem Namen','hero.sub',W.hero.sub)}${F('Kleines Schild an den Bildern (leer = ausblenden)','hero.tag',W.hero.tag,{max:40})}<p class="note">Die 3 großen Bilder oben sind deine ersten 3 Arbeiten. Die Reihenfolge änderst du unter „Arbeiten“.</p></div>
-  <div class="card"><h3>Laufband</h3>${F('Wörter im Laufband (eins pro Zeile)','marquee',W.marquee.join('\n'),{area:1,max:400})}</div>
-  <div class="card"><h3>Großes Zitat</h3>${F('Zitat','quote',W.quote,{area:1,max:200})}</div>
-  <div class="card"><h3>Bilder zum Wischen</h3>${F('Kleine Zeile','hsKick',W.hsKick,{max:40})}${F('Überschrift (letztes Wort wird kursiv)','hsHead',W.hsHead,{max:60})}<p class="note">Hier erscheinen deine ersten 8 Arbeiten.</p></div>`;
- if(cur==='ueber')h=`<h1>Über mich</h1><p>Deine Geschichte und dein Foto.</p>
-  <div class="card"><h3>Foto von dir</h3><div style="display:flex;gap:14px;align-items:center"><div class="th" style="width:120px;flex:none">${W.portrait?`<img src="${esc(src(W.portrait))}" alt="">`:'<p class="note" style="padding:10px">Standard-Foto</p>'}</div><div style="display:grid;gap:8px">${up('portrait','Neues Foto wählen').replace('multiple','')}${W.portrait?'<button class="btn sm" data-rmportrait>Standard-Foto benutzen</button>':''}</div></div></div>
-  <div class="card"><h3>Text</h3>${F('Überschrift (letztes Wort wird kursiv)','head',W.head,{max:90})}${F('Text (Leerzeile = neuer Absatz)','about',W.about,{area:1,big:1,max:3000})}</div>`;
- if(cur==='arbeiten')h=`<h1>Arbeiten</h1><p>Deine Galerie. Gilt auch für die Buchungsseite.</p><div class="card">${up('arbeiten','Fotos hinzufügen (mehrere möglich)')}<p class="note">← → verschiebt ein Foto, ✕ löscht es. Die ersten 3 erscheinen groß auf der Startseite.</p>${thumbs(A.map(a=>a.src),'arbeiten')}</div>`;
+ if(cur==='start')h=`<h1>Startseite</h1><p>Von oben nach unten – so wie Besucher sie sehen.</p>
+  <div class="card"><h3>1 · Ganz oben</h3>${F('Zeile über dem Namen','hero.kick',W.hero.kick)}${F('Zeile unter dem Namen','hero.sub',W.hero.sub)}${F('Kleines Schild an den Bildern (leer = ausblenden)','hero.tag',W.hero.tag,{max:40})}<p class="note">Die 3 großen Bilder sind deine ersten 3 Arbeiten (Reihenfolge unter „Arbeiten“).</p></div>
+  <div class="card"><h3>2 · Laufband</h3>${F('Wörter im Laufband (eins pro Zeile)','marquee',W.marquee.join('\n'),{area:1,max:400})}</div>
+  <div class="card"><h3>3 · Großes Zitat</h3>${F('Zitat','quote',W.quote,{area:1,max:200})}</div>
+  <div class="card"><h3>4 · Bilder zum Wischen</h3>${F('Kleine Zeile','hsKick',W.hsKick,{max:40})}${F('Überschrift','hsHead',W.hsHead,{max:60})}${HN}<p class="note">Zeigt deine ersten 8 Arbeiten.</p></div>
+  <div class="card"><h3>5 · Kacheln</h3>${F('Kleine Zeile','tilesKick',W.tilesKick,{max:40})}${F('Überschrift','tilesHead',W.tilesHead,{max:60})}${HN}</div>
+  ${W.tiles.map((t,i)=>`<div class="card"><h3>Kachel ${i+1} · führt zu „${['Arbeiten','Über mich','Ablauf & Preise'][i]}“</h3>${F('Kleine Zeile','tiles.'+i+'.small',t.small,{max:60})}${F('Titel','tiles.'+i+'.title',t.title,{max:40})}${imgPick(t.img,'tile'+i,'Eigenes Bild wählen',i<2?'Standard: eine deiner Arbeiten':'Standard: hell, ohne Bild')}</div>`).join('')}
+  <div class="card"><h3>6 · Bewertungen</h3><p class="note">Sterne, Anzahl und Texte änderst du links unter „Bewertungen“.</p></div>
+  ${ctaCard()}`;
+ if(cur==='ueber')h=`<h1>Über mich</h1><p>Deine Geschichte, dein Foto.</p>${head('ueber')}
+  <div class="card"><h3>Foto von dir</h3>${imgPick(W.portrait,'portrait','Neues Foto wählen','Standard-Foto')}</div>
+  <div class="card"><h3>Text</h3>${F('Überschrift','head',W.head,{max:90})}${HN}${F('Text (Leerzeile = neuer Absatz)','about',W.about,{area:1,big:1,max:3000})}</div>
+  <div class="card"><h3>Zitat unten</h3>${F('Zitat','quote2',W.quote2,{area:1,max:200})}${F('Von','quote2by',W.quote2by,{max:40})}</div>
+  <div class="card"><h3>Studio-Fotos</h3><p class="note">Stehen auch auf dieser Seite – bearbeiten links unter „Studio-Fotos“.</p></div>`;
+ if(cur==='arbeiten')h=`<h1>Arbeiten</h1><p>Deine Galerie – gilt auch für die Buchungsseite.</p>${head('arbeiten')}
+  <div class="card"><h3>Fotos</h3>${up('arbeiten','Fotos hinzufügen (mehrere möglich)')}<p class="note">← → verschiebt, ✕ löscht. Die ersten 3 stehen groß auf der Startseite.</p>${thumbs(A.map(a=>a.src),'arbeiten')}</div>
+  <div class="card"><h3>Deine Stile (unter der Galerie)</h3>${W.styles.map((s,i)=>`<div class="item">${F('Stil '+(i+1),'styles.'+i+'.t',s.t,{max:30})}${F('Kurzer Text','styles.'+i+'.x',s.x,{max:60})}</div>`).join('')}</div>`;
  if(cur==='studio')h=`<h1>Studio-Fotos</h1><p>Erscheinen auf der Startseite (großes Bild) und bei „Über mich“. Ohne Fotos bleibt der Bereich ausgeblendet.</p><div class="card">${up('studio','Studio-Fotos hinzufügen (mehrere möglich)')}${thumbs(W.studio.map(s=>s.src),'studio')}</div>`;
- if(cur==='ablauf')h=`<h1>Ablauf &amp; Preise</h1><p>Die drei Schritte und deine Anzahlungen.</p>
+ if(cur==='ablauf')h=`<h1>Ablauf &amp; Preise</h1><p>Die drei Schritte und deine Anzahlungen.</p>${head('ablauf')}
   ${W.steps.map((s,i)=>`<div class="card"><h3>Schritt ${i+1}</h3>${F('Titel','steps.'+i+'.t',s.t,{max:40})}${F('Text','steps.'+i+'.x',s.x,{area:1,max:300})}</div>`).join('')}
   <div class="card"><h3>Anzahlung</h3><div class="two">${F('Kleines Tattoo bis 3 Std. (€)','dep.klein',S.dep?.klein??50,{num:1,max:5})}${F('Halbtag ab 3 Std. (€)','dep.halb',S.dep?.halb??100,{num:1,max:5})}</div><p class="note">Gilt auch für die Buchungsseite und die Mails.</p>${F('Hinweis unter den Preisen','priceNote',W.priceNote,{area:1,max:500})}</div>`;
- if(cur==='pflege')h=`<h1>Vorbereitung &amp; Pflege</h1><p>Die drei Reiter auf der Pflege-Seite.</p>${['Vor dem Termin','Nach dem Termin','Während der Heilung'].map((t,i)=>`<div class="card"><h3>${t}</h3>${F('Text','pflege.'+i,W.pflege[i],{area:1,max:900})}</div>`).join('')}`;
- if(cur==='faq')h=`<h1>Häufige Fragen</h1><p>Frage antippen, Antwort klappt auf der Website auf.</p><div class="card">${W.faq.map((f,i)=>`<div class="item">${F('Frage','faq.'+i+'.q',f.q,{max:140})}${F('Antwort','faq.'+i+'.a',f.a,{area:1,max:900})}<div class="row"><button class="btn sm" data-fup="${i}" ${i?'':'disabled'}>↑ nach oben</button><button class="btn sm danger" data-fdel="${i}">Entfernen</button></div></div>`).join('')}<button class="btn" data-fadd>+ Frage hinzufügen</button></div>`;
+ if(cur==='pflege')h=`<h1>Vorbereitung &amp; Pflege</h1><p>Die drei Reiter auf der Pflege-Seite.</p>${head('pflege')}${[0,1,2].map(i=>`<div class="card"><h3>Reiter ${i+1}</h3>${F('Name des Reiters','pflegeTabs.'+i,W.pflegeTabs[i],{max:40})}${F('Text','pflege.'+i,W.pflege[i],{area:1,max:900})}</div>`).join('')}`;
+ if(cur==='faq')h=`<h1>Häufige Fragen</h1><p>Frage antippen, Antwort klappt auf der Website auf.</p>${head('faq')}<div class="card"><h3>Fragen</h3>${W.faq.map((f,i)=>`<div class="item">${F('Frage','faq.'+i+'.q',f.q,{max:140})}${F('Antwort','faq.'+i+'.a',f.a,{area:1,max:900})}<div class="row"><button class="btn sm" data-fup="${i}" ${i?'':'disabled'}>↑ nach oben</button><button class="btn sm danger" data-fdel="${i}">Entfernen</button></div></div>`).join('')}<button class="btn" data-fadd>+ Frage hinzufügen</button></div>`;
  if(cur==='bewertungen')h=`<h1>Google-Bewertungen</h1><p>So wie in deinem Google-Profil. <a href="https://search.google.com/local/reviews?placeid=ChIJP2ntEYgc9UUR-fxTvsOPRhw" target="_blank" rel="noopener" style="color:inherit">Profil öffnen ↗</a></p>
   <div class="card"><div class="two">${F('Sterne (z. B. 5,0)','gRating',S.gRating||'',{max:4})}${F('Anzahl Bewertungen','gCount',S.gCount||'',{num:1,max:5})}</div></div>
   <div class="card"><h3>Bewertungen auf der Website</h3><p class="note">Nur echte Bewertungen, wörtlich von Google übernehmen.</p>${(S.gReviews||[]).map((r,i)=>`<div class="item">${F('Name (z. B. „Lena K.“)','rev.'+i+'.n',r.n,{max:60})}${F('Text','rev.'+i+'.x',r.x,{area:1,max:800})}<div class="row"><button class="btn sm danger" data-rdel="${i}">Entfernen</button></div></div>`).join('')}<button class="btn" data-radd>+ Bewertung hinzufügen</button></div>`;
- if(cur==='kontakt')h=`<h1>Kontakt</h1><p>Steht unten auf jeder Seite und auf der Kontaktseite.</p>
-  <div class="card">${F('Adresse','addr',W.addr,{area:1,max:200})}${F('Termine / Öffnungszeiten','hours',W.hours,{area:1,max:300})}${F('Telefon (Anzeige)','phone',W.phone,{max:40})}</div>
+ if(cur==='kontakt')h=`<h1>Kontakt</h1><p>Kontaktseite und die Angaben unten auf jeder Seite.</p>${head('kontakt')}${ctaCard()}
+  <div class="card"><h3>Angaben</h3>${F('Adresse','addr',W.addr,{area:1,max:200})}${F('Termine / Öffnungszeiten','hours',W.hours,{area:1,max:300})}${F('Telefon (Anzeige)','phone',W.phone,{max:40})}</div>
   <div class="card"><h3>Links</h3>${F('WhatsApp-Nummer mit Ländervorwahl (z. B. 4915566573966)','wa',S.wa||'',{num:1,max:20})}${F('Instagram-Name (ohne @)','insta',S.insta||'',{max:40})}${F('E-Mail','mail',S.mail||'',{max:120})}<p class="note">Diese drei gelten auch für die Buchungsseite.</p></div>`;
  m.innerHTML=h}
 /* Eingaben übernehmen */
 function setK(k,v){const p=k.split('.');
- if(p[0]==='hero')W.hero[p[1]]=v;else if(k==='marquee')W.marquee=v.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,12);
- else if(p[0]==='steps')W.steps[+p[1]][p[2]]=v;else if(p[0]==='pflege')W.pflege[+p[1]]=v;else if(p[0]==='faq')W.faq[+p[1]][p[2]]=v;
- else if(p[0]==='dep'){S.dep=S.dep||{};S.dep[p[1]]=Math.max(0,parseInt(v.replace(/\D/g,''))||0)}
- else if(p[0]==='rev')S.gReviews[+p[1]][p[2]]=v;
- else if(k==='gRating')S.gRating=v.replace(/[^\d,.]/g,'').slice(0,4);else if(k==='gCount')S.gCount=v.replace(/\D/g,'').slice(0,5);
- else if(k==='wa')S.wa=v.replace(/\D/g,'');else if(k==='insta')S.insta=v.replace(/^@/,'').replace(/[^\w.]/g,'');else if(k==='mail')S.mail=v.trim();
- else W[k]=v}
+ if(p[0]==='dep'){S.dep=S.dep||{};S.dep[p[1]]=Math.max(0,parseInt(v.replace(/\D/g,''))||0);return}
+ if(p[0]==='rev'){S.gReviews[+p[1]][p[2]]=v;return}
+ if(k==='gRating'){S.gRating=v.replace(/[^\d,.]/g,'').slice(0,4);return}if(k==='gCount'){S.gCount=v.replace(/\D/g,'').slice(0,5);return}
+ if(k==='wa'){S.wa=v.replace(/\D/g,'');return}if(k==='insta'){S.insta=v.replace(/^@/,'').replace(/[^\w.]/g,'');return}if(k==='mail'){S.mail=v.trim();return}
+ if(k==='marquee'){W.marquee=v.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,12);return}
+ let o=W;for(let i=0;i<p.length-1;i++)o=o[/^\d+$/.test(p[i])?+p[i]:p[i]];o[/^\d+$/.test(p[p.length-1])?+p[p.length-1]:p[p.length-1]]=v}
 $('#main').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;setK(k,e.target.value);changed()});
 $('#main').addEventListener('change',async e=>{const kind=e.target.dataset.up;if(!kind)return;const fl=[...e.target.files];if(!fl.length)return;
- const ps=await addImgs(fl,kind==='portrait'?'website':kind);if(!ps.length)return;
+ const ps=await addImgs(fl,(kind==='portrait'||kind.startsWith('tile'))?'website':kind);if(!ps.length)return;
+ if(kind.startsWith('tile')){const t=W.tiles[+kind.slice(4)];if(t.img)dropImg(t.img);t.img=ps[0]}
  if(kind==='arbeiten')A=[...ps.map(p=>({src:p})),...A];if(kind==='studio')W.studio=[...W.studio,...ps.map(p=>({src:p}))];
  if(kind==='portrait'){if(W.portrait)dropImg(W.portrait);W.portrait=ps[0]}
  render();changed();toast(ps.length+' Bild'+(ps.length>1?'er':'')+' hinzugefügt – in der Vorschau prüfen')});
 $('#main').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(d.mv){const [kind,i,dir]=d.mv.split(':'),a=kind==='arbeiten'?A:W.studio,j=+i+ +dir;[a[+i],a[j]]=[a[j],a[+i]]}
  else if(d.del){const [kind,i]=d.del.split(':'),a=kind==='arbeiten'?A:W.studio;if(!confirmDel())return;dropImg(a[+i].src);a.splice(+i,1)}
- else if('rmportrait' in d){dropImg(W.portrait);W.portrait=''}
+ else if(d.rmimg){if(d.rmimg==='portrait'){dropImg(W.portrait);W.portrait=''}else{const t=W.tiles[+d.rmimg.slice(4)];dropImg(t.img);t.img=''}}
  else if('fadd' in d)W.faq.push({q:'Neue Frage',a:'Antwort'});else if(d.fdel)W.faq.splice(+d.fdel,1);else if(d.fup){const i=+d.fup;[W.faq[i-1],W.faq[i]]=[W.faq[i],W.faq[i-1]]}
  else if('radd' in d){S.gReviews=S.gReviews||[];S.gReviews.push({n:'',x:''})}else if(d.rdel)S.gReviews.splice(+d.rdel,1);
  else return;render();changed()});
