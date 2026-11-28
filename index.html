@@ -543,6 +543,7 @@ html.on-start.scrolled .top{opacity:1;pointer-events:auto}
 .ath img{pointer-events:none}
 .ath .pos{position:absolute;left:5px;bottom:5px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:rgba(0,0,0,.7);color:#fff;font:500 11px Jost,sans-serif;display:grid;place-items:center}
 .ath .star{position:absolute;right:5px;top:5px;padding:2px 7px;border-radius:9px;background:#fff;color:#0a0a0a;font:500 10px Jost,sans-serif}
+.ath .stx,.ath .stf{position:absolute;top:5px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.72);color:#fff;font:500 13px Jost,sans-serif;cursor:pointer}.ath .stx{right:5px}.ath .stf{left:5px}
 .ath .tick{position:absolute;left:6px;top:6px;width:24px;height:24px;border-radius:50%;border:1.5px solid #fff;background:rgba(0,0,0,.45)}
 .ath.picked{outline:2px solid #fff;outline-offset:2px}.ath.picked img{opacity:.7}
 .ath.picked .tick{background:#fff}.ath.picked .tick::after{content:"";position:absolute;left:7px;top:3px;width:6px;height:11px;border:solid #0a0a0a;border-width:0 2px 2px 0;transform:rotate(45deg)}
@@ -953,6 +954,23 @@ html.js .rv.on{opacity:1;transform:none}
             <div class="fld"><label for="st-datenschutz">Datenschutz</label><textarea id="st-datenschutz" class="big"></textarea></div></div>
           <button class="btn pri wide" type="submit">Alles speichern</button>
         </form></div>
+      <div class="box" style="grid-column:1/-1" id="webBox"><h3>Website</h3>
+        <p class="note">Hier pflegst du deine große Website. Deine Arbeiten, Bewertungen und Preise kommen automatisch aus den anderen Bereichen.</p>
+        <div class="sgrp"><h4>Studio-Fotos</h4>
+          <form id="stForm"><label class="drop"><span class="th">＋</span><span id="stName" style="color:var(--ink)">Studio-Fotos wählen (mehrere möglich)</span><input type="file" id="st-img" accept="image/*" multiple></label><button class="btn sm pri" type="submit">Hochladen</button></form>
+          <div class="athumbs" id="admStudio"></div><p class="note">← holt ein Foto nach vorne · ✕ entfernt es. Das erste Foto ist das große.</p></div>
+        <div class="sgrp"><h4>Über mich</h4>
+          <div class="fld"><label for="wb-head">Überschrift</label><input id="wb-head" maxlength="90"></div>
+          <div class="fld"><label for="wb-about">Text (Leerzeile = neuer Absatz)</label><textarea id="wb-about" class="big" maxlength="3000"></textarea></div>
+          <div class="fld"><label for="wb-quote">Großes Zitat</label><input id="wb-quote" maxlength="160"></div></div>
+        <div class="sgrp"><h4>Vorbereitung &amp; Pflege</h4>
+          <div class="fld"><label for="wb-p0">Vor dem Termin</label><textarea id="wb-p0" maxlength="800"></textarea></div>
+          <div class="fld"><label for="wb-p1">Nach dem Termin</label><textarea id="wb-p1" maxlength="800"></textarea></div>
+          <div class="fld"><label for="wb-p2">Während der Heilung</label><textarea id="wb-p2" maxlength="800"></textarea></div></div>
+        <div class="sgrp"><h4>Häufige Fragen</h4><div id="faqEd" style="display:grid;gap:10px"></div><button type="button" class="btn sm" id="faqAdd">+ Frage hinzufügen</button></div>
+        <div class="row" style="margin-top:14px"><button type="button" class="btn pri" id="webSave">Website-Texte speichern</button><button type="button" class="btn" id="webPv">Website-Vorschau öffnen</button></div>
+        <p class="note">Gespeicherte Änderungen gehen wie immer erst mit „Veröffentlichen“ live. Die Vorschau zeigt sie dir vorher.</p>
+      </div>
 
     </div>
   </div>
@@ -975,7 +993,7 @@ html.js .rv.on{opacity:1;transform:none}
 <script>
 {
 document.documentElement.classList.add('js');
-const BUILD='1795896558';
+const BUILD='1795897732';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PAYPAL='FeffysLinienwerk',OWNER='FeffysLinienwerk',REPO='FeffysLinienwerk.github.io',BR='main';
@@ -1224,7 +1242,7 @@ async function adminLogin(){
  if(dirty()){pubUI();return}
  st('Lade Daten …');
  try{const r=await api('');if(!r.permissions||!r.permissions.push)throw Object.assign(new Error('Der Schlüssel darf nicht schreiben (Contents: Read and write fehlt).'),{status:403});
-  const [w,f,s,cfg]=await Promise.all([readAPI('data/arbeiten.json',[]),readAPI('data/wannados.json',[]),readAPI('data/termine.json',{}),readAPI('data/settings.json',{})]);works=w;flash=f;slots=s;mergeS(cfg);applySettings();fillSet();loadRQ();renderAll();st('Angemeldet ✓');}
+  const [w,f,s,cfg]=await Promise.all([readAPI('data/arbeiten.json',[]),readAPI('data/wannados.json',[]),readAPI('data/termine.json',{}),readAPI('data/settings.json',{})]);works=w;flash=f;slots=s;mergeS(cfg);applySettings();fillSet();loadRQ();renderAll();loadWeb();st('Angemeldet ✓');}
  catch(e){st('');$('#tokErr').textContent=e.status===401?'Der Schlüssel stimmt nicht oder ist abgelaufen.':e.message;logout(false)}}
 function logout(clear=true){TOKEN=null;try{localStorage.removeItem('fl_tok')}catch(e){}$('#admLogin').hidden=false;$('#admArea').hidden=true;if(clear)$('#tokErr').textContent='';}
 $('#tokForm').addEventListener('submit',e=>{e.preventDefault();const t=$('#tok').value.trim();if(!t)return;TOKEN=t;try{localStorage.setItem('fl_tok',t)}catch(e){}$('#tok').value='';$('#tokErr').textContent='';adminLogin();});
@@ -1378,6 +1396,37 @@ function route(){const v=location.hash.slice(1);const sec=views.includes(v)?v:'s
  if(document.startViewTransition&&!reduce)document.startViewTransition(go);else go();}
 addEventListener('hashchange',route);
 $('#s-tag').min=todayK;
+
+/* Website (große Seite) */
+const WEBDEF={head:'Ein bisschen verrückt, ziemlich kreativ.',
+ about:"39 Jahre jung, ursprünglich aus Paderborn und der kreative Kopf hinter Feffy's Linienwerk in Horn-Bad Meinberg.\n\nIch bin ein Mensch mit tausend Ideen im Kopf, einer ziemlich großen Portion Herz und manchmal mehr Gedanken gleichzeitig, als eigentlich gesund sein können. Ich kann mich in kleinen Details verlieren, über mich selbst lachen und bin definitiv nicht dafür gemacht, den ganzen Tag stillzusitzen.\n\nMein größter beruflicher Glücksgriff? Dass ich irgendwann beschlossen habe, nicht nur von meinem eigenen Tattoostudio zu träumen, sondern es einfach zu machen.\n\nWas du bei mir erwarten kannst: ehrliche Worte und eine lockere Atmosphäre. Ich nehme meine Arbeit ernst. Mich selbst allerdings nicht immer.",
+ quote:'Feel comfortable. Be yourself. Ein Ort zum Ankommen, Wohlfühlen und Ideen schmieden.',
+ pflege:['Komm bitte ausgeschlafen und iss und trink vorher ausreichend. Verzichte auf Alkohol und achte darauf, dass die Haut an der gewünschten Stelle gesund und nicht sonnenverbrannt ist. Bequeme Kleidung macht den Termin für dich angenehmer.','Dein Tattoo wird mit Second Skin geschützt. Wie du sie entfernst, erkläre ich dir persönlich – sie bleibt höchstens drei Tage auf der Haut. Danach wird das Tattoo vorsichtig gereinigt, trocken getupft und dünn mit Pegasus Pro gepflegt.','Jucken, Spannen und leichtes Schuppen können zur Heilung dazugehören. Bitte nicht kratzen, reiben oder an der Haut knibbeln. Schütze dein Tattoo vor Sonne, Schwimmbad und Sauna, bis die Haut vollständig verheilt ist.'],
+ faq:[{q:'Wie frage ich einen Termin an?',a:'Schick mir deine Tattoo-Idee, die gewünschte Körperstelle, die ungefähre Größe in Zentimetern und gern passende Beispielbilder – über das Anfrageformular, WhatsApp oder Instagram.'},{q:'Was kostet ein Tattoo?',a:'Der Preis richtet sich nach Größe, Motiv und Aufwand. Sobald ich deine Idee kenne, bekommst du eine erste Preiseinschätzung.'},{q:'Muss ich eine Anzahlung leisten?',a:'Ja, zur verbindlichen Reservierung per PayPal. Sie wird komplett auf den Endpreis angerechnet.'},{q:'Es ist mein erstes Tattoo – ist das ein Problem?',a:'Natürlich nicht. Ich erkläre dir alles in Ruhe und nehme mir genügend Zeit für deine Fragen, damit du dich sicher und wohlfühlst.'},{q:'Kann ich eigene Ideen mitbringen?',a:'Sehr gern. Beispielbilder dienen als Inspiration. Gemeinsam passen wir deine Idee an die Körperstelle und meinen Stil an.'},{q:'Gibt es spontane Termine?',a:'Ich tätowiere ausschließlich nach Terminvereinbarung. So habe ich ausreichend Zeit für dich und dein Motiv.'},{q:'Deine Frage war nicht dabei?',a:'Dann schreib mir einfach über WhatsApp, Facebook oder Instagram.'}],
+ studio:[]};
+var WEB=null;
+function webMerge(c){c=c&&typeof c==='object'?c:{};const d=JSON.parse(JSON.stringify(WEBDEF));return{...d,...c,pflege:Array.isArray(c.pflege)&&c.pflege.length===3?c.pflege:d.pflege,faq:Array.isArray(c.faq)?c.faq:d.faq,studio:Array.isArray(c.studio)?c.studio:[]}}
+async function loadWeb(){try{WEB=webMerge(await readAPI('data/website.json',{}))}catch(e){WEB=webMerge({})}fillWeb()}
+function fillWeb(){if(!WEB||!$('#webBox'))return;$('#wb-head').value=WEB.head;$('#wb-about').value=WEB.about;$('#wb-quote').value=WEB.quote;[0,1,2].forEach(i=>$('#wb-p'+i).value=WEB.pflege[i]||'');renderFaqEd();renderStudioAdm()}
+function renderFaqEd(){$('#faqEd').innerHTML=WEB.faq.map((f,i)=>`<div class="ied"><div class="fld"><label>Frage</label><input value="${esc(f.q)}" maxlength="140"></div><div class="fld"><label>Antwort</label><textarea maxlength="900">${esc(f.a)}</textarea></div><div class="row"><button type="button" class="btn sm" data-fqup="${i}" ${i?'':'disabled'}>↑ Nach oben</button><button type="button" class="btn sm" data-fqdel="${i}">Entfernen</button></div></div>`).join('')}
+function collectWeb(){WEB.head=$('#wb-head').value.trim().slice(0,90)||WEBDEF.head;WEB.about=$('#wb-about').value.trim().slice(0,3000);WEB.quote=$('#wb-quote').value.trim().slice(0,160);WEB.pflege=[0,1,2].map(i=>$('#wb-p'+i).value.trim().slice(0,800));
+ WEB.faq=$$('#faqEd .ied').map(d=>({q:d.querySelector('input').value.trim().slice(0,140),a:d.querySelector('textarea').value.trim().slice(0,900)})).filter(f=>f.q&&f.a)}
+$('#faqAdd').onclick=()=>{collectWeb();WEB.faq.push({q:'',a:''});renderFaqEd();const l=$$('#faqEd .ied input');l[l.length-1].focus()};
+$('#faqEd').addEventListener('click',e=>{const d=e.target.closest('[data-fqdel]'),u=e.target.closest('[data-fqup]');if(!d&&!u)return;collectWeb();
+ if(d)WEB.faq.splice(+d.dataset.fqdel,1);else{const i=+u.dataset.fqup;[WEB.faq[i-1],WEB.faq[i]]=[WEB.faq[i],WEB.faq[i-1]]}renderFaqEd()});
+function renderStudioAdm(){$('#admStudio').innerHTML=WEB.studio.map((s,i)=>`<div class="ath" style="cursor:default"><img src="${esc(imgSrc(s.src))}" alt=""><span class="pos">${i+1}</span><button type="button" class="stx" data-sdel="${i}" aria-label="Foto entfernen">✕</button>${i?`<button type="button" class="stf" data-sfront="${i}" aria-label="Nach vorne">←</button>`:''}</div>`).join('')||'<span class="note" style="grid-column:1/-1">Noch keine Studio-Fotos – der Bereich bleibt auf der Website ausgeblendet, bis du welche hochlädst.</span>'}
+$('#admStudio').addEventListener('click',e=>{const d=e.target.closest('[data-sdel]'),f=e.target.closest('[data-sfront]');
+ if(d){const s=WEB.studio[+d.dataset.sdel];run('Entferne Studio-Foto',async()=>{collectWeb();WEB.studio=WEB.studio.filter(x=>x!==s);await saveJSON('data/website.json',WEB);await delFile(s.src);renderStudioAdm()})}
+ if(f){const i=+f.dataset.sfront;run('Sortiere',async()=>{collectWeb();const [s]=WEB.studio.splice(i,1);WEB.studio.unshift(s);await saveJSON('data/website.json',WEB);renderStudioAdm()})}});
+$('#st-img').onchange=e=>{const n=e.target.files.length;$('#stName').textContent=n?`${n} Foto${n>1?'s':''} ausgewählt`:'Studio-Fotos wählen (mehrere möglich)'};
+$('#stForm').addEventListener('submit',e=>{e.preventDefault();const fs=[...$('#st-img').files];if(!fs.length)return;
+ run(`Lade ${fs.length} Studio-Foto${fs.length>1?'s':''} hoch`,async()=>{collectWeb();let n=0;for(const f of fs){const b=await resize(f,2000,.84);const p=`img/studio/${Date.now()}-${n++}.jpg`;await putFile(p,b);fresh[p]='data:image/jpeg;base64,'+b;WEB.studio.push({src:p})}await saveJSON('data/website.json',WEB);e.target.reset();$('#stName').textContent='Studio-Fotos wählen (mehrere möglich)';renderStudioAdm()})});
+$('#webSave').onclick=()=>run('Speichere Website-Texte',async()=>{collectWeb();await saveJSON('data/website.json',WEB)});
+$('#webPv').onclick=()=>{if(WEB)collectWeb();const files={};for(const [p] of draft.files){if(fresh[p])files[p]=fresh[p]}
+ const pv={t:Date.now(),json:Object.fromEntries(draft.json),files};if(WEB)pv.json['data/website.json']=JSON.stringify(WEB);
+ try{localStorage.setItem('fl_webpv',JSON.stringify(pv))}catch(err){try{delete pv.files;localStorage.setItem('fl_webpv',JSON.stringify(pv))}catch(e2){}}
+ window.open('website-entwurf/?vorschau=1','_blank','noopener')};
+
 /* Aufploppende Google-Bewertungen */
 var revT=0,revI=0,revData=[],revVis=false;
 function revCard(x,cls){const n=String(x.n||'Google-Bewertung');const d=document.createElement('div');d.className='rp'+(cls?' '+cls:'');
