@@ -524,6 +524,18 @@ html.on-start.scrolled .top{opacity:1;pointer-events:auto}
 .ied{border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;gap:6px}
 #infEd{display:grid;gap:10px}
 .grid.nopop button{animation:none}
+.ath{cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .25s var(--ease),opacity .25s}
+.ath img{pointer-events:none}
+.ath .pos{position:absolute;left:5px;bottom:5px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:rgba(0,0,0,.7);color:#fff;font:500 11px Jost,sans-serif;display:grid;place-items:center}
+.ath .star{position:absolute;right:5px;top:5px;padding:2px 7px;border-radius:9px;background:#fff;color:#0a0a0a;font:500 10px Jost,sans-serif}
+.ath .tick{position:absolute;left:6px;top:6px;width:24px;height:24px;border-radius:50%;border:1.5px solid #fff;background:rgba(0,0,0,.45)}
+.ath.picked{outline:2px solid #fff;outline-offset:2px}.ath.picked img{opacity:.7}
+.ath.picked .tick{background:#fff}.ath.picked .tick::after{content:"";position:absolute;left:7px;top:3px;width:6px;height:11px;border:solid #0a0a0a;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ath.lift{opacity:.25}
+.ath.ghost{position:fixed;left:0;top:0;z-index:200;pointer-events:none;box-shadow:0 20px 40px rgba(0,0,0,.6);transition:none;aspect-ratio:auto}
+body.dragging{cursor:grabbing;user-select:none}
+.selbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding:10px 12px;border:1px solid #fff;border-radius:16px}
+.selbar button:disabled{opacity:.4;pointer-events:none}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
 .seg button{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--mute);font:400 14px Jost,sans-serif;cursor:pointer;transition:all .3s}
 .seg button[aria-pressed=true]{background:#fff;color:#0a0a0a}
@@ -819,7 +831,9 @@ html.js .rv.on{opacity:1;transform:none}
         <div id="admSlots" class="slots"></div><p class="note">Antippen entfernt einen Termin.</p></div>
       <div class="box"><h3>Meine Arbeiten</h3>
         <form id="wkForm"><label class="drop"><span class="th">＋</span><span id="wkName" style="color:var(--ink)">Fotos wählen (mehrere möglich)</span><input type="file" id="w-img" accept="image/*" multiple></label><button class="btn sm pri" type="submit">Hochladen</button></form>
-        <div class="athumbs" id="admWorks"></div><p class="note">Die ersten 4 Fotos erscheinen auf der Startseite. ← schiebt ein Foto nach vorne.</p></div>
+        <div class="row" style="justify-content:space-between;margin-top:16px"><span class="note">Gedrückt halten und ziehen zum Sortieren</span><button type="button" class="btn sm" id="wSelToggle">Auswählen</button></div>
+        <div class="selbar" id="wSelBar" hidden><span id="wSelN"></span><div class="row"><button type="button" class="btn sm" id="wSelFront" data-need>Nach vorne</button><button type="button" class="btn sm" id="wSelBack" data-need>Nach hinten</button><button type="button" class="btn sm" id="wSelDel" data-need>Löschen</button></div></div>
+        <div class="athumbs" id="admWorks"></div><p class="note">Die ersten 6 Fotos (markiert mit „Startseite“) erscheinen auf der Startseite.</p></div>
       <div class="box" style="grid-column:1/-1"><h3>Wannados</h3>
         <form id="flForm">
           <label class="drop"><span class="th">＋</span><span id="flName" style="color:var(--ink)">Motiv-Bild wählen</span><input type="file" id="a-img" accept="image/*"></label>
@@ -1104,7 +1118,7 @@ const confirmBar=()=>true;
 function renderAdmin(){if(!$('#admSlots'))return;
  const ks=Object.keys(slots).filter(k=>k>=todayK).sort();
  $('#admSlots').innerHTML=ks.flatMap(k=>(slots[k]||[]).map(t=>`<button type="button" class="slot" data-k="${esc(k)}" data-t="${esc(t)}" aria-label="Termin entfernen">${dDE(k)} · ${esc(t)} ✕</button>`)).join('')||'<span class="note">Noch keine freien Termine eingetragen.</span>';
- $('#admWorks').innerHTML=works.map((w,i)=>`<div class="ath"><img src="${esc(imgSrc(w.src))}" alt=""><button type="button" data-wdel="${i}" aria-label="Foto löschen">✕</button>${i>0?`<button type="button" class="up" data-wup="${i}" aria-label="Nach vorne">←</button>`:''}</div>`).join('')||'<span class="note">Noch keine Fotos.</span>';
+ renderWorksAdm();
  $('#admFlash').innerHTML=flash.map((f,i)=>`<div class="arow"><img src="${esc(imgSrc(f.src))}" alt=""><div><b>${esc(f.t)}</b><br><span class="note">${esc(f.cm)} cm · ${esc(f.p)} € · ${DLAB[f.d]}${f.gone?' · vergeben':''}</span></div><button type="button" class="btn sm" data-fedit="${i}">Bearbeiten</button><div class="seg" role="group" aria-label="Status"><button type="button" data-fset="${i}" data-v="0" aria-pressed="${!f.gone}">Frei</button><button type="button" data-fset="${i}" data-v="1" aria-pressed="${!!f.gone}">Vergeben</button></div><button type="button" class="btn sm" data-fdel="${i}">Löschen</button></div>`).join('')||'<span class="note">Noch keine Wannados.</span>';}
 $('#slotForm').addEventListener('submit',e=>{e.preventDefault();const k=$('#s-tag').value,t=$('#s-zeit').value;if(!k||!t)return;if(k<todayK){st('Der Tag liegt in der Vergangenheit.');return}
  run('Speichere Termin',async()=>{const a=slots[k]=slots[k]||[];if(!a.includes(t)){a.push(t);a.sort()}for(const x of Object.keys(slots))if(x<todayK||!slots[x].length)delete slots[x];await saveJSON('data/termine.json',slots,'Termin '+k+' '+t)});});
@@ -1114,9 +1128,33 @@ $('#wkForm').addEventListener('submit',e=>{e.preventDefault();const fs=[...$('#w
  run(`Lade ${fs.length} Foto${fs.length>1?'s':''} hoch`,async()=>{let n=0;for(const f of fs){const b=await resize(f);const p=`img/arbeiten/${Date.now()}-${n++}.jpg`;await putFile(p,b,'Foto hinzugefügt');fresh[p]='data:image/jpeg;base64,'+b;works.unshift({src:p})}await saveJSON('data/arbeiten.json',works,'Arbeiten aktualisiert');e.target.reset();$('#wkName').textContent='Fotos wählen (mehrere möglich)'});});
 $('#w-img').onchange=e=>{const n=e.target.files.length;$('#wkName').textContent=n?`${n} Foto${n>1?'s':''} ausgewählt`:'Fotos wählen (mehrere möglich)'};
 $('#a-img').onchange=e=>{const f=e.target.files[0];$('#flName').textContent=f?f.name:'Motiv-Bild wählen'};
-$('#admWorks').addEventListener('click',e=>{const d=e.target.closest('[data-wdel]'),u=e.target.closest('[data-wup]');
- if(d){const i=+d.dataset.wdel,w=works[i];run('Lösche Foto',async()=>{works.splice(i,1);await saveJSON('data/arbeiten.json',works,'Foto entfernt');await delFile(w.src,'Foto gelöscht')})}
- if(u){const i=+u.dataset.wup;run('Sortiere',async()=>{[works[i-1],works[i]]=[works[i],works[i-1]];await saveJSON('data/arbeiten.json',works,'Reihenfolge geändert')})}});
+/* Meine Arbeiten: Auswahl + Gedrückt-halten-und-Ziehen */
+let selMode=false;const selW=new Set();
+function renderWorksAdm(){
+ $('#admWorks').innerHTML=works.map((w,i)=>`<div class="ath${selW.has(w.src)?' picked':''}" data-wi="${i}" ${selMode?'role="button" tabindex="0"':''}><img src="${esc(imgSrc(w.src))}" alt="" draggable="false"><span class="pos">${i+1}</span>${i<6?'<span class="star">Startseite</span>':''}${selMode?'<span class="tick"></span>':''}</div>`).join('')||'<span class="note">Noch keine Fotos.</span>';
+ $('#wSelBar').hidden=!selMode;$('#wSelN').textContent=selW.size?`${selW.size} ausgewählt`:'Fotos antippen zum Auswählen';
+ $('#wSelToggle').textContent=selMode?'Fertig':'Auswählen';$$('#wSelBar button[data-need]').forEach(b=>b.disabled=!selW.size);}
+$('#wSelToggle').onclick=()=>{selMode=!selMode;selW.clear();renderWorksAdm()};
+$('#admWorks').addEventListener('click',e=>{if(!selMode||dragged)return;const t=e.target.closest('[data-wi]');if(!t)return;const s=works[+t.dataset.wi].src;selW.has(s)?selW.delete(s):selW.add(s);renderWorksAdm()});
+$('#wSelFront').onclick=()=>{if(!selW.size)return;run('Hole Fotos nach vorne',async()=>{const a=works.filter(w=>selW.has(w.src)),b=works.filter(w=>!selW.has(w.src));works=[...a,...b];selW.clear();await saveJSON('data/arbeiten.json',works,'Reihenfolge geändert')})};
+$('#wSelBack').onclick=()=>{if(!selW.size)return;run('Schiebe Fotos nach hinten',async()=>{const a=works.filter(w=>selW.has(w.src)),b=works.filter(w=>!selW.has(w.src));works=[...b,...a];selW.clear();await saveJSON('data/arbeiten.json',works,'Reihenfolge geändert')})};
+$('#wSelDel').onclick=()=>{if(!selW.size)return;const gone=works.filter(w=>selW.has(w.src));run(`Lösche ${gone.length} Foto${gone.length>1?'s':''}`,async()=>{works=works.filter(w=>!selW.has(w.src));selW.clear();await saveJSON('data/arbeiten.json',works,'Fotos entfernt');for(const w of gone)await delFile(w.src)})};
+let drag=null,dragged=false,lpT=0;
+$('#admWorks').addEventListener('pointerdown',e=>{if(selMode)return;const t=e.target.closest('[data-wi]');if(!t||e.button>0)return;
+ const sx=e.clientX,sy=e.clientY,touch=e.pointerType!=='mouse';dragged=false;
+ const start=()=>{const r=t.getBoundingClientRect();drag={el:t,ox:sx-r.left,oy:sy-r.top,w:r.width};t.classList.add('lift');document.body.classList.add('dragging');if(navigator.vibrate)try{navigator.vibrate(15)}catch(_){}
+  const g=t.cloneNode(true);g.className='ath ghost';g.style.width=r.width+'px';g.style.height=r.height+'px';document.body.appendChild(g);drag.g=g;moveG(sx,sy)};
+ if(touch)lpT=setTimeout(start,380);
+ const mv=ev=>{if(!drag){if(!touch&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>6)start();else if(touch&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>10){clearTimeout(lpT);end()}return}
+  dragged=true;moveG(ev.clientX,ev.clientY);drag.g.style.visibility='hidden';const u=document.elementFromPoint(ev.clientX,ev.clientY);drag.g.style.visibility='';
+  const o=u&&u.closest('#admWorks [data-wi]');if(o&&o!==drag.el){const box=$('#admWorks'),ch=[...box.children],a=ch.indexOf(drag.el),b=ch.indexOf(o);box.insertBefore(drag.el,a<b?o.nextSibling:o)}};
+ const up=()=>{clearTimeout(lpT);if(drag){const order=[...$('#admWorks').children].map(c=>works[+c.dataset.wi]);drag.g.remove();drag.el.classList.remove('lift');document.body.classList.remove('dragging');
+   const changed=order.some((w,i)=>w!==works[i]);drag=null;if(changed)run('Sortiere',async()=>{works=order;await saveJSON('data/arbeiten.json',works,'Reihenfolge geändert')});else renderWorksAdm();setTimeout(()=>{dragged=false},50)}end()};
+ function end(){removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up)}
+ addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);});
+function moveG(x,y){if(drag&&drag.g)drag.g.style.transform=`translate(${x-drag.ox}px,${y-drag.oy}px) scale(1.06) rotate(2deg)`}
+document.addEventListener('touchmove',e=>{if(drag)e.preventDefault()},{passive:false});
+$('#admWorks').addEventListener('contextmenu',e=>{if(e.target.closest('[data-wi]'))e.preventDefault()});
 $('#flForm').addEventListener('submit',e=>{e.preventDefault();const f=$('#a-img').files[0],t=$('#a-tit').value.trim(),p=$('#a-pr').value.trim();
  if(!t||!p||(editIdx==null&&!f)){st('Bitte Bild, Titel und Preis angeben.');return}
  const data={t,cm:$('#a-cm').value.trim(),p:+p.replace(',','.')||p,d:$('#a-dauer').value};
