@@ -935,7 +935,7 @@ html.js .rv.on{opacity:1;transform:none}
 <script>
 {
 document.documentElement.classList.add('js');
-const BUILD='1795893654';
+const BUILD='1795894665';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PAYPAL='FeffysLinienwerk',OWNER='FeffysLinienwerk',REPO='FeffysLinienwerk.github.io',BR='main';
@@ -1120,6 +1120,7 @@ $('#reqForm').addEventListener('submit',async e=>{e.preventDefault();if($('#f-hp
     day:selDay&&selTime?selDay:'',time:selDay&&selTime?selTime:'',flash_title:f?f.t:'',flash_price:f?String(f.p):'',flash_src:f?f.src:'',refs,found,hp:$('#f-hp').value};
    const r=await fetch(SB_URL+'/rest/v1/rpc/submit_request',{method:'POST',headers:SBH,body:JSON.stringify({p:payload})});
    if(!r.ok){const j=await r.json().catch(()=>({}));throw Object.assign(new Error(j.message||'Die Anfrage konnte nicht gesendet werden.'),{user:!!j.message})}
+   fetch(SB_URL+'/functions/v1/mailer',{method:'POST',mode:'no-cors',keepalive:true}).catch(()=>{});
    $('#okTitle').innerHTML='Danke, <em>'+esc(v('#f-vn'))+'</em>!';$('#okText').textContent='Deine Anfrage ist bei mir angekommen. Ich schaue sie mir persönlich an und melde mich so schnell wie möglich bei dir. Eine Bestätigung bekommst du per E-Mail.';
    $('#formWrap').hidden=true;$('#okBox').hidden=false;scrollTo({top:0,behavior:reduce?'auto':'smooth'});
    e.target.reset();$$('#bodySel button,#sizeSel button').forEach(b=>b.setAttribute('aria-pressed','false'));refFiles=[];$('#refs').innerHTML='';$('#refName').textContent='Bilder auswählen';selDay=selTime=selMotiv=null;loadTaken();}
