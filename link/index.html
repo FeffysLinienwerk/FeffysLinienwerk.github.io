@@ -533,10 +533,11 @@ html.on-start.scrolled .top{opacity:1;pointer-events:auto}
 .sheet.open .sh-opt:nth-of-type(2){animation-delay:.08s}.sheet.open .sh-opt:nth-of-type(3){animation-delay:.16s}.sheet.open .sh-opt:nth-of-type(4){animation-delay:.24s}
 @media(min-width:700px){.sheet{align-items:center}.sh-in{border-radius:26px;border-bottom:1px solid var(--line);transform:translateY(30px) scale(.97);opacity:0;transition:transform .45s var(--ease),opacity .35s}.sheet.open .sh-in{opacity:1}}
 
-.webbtn{display:grid;text-align:left;grid-template-columns:1fr auto;align-items:center;gap:0 12px;width:100%;margin-top:clamp(8px,1.4svh,12px);padding:12px 20px;border-radius:99px;border:1px solid rgba(255,255,255,.28);text-decoration:none;color:var(--ink);background:rgba(255,255,255,.03);transition:border-color .3s,background .3s}
+.webbtn{display:grid;text-align:left;grid-template-columns:1fr auto;align-items:center;gap:0 12px;width:100%;margin-top:clamp(8px,1.4svh,12px);padding:9px 10px 9px 22px;border-radius:99px;border:1px solid rgba(255,255,255,.28);text-decoration:none;color:var(--ink);background:rgba(255,255,255,.03);transition:border-color .3s,background .3s}
 .webbtn span{font:400 17px/1.2 "Cormorant Garamond",serif;letter-spacing:.02em}.webbtn small{grid-row:2;font:400 11.5px Jost,sans-serif;color:var(--mute);letter-spacing:.06em}
-.webbtn i{grid-row:1/3;grid-column:2;font-style:normal;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;transition:transform .3s}
+.webbtn i{font-style:normal;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;transition:transform .3s}
 .webbtn:hover{border-color:#fff;background:rgba(255,255,255,.07)}.webbtn:hover i{transform:translateX(3px)}
+.hint.clash{display:none!important}
 .setf{display:grid;gap:8px}.sgrp{border-top:1px solid var(--line);padding:18px 0 6px;display:grid;gap:10px}.sgrp:first-child{border-top:0;padding-top:0}
 .sgrp h4{margin:0;font:500 13px Jost,sans-serif;letter-spacing:.08em;color:var(--mute)}
 .fld textarea.big{min-height:260px;font-size:14px;line-height:1.5}
@@ -986,7 +987,7 @@ html.js .rv.on{opacity:1;transform:none}
 <script>
 {
 document.documentElement.classList.add('js');
-const BUILD='1795900831';
+const BUILD='1795901079';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PAYPAL='FeffysLinienwerk',OWNER='FeffysLinienwerk',REPO='FeffysLinienwerk.github.io',BR='main';
@@ -1403,6 +1404,8 @@ function revPop(rv){revData=rv;revI=0;clearInterval(revT);const st=$('#revList')
  if(!window.__revIO){window.__revIO=new IntersectionObserver(es=>es.forEach(e=>{revVis=e.isIntersecting;if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.2});window.__revIO.observe(st)}
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)revT=setInterval(revTick,4200)}
 
+function chkHint(){const h=$('#hint'),w=$('.webbtn');if(!h||!w)return;h.classList.remove('clash');if(h.hidden)return;const x=h.getBoundingClientRect(),y=w.getBoundingClientRect();if(x.height&&x.top<y.bottom+10&&x.bottom>y.top-10)h.classList.add('clash')}
+addEventListener('resize',chkHint);[300,1200,3200].forEach(t=>setTimeout(chkHint,t));
 pava();applySettings();route();loadAll();loadTaken();
 /* Neue Version automatisch laden (GitHub speichert die Seite bis zu 10 Min. zwischen) */
 setTimeout(async()=>{try{const h=await fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=h.match(/const BUILD='(\d+)'/);
