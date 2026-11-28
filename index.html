@@ -552,6 +552,24 @@ html.drafting .land .hint{bottom:86px}
 .phead b,.sh-top b{font-size:16px!important;letter-spacing:.06em}
 .intro text{font:400 34px 'Cinzel',serif!important;letter-spacing:.06em}
 .chip[hidden]{display:none}
+.rqbox{margin-bottom:22px}
+.rqbadge{display:inline-block;vertical-align:middle;margin-left:8px;padding:2px 10px;border-radius:99px;background:#fff;color:#0a0a0a;font:500 13px Jost,sans-serif}
+.rqmail{border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.rqtabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 6px}
+.rqtabs button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink);font:400 14px Jost,sans-serif;cursor:pointer}
+.rqtabs button b{font-weight:500;font-size:12px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:rgba(255,255,255,.12);display:grid;place-items:center}
+.rqtabs button[aria-pressed=true]{background:#fff;color:#0a0a0a;border-color:#fff}.rqtabs button[aria-pressed=true] b{background:#0a0a0a;color:#fff}
+.rq{border-top:1px solid var(--line);padding:18px 0;display:grid;gap:12px;animation:pageIn .5s var(--ease)}
+.rq header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.rq header b{display:block;font:400 24px "Cormorant Garamond",serif}
+.rqst{font-size:12px;padding:4px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.3);max-width:48%;text-align:center;line-height:1.3}
+.st-neu .rqst{background:#fff;color:#0a0a0a}
+.rq dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:14.5px}
+.rq dt{color:var(--mute)}.rq dd{margin:0;white-space:pre-wrap}
+.rqrefs{display:flex;flex-wrap:wrap;gap:8px}.rqrefs img{width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.rqcontact{display:flex;flex-wrap:wrap;gap:6px}.rqcontact .chip{min-height:38px;flex-direction:row;padding:0 12px;font-size:13px}
+.rqpanel{border:1px solid #fff;border-radius:16px;padding:14px;display:grid;gap:10px}
+.linkbtn{background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;font:inherit;cursor:pointer}
 /* Reveal */
 html.js .rv{opacity:0;transform:translateY(34px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
 html.js .rv.on{opacity:1;transform:none}
@@ -663,19 +681,19 @@ html.js .rv.on{opacity:1;transform:none}
     <div class="q" data-q="size" id="qSize"><h3>Ungefähre Größe <i>*</i></h3><div class="sizes" id="sizeSel"></div>
       <p class="note" style="margin:14px 0 4px">Oder genau:</p><div class="exact"><input id="f-w" inputmode="numeric" maxlength="3" aria-label="Breite in cm"><span>cm ×</span><input id="f-h" inputmode="numeric" maxlength="3" aria-label="Höhe in cm"><span>cm</span></div></div>
     <div class="q" id="qDauer"><h3>Geschätzte Dauer</h3><div class="fld"><label for="f-dauer">Dauer</label><select id="f-dauer"><option value="klein">Kleines Tattoo – bis 3 Std.</option><option value="halb">Halbtagessitzung – ab 3 Std.</option><option value="gross">Größeres Projekt / mehrere Sitzungen</option><option value="?">Weiß ich nicht</option></select></div><p class="dep" id="depInfo"></p></div>
-    <div class="q" id="qRef"><h3>Referenzbilder</h3><p class="note">Lade gern mehrere Bilder hoch. Hast du schon Tattoos, hilft auch ein Foto der gewünschten Stelle. Die Bilder hängst du gleich in E-Mail oder WhatsApp an.</p>
+    <div class="q" id="qRef"><h3>Referenzbilder</h3><p class="note">Lade gern mehrere Bilder hoch. Hast du schon Tattoos, hilft auch ein Foto der gewünschten Stelle. Sie werden mit deiner Anfrage sicher an mich übertragen.</p>
       <label class="drop"><span class="th" id="refTh">＋</span><span><span style="color:var(--ink)" id="refName">Bilder auswählen</span><br><span class="note">zur Vorschau – bis zu 10 Bilder</span></span><input type="file" id="f-ref" accept="image/*" multiple></label><div class="refs" id="refs"></div></div>
     <div class="q" data-q="found"><h3>Wie hast du mich gefunden? <i>*</i></h3><div class="opts"><label class="opt"><input type="radio" name="found" value="Freunde oder Familie"><b>A</b>Freunde oder Familie</label><label class="opt"><input type="radio" name="found" value="Instagram/Facebook/TikTok"><b>B</b>Instagram/Facebook/TikTok</label><label class="opt"><input type="radio" name="found" value="Google"><b>C</b>Google-Suche</label><label class="opt"><input type="radio" name="found" value="Anderes"><b>D</b>Anderes</label></div></div>
     <div class="q" data-q="agb"><label class="chk"><input type="checkbox" id="f-agb"><span>Ich akzeptiere die <a href="#agb">AGB</a> und die <a href="#datenschutz">Datenschutzerklärung</a> von Feffy's Linienwerk.</span></label></div>
     <p class="err" id="err" role="alert"></p>
-    <div class="send"><button class="btn pri" type="submit" data-via="wa">Per WhatsApp senden <span class="ar">→</span></button><button class="btn" type="submit" data-via="mail">Per E-Mail senden</button></div>
-    <p class="note" style="text-align:center;margin:0">WhatsApp bzw. dein E-Mail-Programm öffnet sich mit deiner fertigen Anfrage – du musst sie nur noch absenden.</p>
+    <div class="send"><button class="btn pri" type="submit" data-via="db" id="sendBtn">Anfrage senden <span class="ar">→</span></button></div>
+    <p class="note" style="text-align:center;margin:0">Lieber direkt schreiben? <button type="submit" class="linkbtn" data-via="wa">Per WhatsApp senden</button></p>
   </form>
   </div>
   <div class="ok" id="okBox" hidden>
     <svg viewBox="0 0 100 100" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"><circle pathLength="1" cx="50" cy="50" r="44"/><path pathLength="1" d="M31 51l13 13 26-28"/></svg>
-    <h2>Fast <em>geschafft</em></h2>
-    <p class="intro-t" style="margin:0 auto">Schick die vorbereitete Nachricht jetzt nur noch ab – und häng deine Referenzbilder an. Ich melde mich persönlich bei dir. Sobald dein Termin steht, bekommst du den PayPal-Link für die Anzahlung.</p>
+    <h2 id="okTitle">Danke!</h2>
+    <p class="intro-t" style="margin:0 auto" id="okText"></p>
     <a class="btn" href="#start">Zur Startseite</a>
   </div>
 </div></section>
@@ -777,9 +795,13 @@ html.js .rv.on{opacity:1;transform:none}
 <p>Weitere Informationen: https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement</p>
 <h3>3. Schriftarten</h3>
 <p>Die auf dieser Website verwendeten Schriftarten sind direkt in die Website eingebunden. Beim Aufruf werden dafür keine Verbindungen zu Servern Dritter (z. B. Google Fonts) aufgebaut.</p>
-<h3>4. Anfrageformular</h3>
-<p>Das Anfrageformular auf dieser Website speichert keine Daten und überträgt nichts an einen Server. Deine Angaben (z. B. Name, E-Mail-Adresse, Telefonnummer, Tattoo-Idee, Größe, Körperstelle und Wunschtermin) werden lediglich in deinem eigenen E-Mail-Programm oder in WhatsApp als Nachricht vorbereitet. Erst wenn du diese Nachricht selbst absendest, erhalte ich deine Angaben.</p>
-<p>Ich verarbeite sie zur Beantwortung deiner Anfrage und zur Vorbereitung eines Termins. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, sofern die Anfrage der Vorbereitung eines Termins dient, in anderen Fällen Art. 6 Abs. 1 lit. f DSGVO.</p>
+<h3>4. Anfrageformular und Terminbuchung</h3>
+<p>Wenn du das Anfrageformular absendest, speichere ich deine Angaben (Name, Telefonnummer, E-Mail-Adresse, Geburtsdatum, optional Instagram-Name, deine Tattoo-Idee, Körperstelle, Größe, Dauer, Wunschtermin bzw. gewähltes Wannado sowie die Angabe, wie du mich gefunden hast) und die von dir hochgeladenen Referenzbilder. Das Geburtsdatum frage ich ab, weil Tätowierungen erst ab 18 Jahren möglich sind.</p>
+<p>Ich nutze die Daten, um deine Anfrage zu beantworten, dich zu beraten, deinen Termin zu planen und dich per E-Mail an den Termin zu erinnern. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Vertragsanbahnung und -durchführung).</p>
+<p>Gespeichert werden die Daten bei Supabase (Supabase Inc., 970 Toa Payoh North #07-04, Singapur 318992) auf Servern in der EU (Irland). Mit Supabase besteht ein Auftragsverarbeitungsvertrag; soweit Daten außerhalb der EU verarbeitet werden, stützt sich Supabase auf die EU-Standardvertragsklauseln. Weitere Informationen: https://supabase.com/privacy</p>
+<p>Die E-Mails (Eingangsbestätigung, Terminbestätigung, Erinnerungen) versende ich über mein Gmail-Konto (siehe Abschnitt 5).</p>
+<p>Ich lösche deine Anfrage und deine Referenzbilder, sobald sie nicht mehr benötigt werden – in der Regel spätestens 6 Monate nach deinem Termin bzw. nach Abschluss der Anfrage, sofern keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
+<p>Wenn du stattdessen „Per WhatsApp senden“ wählst, wird deine Anfrage nicht gespeichert, sondern nur als Nachricht in WhatsApp vorbereitet (siehe Abschnitt 6).</p>
 <h3>5. Kontaktaufnahme per E-Mail</h3>
 <p>Wenn du mich per E-Mail kontaktierst, verarbeite ich die von dir übermittelten Angaben, um deine Anfrage zu beantworten und gegebenenfalls einen Termin vorzubereiten.</p>
 <p>Für den Empfang und Versand meiner E-Mails nutze ich Gmail. Anbieter für Nutzer innerhalb der Europäischen Union ist Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland.</p>
@@ -806,7 +828,7 @@ html.js .rv.on{opacity:1;transform:none}
 <p>Wende dich dafür an: feffyslinienwerk@gmail.com</p>
 <p>Außerdem hast du das Recht, dich bei einer Datenschutzaufsichtsbehörde zu beschweren. Zuständig ist insbesondere:</p>
 <p>Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen<br>Kavalleriestraße 2–4<br>40213 Düsseldorf<br>https://www.ldi.nrw.de</p>
-<p>Stand: November 2026</p></div></section>
+<p>Stand: 28. November 2026</p></div></section>
 <section class="page legal" id="v-impressum" hidden><div class="in"><a class="back" href="#start">← Zurück</a><h2>Impressum</h2><h3>Angaben gemäß § 5 DDG</h3>
 <p>Feffy’s Linienwerk<br>Inhaberin: Stefanie Romstedt<br>Externsteiner Straße 1<br>32805 Horn-Bad Meinberg<br>Deutschland</p>
 <h3>Kontakt</h3>
@@ -832,6 +854,9 @@ html.js .rv.on{opacity:1;transform:none}
   <div id="admArea" hidden>
     <div class="pubbar" id="pubBar" hidden><span id="pubN"></span><div class="row"><a class="btn sm" href="#start">Vorschau ansehen</a><button class="btn sm" type="button" id="pubDiscard">Verwerfen</button><button class="btn sm pri" type="button" data-pub>Veröffentlichen</button></div></div>
     <div class="row" style="justify-content:space-between;margin-bottom:18px"><p class="note" id="admStatus" role="status" style="margin:0"></p><button class="btn sm" id="logout" type="button">Abmelden</button></div>
+    <div class="box rqbox"><div class="row" style="justify-content:space-between"><h3>Anfragen <span class="rqbadge" id="rqBadge" hidden></span></h3><button type="button" class="btn sm" id="rqReload">Aktualisieren</button></div>
+      <p class="note rqmail" id="rqMail" hidden>E-Mails sind noch nicht eingerichtet: Kundinnen und Kunden bekommen noch keine automatischen Mails. Schick den Zahllink so lange per WhatsApp.</p>
+      <div class="rqtabs" id="rqTabs" role="group" aria-label="Filter"></div><div id="rqList"></div></div>
     <div class="adm">
       <div class="box"><h3>Freie Termine</h3>
         <form id="slotForm"><div class="two"><div class="fld"><label for="s-tag">Tag</label><input type="date" id="s-tag"></div><div class="fld"><label for="s-zeit">Uhrzeit</label><input type="time" id="s-zeit" value="11:00"></div></div>
@@ -897,11 +922,16 @@ html.js .rv.on{opacity:1;transform:none}
 <script>
 {
 document.documentElement.classList.add('js');
-const BUILD='1795890904';
+const BUILD='1795893591';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PAYPAL='FeffysLinienwerk',OWNER='FeffysLinienwerk',REPO='FeffysLinienwerk.github.io',BR='main';
 const DEP={klein:50,halb:100,gross:null};
+const SB_URL='https://eixresoktnoejcfoesxm.supabase.co',SB_KEY='sb_publishable_DHBN6kmIzmM-WpFKLHESPw_JPCGXNJn';
+const SBH={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'};
+let taken=new Set();
+const freeTimes=k=>(slots[k]||[]).filter(t=>!taken.has(k+'|'+t));
+async function loadTaken(){try{const r=await fetch(SB_URL+'/rest/v1/rpc/taken_slots',{method:'POST',headers:SBH,body:'{}'});if(r.ok){taken=new Set((await r.json()).map(x=>x.day+'|'+x.tm));renderCal()}}catch(e){}}
 const DLAB={klein:'bis 3 Std.',halb:'ab 3 Std.',gross:'Großes Projekt'};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* Buchstaben-Animation im Namen */
@@ -912,7 +942,7 @@ let works=[],flash=[],slots={};
 const fmt=d=>d.toISOString().slice(0,10);
 const now=new Date(),todayK=fmt(new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())));
 let mode='termin',mon=new Date(now.getFullYear(),now.getMonth(),1),selDay=null,selTime=null,selMotiv=null,refName=null;
-const futureDays=()=>Object.keys(slots).filter(k=>k>=todayK&&slots[k]&&slots[k].length).sort();
+const futureDays=()=>Object.keys(slots).filter(k=>k>=todayK&&freeTimes(k).length).sort();
 const fresh={};
 const imgSrc=p=>fresh[p]||(/^img\/[\w\/.-]+$/.test(p||'')?p:'');
 async function loadJSON(p,def){try{const r=await fetch(p+'?v='+Date.now(),{cache:'no-store'});return r.ok?await r.json():def}catch(e){return def}}
@@ -1023,11 +1053,11 @@ function renderCal(){
  $('#mon').textContent=mon.toLocaleDateString('de-DE',{month:'long',year:'numeric'});
  const first=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate();
  let h=['Mo','Di','Mi','Do','Fr','Sa','So'].map(w=>`<span class="wd">${w}</span>`).join('')+'<span></span>'.repeat(first);
- for(let d=1;d<=days;d++){const k=fmt(new Date(Date.UTC(y,m,d)));const f=k>=todayK&&slots[k]&&slots[k].length;
+ for(let d=1;d<=days;d++){const k=fmt(new Date(Date.UTC(y,m,d)));const f=k>=todayK&&freeTimes(k).length;
   h+=`<button type="button" style="--i:${d}" ${f?`class="free${k===selDay?' sel':''}" data-d="${k}" aria-label="${d}. – freie Zeiten"`:'disabled'}>${d}</button>`}
  $('#grid').innerHTML=h;$('#grid').classList.toggle('nopop',!popCal);popCal=false;
  const any=futureDays().length;
- $('#slots').innerHTML=selDay&&slots[selDay]&&slots[selDay].length?slots[selDay].map((t,i)=>`<button type="button" class="slot${t===selTime?' sel':''}" data-t="${esc(t)}" style="animation-delay:${i*.06}s">${esc(t)} Uhr</button>`).join(''):
+ $('#slots').innerHTML=selDay&&freeTimes(selDay).length?freeTimes(selDay).map((t,i)=>`<button type="button" class="slot${t===selTime?' sel':''}" data-t="${esc(t)}" style="animation-delay:${i*.06}s">${esc(t)} Uhr</button>`).join(''):
   `<span class="note">${any?'Tag antippen für die freien Zeiten.':'Gerade sind keine freien Tage eingetragen.'}</span>`;
  $('#avGo').hidden=!(selDay&&selTime);renderAvail();}
 $('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;selDay=b.dataset.d;selTime=null;renderCal();});
@@ -1051,11 +1081,11 @@ function renderPick(){const f=selMotiv!=null?flash[selMotiv]:null;if(!f)selMotiv
  $('#pickBox').innerHTML=h;const n=$('#noM');if(n)n.onclick=()=>{selMotiv=null;renderPick()};
  $('#qIdee').querySelector('h3').innerHTML=f?'Anmerkungen zum Motiv':'Beschreibe deine Tattoo-Idee <i>*</i>';
  $('#qSize').hidden=!!f;$('#f-dauer').disabled=!!f;if(f)$('#f-dauer').value=f.d;depText();}
-let refFiles=[];
+let refFiles=[],sending=false;
 $('#f-ref').onchange=e=>{refFiles=[...e.target.files].slice(0,10);$('#refName').textContent=refFiles.length?`${refFiles.length} Bild${refFiles.length>1?'er':''} ausgewählt`:'Bilder auswählen';$('#refs').innerHTML=refFiles.map(f=>`<img src="${URL.createObjectURL(f)}" alt="">`).join('')};
 const dDE=k=>new Date(k+'T12:00').toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'});
 const age=d=>{if(!d)return -1;const b=new Date(d+'T12:00'),n=new Date();let a=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))a--;return a};
-$('#reqForm').addEventListener('submit',e=>{e.preventDefault();if($('#f-hp').value)return;const via=e.submitter&&e.submitter.dataset.via||'wa';
+$('#reqForm').addEventListener('submit',async e=>{e.preventDefault();if($('#f-hp').value||sending)return;const via=e.submitter&&e.submitter.dataset.via||'db';
  const v=id=>$(id).value.trim(),f=selMotiv!=null?flash[selMotiv]:null;
  const bodies=$$('#bodySel [aria-pressed=true]').map(b=>b.textContent),sz=($('#sizeSel [aria-pressed=true]')||{}).dataset,ex=v('#f-w')&&v('#f-h')?`${v('#f-w')} × ${v('#f-h')} cm`:'';
  const first=($('input[name=first]:checked')||{}).value,found=($('input[name=found]:checked')||{}).value;
@@ -1068,6 +1098,20 @@ $('#reqForm').addEventListener('submit',e=>{e.preventDefault();if($('#f-hp').val
   const q=$(`.q[data-q="${bad[0]}"]`);if(q)q.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});return}
  $('#err').textContent='';
  const d=f?f.d:$('#f-dauer').value,dep=DEP[d];
+ if(via==='db'){sending=true;const btn=$('#sendBtn'),lbl=btn.innerHTML;btn.disabled=true;
+  try{const refs=[];for(let i=0;i<refFiles.length;i++){btn.textContent=`Lade Bild ${i+1} von ${refFiles.length} hoch …`;const b64=await resize(refFiles[i],1600,.8);const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));const p='refs/'+crypto.randomUUID()+'.jpg';
+    const ur=await fetch(SB_URL+'/storage/v1/object/refs/'+p,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'image/jpeg'},body:bin});if(!ur.ok)throw new Error('Ein Bild konnte nicht hochgeladen werden.');refs.push(p)}
+   btn.textContent='Sende Anfrage …';
+   const payload={kind:f?'wannado':(selDay&&selTime?'termin':'anfrage'),first_name:v('#f-vn'),last_name:v('#f-nn'),phone:v('#f-tel'),email:v('#f-mail'),birth:v('#f-geb'),instagram:v('#f-insta'),first_tattoo:first,
+    idea:v('#f-idee'),body:(bodies.join(', ')+($('#f-beraten').checked?(bodies.length?' – ':'')+'möchte beraten werden':'')),size:f?(f.cm?f.cm+' cm':''):(ex||sz.sz),duration:DLAB[d]?d:'?',
+    day:selDay&&selTime?selDay:'',time:selDay&&selTime?selTime:'',flash_title:f?f.t:'',flash_price:f?String(f.p):'',flash_src:f?f.src:'',refs,found,hp:$('#f-hp').value};
+   const r=await fetch(SB_URL+'/rest/v1/rpc/submit_request',{method:'POST',headers:SBH,body:JSON.stringify({p:payload})});
+   if(!r.ok){const j=await r.json().catch(()=>({}));throw Object.assign(new Error(j.message||'Die Anfrage konnte nicht gesendet werden.'),{user:!!j.message})}
+   $('#okTitle').innerHTML='Danke, <em>'+esc(v('#f-vn'))+'</em>!';$('#okText').textContent='Deine Anfrage ist bei mir angekommen. Ich schaue sie mir persönlich an und melde mich so schnell wie möglich bei dir. Eine Bestätigung bekommst du per E-Mail.';
+   $('#formWrap').hidden=true;$('#okBox').hidden=false;scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+   e.target.reset();$$('#bodySel button,#sizeSel button').forEach(b=>b.setAttribute('aria-pressed','false'));refFiles=[];$('#refs').innerHTML='';$('#refName').textContent='Bilder auswählen';selDay=selTime=selMotiv=null;loadTaken();}
+  catch(err){$('#err').innerHTML=esc(err.user?err.message:'Die Anfrage konnte gerade nicht gesendet werden.')+' <button type="submit" class="linkbtn" data-via="wa">Stattdessen per WhatsApp senden</button>';if(err.user&&/Termin/.test(err.message)){loadTaken();selTime=null}}
+  finally{sending=false;btn.disabled=false;btn.innerHTML=lbl}return}
  const L=['Hallo Feffy, hier ist meine Tattoo-Anfrage:','',
   selDay&&selTime?`Wunschtermin: ${dDE(selDay)} um ${selTime} Uhr`:'Wunschtermin: nach Absprache',
   f?`Wannado: ${f.t} (EUR ${f.p}${f.cm?', '+f.cm+' cm':''})`:'',
@@ -1081,6 +1125,7 @@ $('#reqForm').addEventListener('submit',e=>{e.preventDefault();if($('#f-hp').val
  const msg=L.join('\n');
  const url=via==='wa'?'https://wa.me/'+String(S.wa).replace(/\D/g,'')+'?text='+encodeURIComponent(msg):'mailto:'+S.mail+'?subject='+encodeURIComponent('Tattoo-Anfrage von '+v('#f-vn')+' '+v('#f-nn'))+'&body='+encodeURIComponent(msg);
  const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+ $('#okTitle').innerHTML='Fast <em>geschafft</em>';$('#okText').textContent='Schick die vorbereitete Nachricht jetzt nur noch ab – und häng deine Referenzbilder an. Ich melde mich persönlich bei dir.';
  $('#formWrap').hidden=true;$('#okBox').hidden=false;scrollTo({top:0,behavior:reduce?'auto':'smooth'});
  e.target.reset();$$('#bodySel button,#sizeSel button').forEach(b=>b.setAttribute('aria-pressed','false'));refFiles=[];$('#refs').innerHTML='';$('#refName').textContent='Bilder auswählen';selDay=selTime=selMotiv=null;});
 
@@ -1119,7 +1164,7 @@ async function adminLogin(){
  if(dirty()){pubUI();return}
  st('Lade Daten …');
  try{const r=await api('');if(!r.permissions||!r.permissions.push)throw Object.assign(new Error('Der Schlüssel darf nicht schreiben (Contents: Read and write fehlt).'),{status:403});
-  const [w,f,s,cfg]=await Promise.all([readAPI('data/arbeiten.json',[]),readAPI('data/wannados.json',[]),readAPI('data/termine.json',{}),readAPI('data/settings.json',{})]);works=w;flash=f;slots=s;mergeS(cfg);applySettings();fillSet();renderAll();st('Angemeldet ✓');}
+  const [w,f,s,cfg]=await Promise.all([readAPI('data/arbeiten.json',[]),readAPI('data/wannados.json',[]),readAPI('data/termine.json',{}),readAPI('data/settings.json',{})]);works=w;flash=f;slots=s;mergeS(cfg);applySettings();fillSet();loadRQ();renderAll();st('Angemeldet ✓');}
  catch(e){st('');$('#tokErr').textContent=e.status===401?'Der Schlüssel stimmt nicht oder ist abgelaufen.':e.message;logout(false)}}
 function logout(clear=true){TOKEN=null;try{localStorage.removeItem('fl_tok')}catch(e){}$('#admLogin').hidden=false;$('#admArea').hidden=true;if(clear)$('#tokErr').textContent='';}
 $('#tokForm').addEventListener('submit',e=>{e.preventDefault();const t=$('#tok').value.trim();if(!t)return;TOKEN=t;try{localStorage.setItem('fl_tok',t)}catch(e){}$('#tok').value='';$('#tokErr').textContent='';adminLogin();});
@@ -1128,7 +1173,7 @@ $$('[data-pub]').forEach(b=>b.onclick=publish);$('#pubDiscard').onclick=discard;
 const confirmBar=()=>true;
 function renderAdmin(){if(!$('#admSlots'))return;
  const ks=Object.keys(slots).filter(k=>k>=todayK).sort();
- $('#admSlots').innerHTML=ks.flatMap(k=>(slots[k]||[]).map(t=>`<button type="button" class="slot" data-k="${esc(k)}" data-t="${esc(t)}" aria-label="Termin entfernen">${dDE(k)} · ${esc(t)} ✕</button>`)).join('')||'<span class="note">Noch keine freien Termine eingetragen.</span>';
+ $('#admSlots').innerHTML=ks.flatMap(k=>(slots[k]||[]).map(t=>`<button type="button" class="slot" data-k="${esc(k)}" data-t="${esc(t)}" aria-label="Termin entfernen">${dDE(k)} · ${esc(t)}${(()=>{const q=RQ.find(x=>x.day===k&&x.tm===t&&['neu','bestaetigt','bezahlt'].includes(x.status));return q?' · '+esc(q.first_name):''})()} ✕</button>`)).join('')||'<span class="note">Noch keine freien Termine eingetragen.</span>';
  renderWorksAdm();
  $('#admFlash').innerHTML=flash.map((f,i)=>`<div class="arow"><img src="${esc(imgSrc(f.src))}" alt=""><div><b>${esc(f.t)}</b><br><span class="note">${esc(f.cm)} cm · ${esc(f.p)} € · ${DLAB[f.d]}${f.gone?' · vergeben':''}</span></div><button type="button" class="btn sm" data-fedit="${i}">Bearbeiten</button><div class="seg" role="group" aria-label="Status"><button type="button" data-fset="${i}" data-v="0" aria-pressed="${!f.gone}">Frei</button><button type="button" data-fset="${i}" data-v="1" aria-pressed="${!!f.gone}">Vergeben</button></div><button type="button" class="btn sm" data-fdel="${i}">Löschen</button></div>`).join('')||'<span class="note">Noch keine Wannados.</span>';}
 $('#slotForm').addEventListener('submit',e=>{e.preventDefault();const k=$('#s-tag').value,t=$('#s-zeit').value;if(!k||!t)return;if(k<todayK){st('Der Tag liegt in der Vergangenheit.');return}
@@ -1195,6 +1240,63 @@ function editFlash(i){const f=flash[i];editIdx=i;$('#a-tit').value=f.t;$('#a-cm'
 function endEdit(){editIdx=null;$('#flForm').reset();$('#flName').textContent='Motiv-Bild wählen';$('#flForm button[type=submit]').textContent='Wannado hinzufügen';$('#flCancel').hidden=true}
 $('#flCancel').onclick=endEdit;
 
+/* ---------- Anfragen im Admin (live, ohne Vorschau) ---------- */
+let RQ=[],RQURL={},RQMAIL=true,rqTab='neu',rqOpen=null,rqBusy=false;
+const RQST={neu:'Neu',bestaetigt:'Bestätigt – Anzahlung offen',bezahlt:'Fest gebucht',erledigt:'Erledigt',abgesagt:'Abgesagt'};
+const waNum=p=>{let n=String(p||'').replace(/[^\d+]/g,'');if(n.startsWith('+'))n=n.slice(1);else if(n.startsWith('00'))n=n.slice(2);else if(n.startsWith('0'))n='49'+n.slice(1);return n};
+const ppLink=r=>`https://paypal.me/${String(S.paypal||'').replace(/[^\w.-]/g,'')}/${r.deposit??DEP[r.duration]??''}EUR`;
+const fmtWhen=r=>r.day?`${dDE(r.day)}${r.tm?' · '+r.tm+' Uhr':''}`:'Wunschtermin offen';
+async function rqApi(body){const r=await fetch(SB_URL+'/functions/v1/admin',{method:'POST',headers:{'Content-Type':'application/json','x-gh-token':TOKEN},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('Fehler '+r.status));return j}
+async function loadRQ(silent){if(!TOKEN)return;if(!silent)$('#rqList').innerHTML='<p class="note">Lade Anfragen …</p>';
+ try{const j=await rqApi({action:'list'});RQ=j.requests||[];RQURL=j.urls||{};RQMAIL=!!j.mail;renderRQ();renderAdmin()}catch(e){$('#rqList').innerHTML=`<p class="err">Anfragen konnten nicht geladen werden: ${esc(e.message)}</p>`}}
+function rqCount(t){return RQ.filter(r=>t==='archiv'?['erledigt','abgesagt'].includes(r.status):r.status===t).length}
+function renderRQ(){if(!$('#rqList'))return;
+ $('#rqMail').hidden=RQMAIL;
+ const tabs=[['neu','Neu'],['bestaetigt','Bestätigt'],['bezahlt','Fest gebucht'],['archiv','Archiv']];
+ $('#rqTabs').innerHTML=tabs.map(([k,l])=>`<button type="button" data-rqt="${k}" aria-pressed="${rqTab===k}">${l}<b>${rqCount(k)}</b></button>`).join('');
+ const n=rqCount('neu');$('#rqBadge').textContent=n?`${n} neu`:'';$('#rqBadge').hidden=!n;
+ let list=RQ.filter(r=>rqTab==='archiv'?['erledigt','abgesagt'].includes(r.status):r.status===rqTab);
+ if(rqTab==='bestaetigt'||rqTab==='bezahlt')list=list.slice().sort((a,b)=>(a.day||'9999').localeCompare(b.day||'9999')||(a.tm||'').localeCompare(b.tm||''));
+ const empty={neu:'Keine neuen Anfragen.',bestaetigt:'Keine Termine mit offener Anzahlung.',bezahlt:'Keine fest gebuchten Termine.',archiv:'Das Archiv ist leer.'}[rqTab];
+ $('#rqList').innerHTML=list.length?list.map(rqCard).join(''):`<p class="note" style="padding:18px 0">${empty}</p>`;}
+function rqCard(r){const name=`${r.first_name} ${r.last_name}`,open=rqOpen===r.id,a=age(r.birth),dep=r.deposit??DEP[r.duration];
+ const facts=[['Termin',fmtWhen(r)],r.flash_title?['Wannado',`${r.flash_title}${r.flash_price?' · EUR '+r.flash_price:''}`]:null,r.idea?['Idee',r.idea]:null,r.body?['Körperstelle',r.body]:null,r.size?['Größe',r.size]:null,['Dauer',DLAB[r.duration]||'weiß nicht'],r.first_tattoo?['Erstes Tattoo',r.first_tattoo]:null,['Alter',a>0?a+' Jahre':'–'],r.instagram?['Instagram',r.instagram]:null,r.found?['Gefunden über',r.found]:null,r.note?['Deine Notiz',r.note]:null].filter(Boolean);
+ const refs=(r.refs||[]).map(p=>RQURL[p]?`<a href="${esc(RQURL[p])}" target="_blank" rel="noopener"><img src="${esc(RQURL[p])}" alt="Referenzbild" loading="lazy"></a>`:'').join('');
+ const created=new Date(r.created_at).toLocaleString('de-DE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+ const wa=waNum(r.phone);
+ let act='';
+ if(r.status==='neu')act=`<button type="button" class="btn sm pri" data-rq="open" data-id="${r.id}">Bestätigen …</button><button type="button" class="btn sm" data-rq="cancel" data-id="${r.id}">Absagen</button>`;
+ if(r.status==='bestaetigt')act=`<button type="button" class="btn sm pri" data-rq="paid" data-id="${r.id}">Anzahlung erhalten</button><a class="btn sm" href="https://wa.me/${wa}?text=${encodeURIComponent(`Hallo ${r.first_name}, hier ist Feffy von Feffy's Linienwerk 🖤 Dein Termin: ${fmtWhen(r)}. Damit er fest gebucht ist, überweise bitte die Anzahlung von ${dep||'…'} € per PayPal: ${ppLink(r)}`)}" target="_blank" rel="noopener">Zahllink per WhatsApp</a><button type="button" class="btn sm" data-rq="open" data-id="${r.id}">Ändern</button><button type="button" class="btn sm" data-rq="cancel" data-id="${r.id}">Absagen</button>`;
+ if(r.status==='bezahlt')act=`<button type="button" class="btn sm pri" data-rq="done" data-id="${r.id}">Erledigt</button><button type="button" class="btn sm" data-rq="open" data-id="${r.id}">Termin ändern</button><button type="button" class="btn sm" data-rq="cancel" data-id="${r.id}">Absagen</button>`;
+ if(['erledigt','abgesagt'].includes(r.status))act=`<button type="button" class="btn sm" data-rq="reopen" data-id="${r.id}">Wiederherstellen</button><button type="button" class="btn sm" data-rq="del" data-id="${r.id}">Endgültig löschen</button>`;
+ const panel=open?`<div class="rqpanel"><div class="two"><div class="fld"><label>Tag</label><input type="date" id="rq-day" value="${esc(r.day||'')}"></div><div class="fld"><label>Uhrzeit</label><input type="time" id="rq-tm" value="${esc(r.tm||'')}"></div></div>
+  <div class="two"><div class="fld"><label>Anzahlung in €</label><input id="rq-dep" inputmode="numeric" value="${esc(dep??'')}"></div><div class="fld"><label>Notiz (nur für dich)</label><input id="rq-note" maxlength="300" value="${esc(r.note||'')}"></div></div>
+  <p class="note">${RQMAIL?(r.status==='neu'?'Beim Bestätigen bekommt die Person automatisch eine E-Mail mit Termin und PayPal-Link.':'Bei einem neuen Termin werden die Erinnerungen neu geplant.'):'E-Mails sind noch nicht aktiv – schick den Zahllink danach per WhatsApp.'}</p>
+  <div class="row"><button type="button" class="btn sm pri" data-rq="save" data-id="${r.id}">${r.status==='neu'?'Bestätigen':'Speichern'}</button><button type="button" class="btn sm" data-rq="close">Abbrechen</button></div></div>`:'';
+ return `<article class="rq st-${r.status}"><header><div><b>${esc(name)}</b><span class="note">${esc(created)} · ${r.kind==='termin'?'Freier Termin':r.kind==='wannado'?'Wannado':'Anfrage'}</span></div><span class="rqst">${RQST[r.status]}</span></header>
+  <dl>${facts.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>${refs?`<div class="rqrefs">${refs}</div>`:''}
+  <div class="rqcontact"><a class="chip" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a><a class="chip" href="tel:${esc(r.phone.replace(/[^\d+]/g,''))}">${esc(r.phone)}</a><a class="chip" href="mailto:${esc(r.email)}">${esc(r.email)}</a></div>
+  ${panel}<div class="row rqact">${act}</div></article>`;}
+$('#rqTabs').addEventListener('click',e=>{const b=e.target.closest('[data-rqt]');if(!b)return;rqTab=b.dataset.rqt;rqOpen=null;renderRQ()});
+$('#rqReload').onclick=()=>loadRQ();
+let armed=null;
+$('#rqList').addEventListener('click',async e=>{const b=e.target.closest('[data-rq]');if(!b||rqBusy)return;const a=b.dataset.rq,id=b.dataset.id,r=RQ.find(x=>x.id===id);
+ if(a==='open'){rqOpen=id;renderRQ();return}if(a==='close'){rqOpen=null;renderRQ();return}
+ if((a==='cancel'||a==='del')&&armed!==a+id){armed=a+id;b.textContent=a==='del'?'Wirklich löschen?':'Wirklich absagen?';b.classList.add('pri');setTimeout(()=>{if(armed===a+id){armed=null;renderRQ()}},4000);return}
+ armed=null;let body;
+ if(a==='save'){const day=$('#rq-day').value,tm=$('#rq-tm').value,dep=$('#rq-dep').value.replace(/\D/g,'');if((day&&!tm)||(!day&&tm)){st('Bitte Tag und Uhrzeit angeben – oder beides leer lassen.');return}
+  body={action:'update',id,patch:{day,tm,deposit:dep?+dep:null,note:$('#rq-note').value.trim(),...(r.status==='neu'?{status:'bestaetigt'}:{})}}}
+ if(a==='paid')body={action:'update',id,patch:{status:'bezahlt'}};
+ if(a==='done')body={action:'update',id,patch:{status:'erledigt'}};
+ if(a==='cancel')body={action:'update',id,patch:{status:'abgesagt'}};
+ if(a==='reopen')body={action:'update',id,patch:{status:'neu'}};
+ if(a==='del')body={action:'delete',id};
+ if(!body)return;rqBusy=true;b.disabled=true;st('Speichere …');
+ try{await rqApi(body);rqOpen=null;st({save:r.status==='neu'?'Bestätigt ✓':'Gespeichert ✓',paid:'Als fest gebucht markiert ✓',done:'Als erledigt markiert ✓',cancel:'Abgesagt – der Termin ist wieder frei.',reopen:'Wiederhergestellt ✓',del:'Gelöscht ✓'}[a]);
+  if(a==='save'&&r.status==='neu')rqTab='bestaetigt';if(a==='paid')rqTab='bezahlt';await loadRQ(true)}
+ catch(err){st('Fehler: '+err.message)}finally{rqBusy=false}});
+setInterval(()=>{if(location.hash==='#admin'&&TOKEN&&!document.hidden&&!rqOpen)loadRQ(true)},60000);
+
 /* Kopfzeile + Parallax */
 const top=$('#top'),hi=$('#heroImg');let ticking=false;
 addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{top.classList.toggle('solid',scrollY>20||!document.documentElement.classList.contains('on-start'));document.documentElement.classList.toggle('scrolled',scrollY>innerHeight*.6);ticking=false})},{passive:true});
@@ -1212,7 +1314,7 @@ function route(){const v=location.hash.slice(1);const sec=views.includes(v)?v:'s
  if(document.startViewTransition&&!reduce)document.startViewTransition(go);else go();}
 addEventListener('hashchange',route);
 $('#s-tag').min=todayK;
-pava();applySettings();route();loadAll();
+pava();applySettings();route();loadAll();loadTaken();
 /* Neue Version automatisch laden (GitHub speichert die Seite bis zu 10 Min. zwischen) */
 setTimeout(async()=>{try{const h=await fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(r=>r.text());const m=h.match(/const BUILD='(\d+)'/);
  if(m&&+m[1]>+BUILD&&!dirty()){const k='fl_rl_'+m[1];let seen=false;try{seen=sessionStorage.getItem(k)}catch(e){}if(!seen){try{sessionStorage.setItem(k,'1')}catch(e){}location.replace(location.pathname+'?v='+m[1]+location.hash)}}}catch(e){}},1500);
