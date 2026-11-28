@@ -934,6 +934,7 @@ html.js .rv.on{opacity:1;transform:none}
           <div class="sgrp"><h4>Anzahlung</h4>
             <div class="two"><div class="fld"><label for="st-dk">Kleines Tattoo (€)</label><input id="st-dk" inputmode="numeric" maxlength="5"></div><div class="fld"><label for="st-dh">Halbtag (€)</label><input id="st-dh" inputmode="numeric" maxlength="5"></div></div>
             <div class="fld"><label for="st-dn">Hinweis zur Anzahlung</label><textarea id="st-dn" maxlength="600"></textarea></div></div>
+            <div class="fld"><label for="st-tips">Hinweise für den Termin (steht in der Buchungs- und Erinnerungsmail)</label><textarea id="st-tips" maxlength="600"></textarea></div>
           <div class="sgrp"><h4>Kontakt</h4>
             <div class="fld"><label for="st-insta">Instagram-Name (ohne @, leer = Button ausblenden)</label><input id="st-insta" maxlength="40"></div>
             <div class="fld"><label for="st-wa">WhatsApp-Nummer (mit Ländervorwahl, z. B. 4915566573966)</label><input id="st-wa" inputmode="numeric" maxlength="20"></div>
@@ -974,7 +975,7 @@ html.js .rv.on{opacity:1;transform:none}
 <script>
 {
 document.documentElement.classList.add('js');
-const BUILD='1795896063';
+const BUILD='1795896318';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PAYPAL='FeffysLinienwerk',OWNER='FeffysLinienwerk',REPO='FeffysLinienwerk.github.io',BR='main';
@@ -1048,7 +1049,7 @@ let tx=null;$('#lb').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},
 $('#lb').addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)openLB(lbI+(d<0?1:-1));tx=null});
 /* ---------- Einstellungen / Texte (im Admin bearbeitbar) ---------- */
 const DEF={kick:'Tattoo Studio · Horn-Bad Meinberg',bio:'No fixed style – filigran, minimalistisch oder ausdrucksstark. Ohne Stress, ohne Zeitdruck.',
- open:true,avText:'',dep:{klein:50,halb:100},depNote:'Die Anzahlung zahlst du per PayPal, sobald ich deinen Termin bestätigt habe. Sie wird vollständig auf den Endpreis angerechnet. Den Rest zahlst du am Termin in bar.',
+ open:true,avText:'',dep:{klein:50,halb:100},tips:'Komm bitte ausgeschlafen und mit vollem Magen, und trink vorher keinen Alkohol. Zieh bequeme Kleidung an, bei der die Stelle fürs Tattoo gut erreichbar ist. Und bring bitte deinen Ausweis mit.',depNote:'Die Anzahlung zahlst du per PayPal, sobald ich deinen Termin bestätigt habe. Sie wird vollständig auf den Endpreis angerechnet. Den Rest zahlst du am Termin in bar.',
  wa:'4915566573966',insta:'feffys_linienwerk',gRating:'',gCount:'',gReviews:[],mail:'feffyslinienwerk@gmail.com',paypal:'FeffysLinienwerk',
  intro:'Schön, dass du da bist und dir die Zeit für mein Formular nimmst! Bitte gib deine Daten wahrheitsgemäß an – das erleichtert mir die Kontaktaufnahme und die Beratung zu deinem Tattoo.',
  infos:[{t:'Booking Info',x:'Tattoo-Anfragen am liebsten über das Anfrage-Formular. Dort fragst du alles Wichtige ab – Motiv, Körperstelle, Größe und Referenzbilder. So habe ich alles im Überblick und kann dich am besten beraten.\n\nNach deiner Anfrage melde ich mich zeitnah per WhatsApp oder E-Mail bei dir. Danach besprechen wir alles Weitere zu Termin, Preis und Anzahlung.'},
@@ -1282,14 +1283,14 @@ $('#admFlash').addEventListener('click',e=>{const g=e.target.closest('[data-fset
 /* ---------- Admin: Texte & Einstellungen ---------- */
 function collectInf(){S.infos=$$('#infEd .ied').map(d=>({t:d.querySelector('input').value.trim(),x:d.querySelector('textarea').value.trim()})).filter(s=>s.t||s.x)}
 function renderInfEd(){$('#infEd').innerHTML=(S.infos||[]).map((s,i)=>`<div class="ied"><div class="fld"><label>Überschrift</label><input value="${esc(s.t)}" maxlength="80"></div><div class="fld"><label>Text</label><textarea maxlength="3000">${esc(s.x)}</textarea></div><div class="row">${i>0?`<button type="button" class="btn sm" data-iup="${i}">↑ nach oben</button>`:''}<button type="button" class="btn sm" data-idel="${i}">Entfernen</button></div></div>`).join('')}
-function fillSet(){const g=id=>$('#st-'+id);g('kick').value=S.kick;g('bio').value=S.bio;g('open').checked=S.open!==false;g('av').value=S.avText||'';g('dk').value=S.dep.klein;g('dh').value=S.dep.halb;g('dn').value=S.depNote;g('wa').value=S.wa;g('gr').value=S.gRating||'';g('gc').value=S.gCount||'';renderRevEd();g('insta').value=S.insta||'';g('mail').value=S.mail;g('pp').value=S.paypal;g('intro').value=S.intro;
+function fillSet(){const g=id=>$('#st-'+id);g('kick').value=S.kick;g('bio').value=S.bio;g('open').checked=S.open!==false;g('av').value=S.avText||'';g('dk').value=S.dep.klein;g('dh').value=S.dep.halb;g('dn').value=S.depNote;g('tips').value=S.tips||DEF.tips;g('wa').value=S.wa;g('gr').value=S.gRating||'';g('gc').value=S.gCount||'';renderRevEd();g('insta').value=S.insta||'';g('mail').value=S.mail;g('pp').value=S.paypal;g('intro').value=S.intro;
  ['impressum','agb','datenschutz'].forEach(k=>g(k).value=(S.legal&&S.legal[k])||legalOrig[k]||'');renderInfEd();}
 $('#infAdd').onclick=()=>{collectInf();S.infos.push({t:'Neuer Abschnitt',x:''});renderInfEd();const l=$$('#infEd .ied input');l[l.length-1].select()};
 $('#infEd').addEventListener('click',e=>{const u=e.target.closest('[data-iup]'),d=e.target.closest('[data-idel]');if(!u&&!d)return;collectInf();
  if(u){const i=+u.dataset.iup;[S.infos[i-1],S.infos[i]]=[S.infos[i],S.infos[i-1]]}if(d)S.infos.splice(+d.dataset.idel,1);renderInfEd()});
 $('#setForm').addEventListener('submit',e=>{e.preventDefault();const g=id=>$('#st-'+id).value.trim();collectInf();
  const mail=g('mail');if(!/^\S+@\S+\.\S+$/.test(mail)){st('Bitte eine gültige E-Mail-Adresse eintragen.');return}
- S.kick=g('kick')||DEF.kick;S.bio=g('bio');S.open=$('#st-open').checked;S.avText=g('av');S.dep={klein:+g('dk')||DEF.dep.klein,halb:+g('dh')||DEF.dep.halb};S.depNote=g('dn');S.wa=g('wa').replace(/\D/g,'')||DEF.wa;S.mail=mail;S.gRating=g('gr').replace(/[^\d,.]/g,'').slice(0,4);S.gCount=g('gc').replace(/\D/g,'').slice(0,5);collectRev();S.insta=g('insta').replace(/^@/,'').replace(/[^\w.]/g,'');S.paypal=g('pp')||DEF.paypal;S.intro=g('intro');
+ S.kick=g('kick')||DEF.kick;S.bio=g('bio');S.open=$('#st-open').checked;S.avText=g('av');S.dep={klein:+g('dk')||DEF.dep.klein,halb:+g('dh')||DEF.dep.halb};S.depNote=g('dn');S.tips=g('tips').slice(0,600)||DEF.tips;S.wa=g('wa').replace(/\D/g,'')||DEF.wa;S.mail=mail;S.gRating=g('gr').replace(/[^\d,.]/g,'').slice(0,4);S.gCount=g('gc').replace(/\D/g,'').slice(0,5);collectRev();S.insta=g('insta').replace(/^@/,'').replace(/[^\w.]/g,'');S.paypal=g('pp')||DEF.paypal;S.intro=g('intro');
  S.legal=S.legal||{};['impressum','agb','datenschutz'].forEach(k=>{const v=g(k);S.legal[k]=v&&v!==(legalOrig[k]||'').trim()?v:''});
  run('Speichere Texte',async()=>{await saveJSON('data/settings.json',S,'Texte & Einstellungen');applySettings()});});
 function collectRev(){S.gReviews=$$('#revEd .ied').map(d=>({n:d.querySelector('input').value.trim().slice(0,60),x:d.querySelector('textarea').value.trim().slice(0,800)})).filter(r=>r.x)}
