@@ -524,6 +524,9 @@ html.on-start.scrolled .top{opacity:1;pointer-events:auto}
 .ied{border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;gap:6px}
 #infEd{display:grid;gap:10px}
 .grid.nopop button{animation:none}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.seg button{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--mute);font:400 14px Jost,sans-serif;cursor:pointer;transition:all .3s}
+.seg button[aria-pressed=true]{background:#fff;color:#0a0a0a}
 
 .pubbar{position:sticky;top:76px;z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;margin-bottom:18px;border-radius:18px;border:1px solid #fff;background:rgba(10,10,10,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);animation:pageIn .5s var(--ease)}
 .pvbar{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:105;width:min(560px,calc(100% - 20px));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px 10px 16px;border-radius:20px;border:1px solid #fff;background:rgba(10,10,10,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:14px;animation:pageIn .5s var(--ease)}
@@ -1102,7 +1105,7 @@ function renderAdmin(){if(!$('#admSlots'))return;
  const ks=Object.keys(slots).filter(k=>k>=todayK).sort();
  $('#admSlots').innerHTML=ks.flatMap(k=>(slots[k]||[]).map(t=>`<button type="button" class="slot" data-k="${esc(k)}" data-t="${esc(t)}" aria-label="Termin entfernen">${dDE(k)} · ${esc(t)} ✕</button>`)).join('')||'<span class="note">Noch keine freien Termine eingetragen.</span>';
  $('#admWorks').innerHTML=works.map((w,i)=>`<div class="ath"><img src="${esc(imgSrc(w.src))}" alt=""><button type="button" data-wdel="${i}" aria-label="Foto löschen">✕</button>${i>0?`<button type="button" class="up" data-wup="${i}" aria-label="Nach vorne">←</button>`:''}</div>`).join('')||'<span class="note">Noch keine Fotos.</span>';
- $('#admFlash').innerHTML=flash.map((f,i)=>`<div class="arow"><img src="${esc(imgSrc(f.src))}" alt=""><div><b>${esc(f.t)}</b><br><span class="note">${esc(f.cm)} cm · ${esc(f.p)} € · ${DLAB[f.d]}${f.gone?' · vergeben':''}</span></div><button type="button" class="btn sm" data-fedit="${i}">Bearbeiten</button><button type="button" class="btn sm" data-fgone="${i}">${f.gone?'Wieder frei':'Vergeben'}</button><button type="button" class="btn sm" data-fdel="${i}">Löschen</button></div>`).join('')||'<span class="note">Noch keine Wannados.</span>';}
+ $('#admFlash').innerHTML=flash.map((f,i)=>`<div class="arow"><img src="${esc(imgSrc(f.src))}" alt=""><div><b>${esc(f.t)}</b><br><span class="note">${esc(f.cm)} cm · ${esc(f.p)} € · ${DLAB[f.d]}${f.gone?' · vergeben':''}</span></div><button type="button" class="btn sm" data-fedit="${i}">Bearbeiten</button><div class="seg" role="group" aria-label="Status"><button type="button" data-fset="${i}" data-v="0" aria-pressed="${!f.gone}">Frei</button><button type="button" data-fset="${i}" data-v="1" aria-pressed="${!!f.gone}">Vergeben</button></div><button type="button" class="btn sm" data-fdel="${i}">Löschen</button></div>`).join('')||'<span class="note">Noch keine Wannados.</span>';}
 $('#slotForm').addEventListener('submit',e=>{e.preventDefault();const k=$('#s-tag').value,t=$('#s-zeit').value;if(!k||!t)return;if(k<todayK){st('Der Tag liegt in der Vergangenheit.');return}
  run('Speichere Termin',async()=>{const a=slots[k]=slots[k]||[];if(!a.includes(t)){a.push(t);a.sort()}for(const x of Object.keys(slots))if(x<todayK||!slots[x].length)delete slots[x];await saveJSON('data/termine.json',slots,'Termin '+k+' '+t)});});
 $('#admSlots').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k,t=b.dataset.t;
@@ -1120,8 +1123,8 @@ $('#flForm').addEventListener('submit',e=>{e.preventDefault();const f=$('#a-img'
  if(editIdx!=null){const i=editIdx;run('Speichere Wannado',async()=>{const old=flash[i];let src=old.src;if(f){const b=await resize(f,1400);src=`img/wannados/${Date.now()}.jpg`;await putFile(src,b,'Wannado-Bild');fresh[src]='data:image/jpeg;base64,'+b}
   flash[i]={...old,...data,src};await saveJSON('data/wannados.json',flash,'Wannado bearbeitet: '+t);if(f&&old.src!==src)await delFile(old.src,'altes Wannado-Bild');endEdit()});return}
  run('Lade Wannado hoch',async()=>{const b=await resize(f,1400);const path=`img/wannados/${Date.now()}.jpg`;await putFile(path,b,'Wannado-Bild');fresh[path]='data:image/jpeg;base64,'+b;flash.unshift({id:Date.now(),...data,src:path,gone:false});await saveJSON('data/wannados.json',flash,'Wannado: '+t);endEdit()});});
-$('#admFlash').addEventListener('click',e=>{const g=e.target.closest('[data-fgone]'),d=e.target.closest('[data-fdel]'),ed=e.target.closest('[data-fedit]');if(ed){editFlash(+ed.dataset.fedit);return}
- if(g){const i=+g.dataset.fgone;run('Speichere',async()=>{flash[i].gone=!flash[i].gone;await saveJSON('data/wannados.json',flash,'Wannado-Status')})}
+$('#admFlash').addEventListener('click',e=>{const g=e.target.closest('[data-fset]'),d=e.target.closest('[data-fdel]'),ed=e.target.closest('[data-fedit]');if(ed){editFlash(+ed.dataset.fedit);return}
+ if(g){const i=+g.dataset.fset,val=g.dataset.v==='1';if(!!flash[i].gone===val)return;run(val?'Markiere als vergeben':'Markiere als frei',async()=>{flash[i].gone=val;await saveJSON('data/wannados.json',flash,'Wannado-Status')})}
  if(d){const i=+d.dataset.fdel,f=flash[i];run('Lösche Wannado',async()=>{flash.splice(i,1);await saveJSON('data/wannados.json',flash,'Wannado entfernt');await delFile(f.src,'Wannado-Bild gelöscht')})}});
 /* ---------- Admin: Texte & Einstellungen ---------- */
 function collectInf(){S.infos=$$('#infEd .ied').map(d=>({t:d.querySelector('input').value.trim(),x:d.querySelector('textarea').value.trim()})).filter(s=>s.t||s.x)}
