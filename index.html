@@ -1,5 +1,4 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#070707"><meta property="og:image" content="https://feffyslinienwerk.de/og.jpg"><meta name="description" content="Feffy's Linienwerk – Tattoo Studio in Horn-Bad Meinberg. No fixed style, nur nach Termin."><meta name="viewport" content="width=device-width,initial-scale=1"><title>Feffy's Linienwerk</title></head><body><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#070707"><meta property="og:image" content="https://feffyslinienwerk.de/og.jpg"><meta name="description" content="Feffy's Linienwerk – Tattoo Studio in Horn-Bad Meinberg. No fixed style, nur nach Termin."><meta name="viewport" content="width=device-width,initial-scale=1"><title>Feffy's Linienwerk</title></head><body><link rel="preload" href="/fonts/cinzel-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-300.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 :root{--bg:#070707;--ink:#f3f1ed;--mute:#9a968f;--line:rgba(255,255,255,.12);--card:rgba(255,255,255,.035)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}
@@ -493,8 +492,8 @@ var paras=function(t){return String(t||'').split(/\n\s*\n/).map(function(x){retu
 var fine=matchMedia('(hover:hover) and (pointer:fine)').matches,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* Intro (einmal pro Besuch) */
-var intro=$('#intro'),seen=false;try{seen=sessionStorage.getItem('fl_intro')}catch(e){}
-if(seen||still||PV){intro.classList.add('gone')}else{try{sessionStorage.setItem('fl_intro','1')}catch(e){}
+var intro=$('#intro'),seen=false;
+if(seen||still||PV){intro.classList.add('gone')}else{
  var n=0,num=$('#inum'),iv=setInterval(function(){n=Math.min(100,n+Math.ceil(Math.random()*14)+6);num.textContent=n;if(n>=100){clearInterval(iv);setTimeout(function(){intro.classList.add('done');setTimeout(function(){intro.classList.add('gone')},1100)},120)}},28)}
 
 /* Wort-Masken */

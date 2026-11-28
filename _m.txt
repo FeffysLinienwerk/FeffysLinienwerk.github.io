@@ -1,0 +1,137 @@
+// Feffy's Linienwerk – E-Mails: neue Anfrage, Eingangsbestätigung, Bestätigung mit PayPal-Link, Termin fest, Erinnerungen
+import nodemailer from "npm:nodemailer@6.9.16";
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const SITE = "https://feffyslinienwerk.de";
+const ADDR = "Externsteiner Straße 1, 32805 Horn-Bad Meinberg";
+const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
+const J = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { "Content-Type": "application/json" } });
+const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
+const DLAB: Record<string, string> = { klein: "Kleines Tattoo (bis 3 Std.)", halb: "Halbtagessitzung (ab 3 Std.)", gross: "Größeres Projekt", "?": "noch offen" };
+const dDE = (d: string) => new Date(d + "T12:00:00Z").toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+function wrap(title: string, inner: string) {
+  return `<!doctype html><html><body style="margin:0;background:#f4f2ee;padding:24px 12px;font-family:Georgia,'Times New Roman',serif;color:#111">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fff;border:1px solid #ddd">
+<tr><td style="background:#0a0a0a;color:#f5f4f1;padding:26px 28px;font-size:20px;letter-spacing:.12em;text-transform:uppercase">Feffy's Linienwerk</td></tr>
+<tr><td style="padding:28px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#222">
+<h1 style="font-family:Georgia,serif;font-weight:normal;font-size:24px;margin:0 0 16px;color:#111">${title}</h1>${inner}
+</td></tr>
+<tr><td style="padding:18px 28px;border-top:1px solid #eee;font-family:Arial,sans-serif;font-size:12px;color:#888">Feffy's Linienwerk · ${ADDR}<br><a href="${SITE}" style="color:#888">${SITE.replace("https://", "")}</a></td></tr>
+</table></td></tr></table></body></html>`;
+}
+const btn = (href: string, label: string) =>
+  `<p style="margin:22px 0"><a href="${href}" style="display:inline-block;background:#0a0a0a;color:#fff;text-decoration:none;padding:13px 24px;font-family:Arial,sans-serif;font-size:15px">${label}</a></p>`;
+const rows = (pairs: [string, unknown][]) =>
+  `<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;margin:8px 0 4px">${pairs.filter((p) => p[1]).map(([k, v]) =>
+    `<tr><td style="padding:7px 10px 7px 0;color:#777;vertical-align:top;white-space:nowrap;border-bottom:1px solid #f0f0f0">${esc(k)}</td><td style="padding:7px 0;border-bottom:1px solid #f0f0f0">${esc(v).replace(/\n/g, "<br>")}</td></tr>`).join("")}</table>`;
+const strip = (h: string) => h.replace(/<br>/g, "\n").replace(/<\/(p|tr|h1)>/g, "\n").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\n{3,}/g, "\n\n").trim();
+
+// Durchläufe nacheinander abarbeiten (keine doppelten Mails), höchstens 2 wartend
+let chain: Promise<Response> = Promise.resolve(new Response());
+let waiting = 0;
+Deno.serve(() => {
+  if (waiting >= 2) return J({ skipped: "bereits eingeplant" });
+  waiting++;
+  chain = chain.catch(() => new Response()).then(() => { waiting--; return work(); });
+  return chain;
+});
+
+async function work(): Promise<Response> {
+  const pass = Deno.env.get("GMAIL_APP_PASSWORD");
+  if (!pass) return J({ skipped: "GMAIL_APP_PASSWORD fehlt" });
+  const user = Deno.env.get("SMTP_USER") || "feffyslinienwerk@gmail.com";
+  const cfg = await fetch(`${SITE}/data/settings.json?x=${Date.now()}`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  const owner = cfg.mail || user, pp = String(cfg.paypal || "FeffysLinienwerk").replace(/[^\w.-]/g, "");
+  const tips = esc(String(cfg.tips || "Komm bitte ausgeschlafen und mit vollem Magen, und nimm vorher keinen Alkohol und keine Drogen. Zieh bequeme Kleidung an, bei der die Stelle fürs Tattoo gut erreichbar ist. Und bring bitte deinen Ausweis mit.").slice(0, 600)).replace(/\n/g, "<br>");
+  const wa = String(cfg.wa || "4915566573966").replace(/\D/g, "");
+  const dep: Record<string, number> = { klein: +cfg?.dep?.klein || 50, halb: +cfg?.dep?.halb || 100 };
+  const tr = nodemailer.createTransport({ host: "smtp.gmail.com", port: 465, secure: true, auth: { user, pass } });
+  const send = (to: string, subject: string, html: string, replyTo?: string) =>
+    tr.sendMail({ from: `"Feffy's Linienwerk" <${user}>`, to, subject, html, text: strip(html), replyTo: replyTo || owner });
+
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23" })
+    .formatToParts(new Date()).map((p) => [p.type, p.value]));
+  const today = `${parts.year}-${parts.month}-${parts.day}`, hour = +parts.hour;
+  const daysTo = (d: string) => Math.round((Date.parse(d + "T00:00:00Z") - Date.parse(today + "T00:00:00Z")) / 864e5);
+
+  const { data: list, error } = await sb.from("requests").select("*")
+    .or("mail_new.eq.false,mail_ack.eq.false,status.in.(neu,bestaetigt,bezahlt)").order("created_at").limit(300);
+  if (error) return J({ error: error.message }, 500);
+  const done: string[] = [], failed: string[] = [];
+
+  for (const r of list || []) {
+    const name = `${r.first_name} ${r.last_name}`.trim();
+    const when = r.day ? `${dDE(r.day)}${r.tm ? ", " + r.tm + " Uhr" : ""}` : "";
+    const fresh = Date.now() - Date.parse(r.created_at) < 3 * 864e5;
+    const upd: Record<string, boolean> = {};
+    const go = async (flag: string, fn: () => Promise<unknown>) => {
+      try { await fn(); upd[flag] = true; done.push(flag + ":" + r.id.slice(0, 8)); } catch (e) { failed.push(flag + ":" + String(e).slice(0, 120)); }
+    };
+
+    if (!r.mail_new) await go("mail_new", () => send(owner, `Neue Tattoo-Anfrage von ${name}`, wrap("Neue Tattoo-Anfrage", `
+      ${rows([["Name", name], ["Art", r.kind === "termin" ? "Freier Termin" : r.kind === "wannado" ? "Wannado" : "Tattoo-Anfrage"], ["Wunschtermin", when || "nach Absprache"],
+        ["Wannado", r.flash_title ? `${r.flash_title} (EUR ${r.flash_price || "?"})` : ""], ["Idee", r.idea], ["Körperstelle", r.body], ["Größe", r.size],
+        ["Dauer", DLAB[r.duration]], ["Erstes Tattoo", r.first_tattoo], ["Referenzbilder", r.refs?.length ? `${r.refs.length} Bild(er) – im Admin ansehen` : ""],
+        ["Telefon", r.phone], ["E-Mail", r.email], ["Instagram", r.instagram], ["Geburtsdatum", r.birth ? new Date(r.birth + "T12:00:00Z").toLocaleDateString("de-DE", { timeZone: "UTC" }) : ""], ["Gefunden über", r.found]])}
+      ${btn(`${SITE}/link/#admin`, "Im Admin öffnen")}
+      <p style="color:#777;font-size:13px">Antworten auf diese Mail gehen direkt an ${esc(r.email)}.</p>`), r.email));
+
+    if (!r.mail_ack && fresh) await go("mail_ack", () => send(r.email, "Deine Tattoo-Anfrage ist angekommen", wrap(`Danke, ${esc(r.first_name)}!`, `
+      <p>Deine Anfrage ist bei mir angekommen. Ich schaue sie mir persönlich an und melde mich so schnell wie möglich per WhatsApp oder E-Mail bei dir.</p>
+      ${rows([["Wunschtermin", when || "nach Absprache"], ["Wannado", r.flash_title], ["Idee", r.idea], ["Körperstelle", r.body], ["Größe", r.size]])}
+      <p>Sobald ich deinen Termin bestätige, bekommst du von mir den Link für die Anzahlung.</p>
+      <p>Liebe Grüße<br>Feffy</p>`)));
+    else if (!r.mail_ack) upd.mail_ack = true;
+
+    const futureOk = !r.day || r.day >= today;
+    const amount = r.deposit ?? dep[r.duration] ?? null;
+    if (r.status === "bestaetigt" && !r.mail_confirm && futureOk) await go("mail_confirm", () => send(r.email,
+      when ? `Dein Tattoo-Termin am ${dDE(r.day)}` : "Deine Tattoo-Anfrage ist bestätigt", wrap(`Ich freu mich auf dich, ${esc(r.first_name)}!`, `
+      <p>${when ? `Ich habe deinen Termin reserviert:</p><p style="font-size:18px;margin:6px 0 14px"><b>${esc(when)}</b></p><p>` : ""}Damit er fest gebucht ist, überweise bitte die Anzahlung${amount ? ` von <b>${amount} €</b>` : ""} per PayPal. Sie wird vollständig auf den Endpreis angerechnet, den Rest zahlst du am Termin in bar.</p>
+      ${amount ? btn(`https://paypal.me/${pp}/${amount}EUR`, `${amount} € per PayPal anzahlen`) : btn(`https://paypal.me/${pp}`, "Anzahlung per PayPal")}
+      <p>Absagen oder Verschieben bitte mindestens 48 Stunden vorher. Alles Weitere steht in meinen <a href="${SITE}/link/#agb" style="color:#111">AGB</a>.</p>
+      <p>Fragen? Schreib mir einfach per <a href="https://wa.me/${wa}" style="color:#111">WhatsApp</a> oder antworte auf diese Mail.</p>
+      <p>Liebe Grüße<br>Feffy</p>`)));
+
+    if (r.status === "bezahlt" && !r.mail_paid && futureOk) await go("mail_paid", () => send(r.email, "Dein Tattoo-Termin ist fest gebucht", wrap("Dein Termin steht!", `
+      <p>Danke, die Anzahlung ist angekommen. ${when ? `Wir sehen uns am</p><p style="font-size:18px;margin:6px 0 14px"><b>${esc(when)}</b></p><p>` : ""}im Studio: ${ADDR}.</p>
+      <p><b>Für deinen Termin:</b> ${tips}</p>
+      <p>Ich erinnere dich vorher noch einmal per E-Mail.</p><p>Liebe Grüße<br>Feffy</p>`)));
+
+    if (["bestaetigt", "bezahlt"].includes(r.status) && r.day && hour >= 9 && hour <= 20) {
+      const n = daysTo(r.day);
+      if (!r.rem3 && n >= 2 && n <= 3) await go("rem3", () => send(r.email, `Erinnerung: Dein Tattoo-Termin am ${dDE(r.day)}`, wrap("Bald ist es so weit!", `
+        <p>Hallo ${esc(r.first_name)}, nur eine kurze Erinnerung an deinen Termin:</p><p style="font-size:18px;margin:6px 0 14px"><b>${esc(when)}</b></p>
+        <p>Studio: ${ADDR}</p><p>Falls etwas dazwischenkommt, sag bitte mindestens 48 Stunden vorher Bescheid.</p><p>Liebe Grüße<br>Feffy</p>`)));
+      if (!r.rem1 && n === 1) await go("rem1", () => send(r.email, "Morgen ist dein Tattoo-Termin", wrap("Morgen ist es so weit!", `
+        <p>Hallo ${esc(r.first_name)}, ich freu mich auf morgen:</p><p style="font-size:18px;margin:6px 0 14px"><b>${esc(when)}</b></p>
+        <p>Studio: ${ADDR}</p><p>${tips}</p><p>Liebe Grüße<br>Feffy</p>`)));
+      if (!r.rem_owner && n === 1) await go("rem_owner", () => send(owner, `Morgen: ${name}${r.tm ? " um " + r.tm + " Uhr" : ""}`, wrap("Termin morgen", `
+        ${rows([["Kundin/Kunde", name], ["Termin", when], ["Status", r.status === "bezahlt" ? "Anzahlung erhalten" : "Anzahlung noch offen"], ["Wannado", r.flash_title], ["Idee", r.idea], ["Körperstelle", r.body], ["Größe", r.size], ["Telefon", r.phone]])}
+        ${btn(`${SITE}/link/#admin`, "Im Admin öffnen")}`), r.email));
+    }
+    if (Object.keys(upd).length) await sb.from("requests").update(upd).eq("id", r.id);
+  }
+  // Aufräumen: alte erledigte/abgesagte Anfragen nach 6 Monaten löschen, verwaiste Referenzbilder nach 2 Tagen
+  try {
+    const cut = new Date(Date.now() - 183 * 864e5).toISOString();
+    const { data: old } = await sb.from("requests").select("id,refs,day,created_at").in("status", ["erledigt", "abgesagt"]).lt("created_at", cut).limit(100);
+    for (const o of old || []) {
+      if (o.day && o.day > cut.slice(0, 10)) continue;
+      if (o.refs?.length) await sb.storage.from("refs").remove(o.refs);
+      await sb.from("requests").delete().eq("id", o.id);
+    }
+    const { data: files } = await sb.storage.from("refs").list("refs", { limit: 1000, sortBy: { column: "created_at", order: "asc" } });
+    const twoDays = Date.now() - 2 * 864e5;
+    const candidates = (files || []).filter((f) => f.created_at && Date.parse(f.created_at) < twoDays).map((f) => "refs/" + f.name);
+    if (candidates.length) {
+      const { data: used } = await sb.from("requests").select("refs").overlaps("refs", candidates);
+      const keep = new Set((used || []).flatMap((u) => u.refs || []));
+      const orphans = candidates.filter((p) => !keep.has(p));
+      if (orphans.length) await sb.storage.from("refs").remove(orphans);
+    }
+  } catch (_) { /* Aufräumen ist nicht kritisch */ }
+  return J({ sent: done, failed });
+}
