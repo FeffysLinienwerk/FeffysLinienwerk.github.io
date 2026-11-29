@@ -1,4 +1,16 @@
 {
+ "kick": "Tattoo Studio · Horn-Bad Meinberg",
+ "bio": "No fixed style – filigran, minimalistisch oder ausdrucksstark. Ohne Stress, ohne Zeitdruck.",
+ "open": true,
+ "avText": "",
+ "dep": {
+  "klein": 50,
+  "halb": 100
+ },
+ "tips": "Bitte erscheine gesund, ausgeschlafen und gut gestärkt zu deinem Tattoo-Termin. Achte darauf, ausreichend Wasser zu trinken, und verzichte mindestens 24 Stunden vorher auf Alkohol und Drogen. Die zu tätowierende Hautstelle bitte weder eincremen noch rasieren. Trage bequeme Kleidung, die einen freien Zugang zur Körperstelle ermöglicht.\nBegleitpersonen sind vorab mit mir abzusprechen.",
+ "depNote": "Dein Termin ist erst nach Eingang der Anzahlung verbindlich gebucht. Die Zahlung erfolgt vorab per PayPal und wird vollständig auf den Tattoo-Preis angerechnet. Der verbleibende Betrag ist am Tag deines Termins in bar zu zahlen. Bei einer Absage weniger als 48 Stunden vor dem Termin oder bei Nichterscheinen wird die Anzahlung gemäß meinen AGB einbehalten.",
+ "wa": "4915566573966",
+ "insta": "feffys_linienwerk",
  "gRating": "5,0",
  "gCount": "25",
  "gReviews": [
@@ -43,5 +55,38 @@
    "x": "Super liebe Maus, man kann sich gut mit ihr unterhalten, geht auf wünsche ein und hat ein tolles Preis Leistungs Verhältnis. Komme gerne wieder :)"
   }
  ],
- "tips": "Komm bitte ausgeschlafen und mit vollem Magen, und nimm vorher keinen Alkohol und keine Drogen. Zieh bequeme Kleidung an, bei der die Stelle fürs Tattoo gut erreichbar ist. Und bring bitte deinen Ausweis mit."
+ "mail": "feffyslinienwerk@gmail.com",
+ "paypal": "FeffysLinienwerk",
+ "intro": "Schön, dass du da bist und dir die Zeit für mein Formular nimmst! Bitte gib deine Daten wahrheitsgemäß an – das erleichtert mir die Kontaktaufnahme und die Beratung zu deinem Tattoo.",
+ "infos": [
+  {
+   "t": "Booking Info",
+   "x": "Tattoo-Anfragen am liebsten über das Anfrage-Formular. Dort fragst du alles Wichtige ab – Motiv, Körperstelle, Größe und Referenzbilder. So habe ich alles im Überblick und kann dich am besten beraten.\n\nNach deiner Anfrage melde ich mich zeitnah per WhatsApp oder E-Mail bei dir. Danach besprechen wir alles Weitere zu Termin, Preis und Anzahlung."
+  },
+  {
+   "t": "Termine",
+   "x": "Termine gibt es ausschließlich nach Vereinbarung. Meine freien Tage siehst du unter „Freie Termine“."
+  },
+  {
+   "t": "Preise",
+   "x": "Den genauen Preis bekommst du nach der Besprechung deines Motivs – er richtet sich nach Größe, Detailgrad und Aufwand. Wannados haben einen festen Preis."
+  },
+  {
+   "t": "Absagen",
+   "x": "Bitte sag mindestens 48 Stunden vorher ab. Dann bleibt deine Anzahlung als Guthaben für einen neuen Termin bestehen. Details stehen in den AGB."
+  },
+  {
+   "t": "Nachstechen",
+   "x": "Ob nachgestochen werden muss, sieht man nach der Abheilung. Ein Nachstechen, das nicht auf einen Fehler von mir zurückgeht, kostet 50 €."
+  },
+  {
+   "t": "Mindestalter",
+   "x": "Tattoos gibt es erst ab 18 Jahren – ohne Ausnahme."
+  }
+ ],
+ "legal": {
+  "impressum": "",
+  "agb": "",
+  "datenschutz": ""
+ }
 }
