@@ -1,0 +1,213 @@
+{
+ "pages": {
+  "ueber": {
+   "kick": "About me",
+   "h1": "Hey, ich bin *Feffy!*",
+   "p": ""
+  },
+  "arbeiten": {
+   "kick": "My Work",
+   "h1": "Meine *Arbeiten*",
+   "p": "No fixed style. Ob filigran, minimalistisch, ausdrucksstark oder ausgefallen – jedes Motiv bringt etwas Eigenes mit."
+  },
+  "ablauf": {
+   "kick": "The Process",
+   "h1": "Ablauf & *Preise*",
+   "p": "Von deiner Idee bis zum fertigen Tattoo – entspannt, ehrlich und ohne Zeitdruck."
+  },
+  "pflege": {
+   "kick": "Ink Guide",
+   "h1": "Vorbereitung & *Pflege*",
+   "p": "Alle Pflegehinweise findest du hier – und du bekommst sie nach deinem Termin noch einmal persönlich."
+  },
+  "faq": {
+   "kick": "Häufige Fragen",
+   "h1": "Gut zu *wissen*",
+   "p": ""
+  },
+  "kontakt": {
+   "kick": "Kontakt & Termine",
+   "h1": "Lass uns *reden.*",
+   "p": ""
+  }
+ },
+ "tilesKick": "Entdecken",
+ "tilesHead": "Alles über dein *Tattoo*",
+ "tiles": [
+  {
+   "small": "Portfolio",
+   "title": "Meine Arbeiten",
+   "img": ""
+  },
+  {
+   "small": "Hey, ich bin Feffy",
+   "title": "Über mich",
+   "img": "img/website/1796040899417-0.jpg"
+  },
+  {
+   "small": "50 € · 100 € · individuell",
+   "title": "Ablauf & Preise",
+   "img": ""
+  }
+ ],
+ "quote2": "Ich nehme meine Arbeit ernst. Mich selbst allerdings nicht immer.",
+ "quote2by": "Feffy",
+ "styles": [
+  {
+   "t": "Filigran",
+   "x": "Feine Linien, viel Gefühl"
+  },
+  {
+   "t": "Minimalistisch",
+   "x": "Reduziert aufs Wesentliche"
+  },
+  {
+   "t": "Ausdrucksstark",
+   "x": "Motive mit Wirkung"
+  },
+  {
+   "t": "Ausgefallen",
+   "x": "Deine verrückte Idee"
+  }
+ ],
+ "pflegeTabs": [
+  "Vor dem Termin",
+  "Nach dem Termin",
+  "Während der Heilung"
+ ],
+ "cta": {
+  "kick": "Bereit?",
+  "head": "Lass uns etwas *Bleibendes* machen."
+ },
+ "care": {
+  "general": [
+   {
+    "i": "haende",
+    "t": "Hände waschen",
+    "x": "Wasche dir vor jeder Berührung des Tattoos gründlich die Hände mit Seife."
+   },
+   {
+    "i": "tropfen",
+    "t": "Sauber halten",
+    "x": "Halte dein Tattoo sauber und trocken. Reinige es 2–3 Mal täglich vorsichtig mit lauwarmem Wasser und einer parfümfreien, milden Seife."
+   },
+   {
+    "i": "tube",
+    "t": "Pflegen",
+    "x": "Trage nach dem Reinigen eine dünne Schicht der empfohlenen Pflegecreme auf. Ich empfehle Pegasus Pro aus der Apotheke."
+   },
+   {
+    "i": "sonne",
+    "t": "Vor Sonne schützen",
+    "x": "Schütze dein frisches Tattoo vor direkter Sonneneinstrahlung und besuche keine Solarien. Nach der Heilung immer mit hohem Lichtschutzfaktor eincremen."
+   },
+   {
+    "i": "shirt",
+    "t": "Lockere Kleidung",
+    "x": "Trage lockere und saubere Kleidung, um Reibung und Irritationen auf dem frischen Tattoo zu vermeiden."
+   },
+   {
+    "i": "wasser",
+    "t": "Kein Wasserbad",
+    "x": "Verzichte auf Schwimmbäder, Seen, Whirlpools und Saunen, bis dein Tattoo vollständig abgeheilt ist."
+   }
+  ],
+  "avoid": [
+   {
+    "i": "kratzen",
+    "t": "Nicht kratzen, reiben oder knibbeln",
+    "x": "Es ist ganz normal, dass das Tattoo nach ein paar Tagen heller wird und eine Silberhaut entsteht. Bitte nicht kratzen, nicht reiben und nicht knibbeln."
+   },
+   {
+    "i": "flasche",
+    "t": "Keine parfümierten Produkte",
+    "x": "Vermeide Cremes, Lotionen oder Deos mit Duftstoffen auf dem frischen Tattoo."
+   },
+   {
+    "i": "pflaster",
+    "t": "Second Skin",
+    "x": "Trage den Second Skin nach Anleitung – maximal aber drei Tage. Danach pflegen. Pflegehinweise beachten."
+   },
+   {
+    "i": "hantel",
+    "t": "Kein Sport",
+    "x": "Vermeide intensiven Sport und starkes Schwitzen in den ersten Tagen, um Reizungen zu vermeiden."
+   }
+  ],
+  "heal": "Die Heilungsphase beträgt in der Regel acht Wochen. Die Haut kann schuppen, spannen oder jucken – das ist ganz normal.",
+  "help": "Melde dich jederzeit bei mir! Ich bin für dich da.",
+  "thanks": "Danke, dass du mir dein Vertrauen schenkst. Viel Freude mit deinem neuen Tattoo!",
+  "sheet": "img/website/pflegehinweise.jpg"
+ },
+ "hero": {
+  "kick": "Tattoo Studio · Horn-Bad Meinberg",
+  "sub": "No fixed style · nur nach Termin",
+  "tag": "fresh ink"
+ },
+ "marquee": [
+  "FINELINE ✦",
+  "DOTWORK ✦",
+  "BLACKWORK ✦",
+  "CUSTOM DESIGNS ✦ WANNADOS ✦"
+ ],
+ "quote": "Feel comfortable. Be yourself. Ein Ort zum Ankommen, Wohlfühlen und Ideen schmieden.",
+ "hsKick": "Fresh Ink",
+ "hsHead": "Frisch aus dem Studio",
+ "head": "Ein bisschen verrückt, ziemlich kreativ.",
+ "about": "39 Jahre jung, ursprünglich aus Paderborn und der kreative Kopf hinter Feffy's Linienwerk in Horn-Bad Meinberg.\n\nIch bin ein Mensch mit tausend Ideen im Kopf, einer ziemlich großen Portion Herz und manchmal mehr Gedanken gleichzeitig, als eigentlich gesund sein können. Ich kann mich in kleinen Details verlieren, über mich selbst lachen und bin definitiv nicht dafür gemacht, den ganzen Tag stillzusitzen.\n\nMein größter beruflicher Glücksgriff? Dass ich irgendwann beschlossen habe, nicht nur von meinem eigenen Tattoostudio zu träumen, sondern es einfach zu machen.\n\nWas du bei mir erwarten kannst: ehrliche Worte und eine lockere Atmosphäre. Ich nehme meine Arbeit ernst. Mich selbst allerdings nicht immer.",
+ "portrait": "",
+ "steps": [
+  {
+   "t": "Idee schicken",
+   "x": "Deine Tattoo-Idee mit Körperstelle, ungefährer Größe und gern Beispielbildern."
+  },
+  {
+   "t": "Besprechen",
+   "x": "Wir klären Motiv und Fragen. Du bekommst eine Preiseinschätzung und wir finden einen Termin."
+  },
+  {
+   "t": "Dein Termin",
+   "x": "Wir schauen uns den Entwurf in Ruhe an, passen ihn bei Bedarf an – dann entsteht dein Tattoo, inklusive Pflegehinweisen."
+  }
+ ],
+ "priceNote": "Die Anzahlung sichert deinen Termin und wird vollständig auf den Endpreis angerechnet. Der Preis richtet sich nach Größe, Motiv und Aufwand.",
+ "pflege": [
+  "Komm bitte ausgeschlafen und iss und trink vorher ausreichend. Verzichte auf Alkohol und achte darauf, dass die Haut an der gewünschten Stelle gesund und nicht sonnenverbrannt ist. Bequeme Kleidung macht den Termin für dich angenehmer.",
+  "Dein Tattoo wird mit Second Skin geschützt. Wie du sie entfernst, erkläre ich dir persönlich – sie bleibt höchstens drei Tage auf der Haut. Danach wird das Tattoo vorsichtig gereinigt, trocken getupft und dünn mit Pegasus Pro gepflegt.",
+  "Jucken, Spannen und leichtes Schuppen können zur Heilung dazugehören. Bitte nicht kratzen, reiben oder an der Haut knibbeln. Schütze dein Tattoo vor Sonne, Schwimmbad und Sauna, bis die Haut vollständig verheilt ist."
+ ],
+ "faq": [
+  {
+   "q": "Wie frage ich einen Termin an?",
+   "a": "Schick mir deine Tattoo-Idee, die gewünschte Körperstelle, die ungefähre Größe in Zentimetern und gern passende Beispielbilder – über das Anfrageformular, WhatsApp oder Instagram."
+  },
+  {
+   "q": "Was kostet ein Tattoo?",
+   "a": "Der Preis richtet sich nach Größe, Motiv und Aufwand. Sobald ich deine Idee kenne, bekommst du eine erste Preiseinschätzung."
+  },
+  {
+   "q": "Muss ich eine Anzahlung leisten?",
+   "a": "Ja, zur verbindlichen Reservierung per PayPal. Sie wird komplett auf den Endpreis angerechnet."
+  },
+  {
+   "q": "Es ist mein erstes Tattoo – ist das ein Problem?",
+   "a": "Natürlich nicht. Ich erkläre dir alles in Ruhe und nehme mir genügend Zeit für deine Fragen, damit du dich sicher und wohlfühlst."
+  },
+  {
+   "q": "Kann ich eigene Ideen mitbringen?",
+   "a": "Sehr gern. Beispielbilder dienen als Inspiration. Gemeinsam passen wir deine Idee an die Körperstelle und meinen Stil an."
+  },
+  {
+   "q": "Gibt es spontane Termine?",
+   "a": "Ich tätowiere ausschließlich nach Terminvereinbarung. So habe ich ausreichend Zeit für dich und dein Motiv."
+  },
+  {
+   "q": "Deine Frage war nicht dabei?",
+   "a": "Dann schreib mir einfach über WhatsApp, Facebook oder Instagram."
+  }
+ ],
+ "studio": [],
+ "addr": "Externsteiner Straße 1\n32805 Horn-Bad Meinberg",
+ "hours": "Nur nach Vereinbarung\nAnfrage online oder per WhatsApp",
+ "phone": "0155 66573966"
+}
