@@ -148,7 +148,7 @@ footer{border-top:1px solid var(--line);padding:56px max(5vw,18px) 40px}
 .fl.gone .im>*{opacity:.3}.fl.gone .im::before{content:"vergeben";position:absolute;z-index:2;font:italic 400 30px "Cormorant Garamond",serif;color:var(--acc);transform:rotate(-12deg);border:1px solid var(--acc);padding:2px 16px;border-radius:99px}
 /* Kalender + Formular */
 .book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
-.cal{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px;position:sticky;top:96px}
+.cal{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px;position:relative}
 .calh{display:flex;justify-content:space-between;align-items:center}
 .calh h3{font-size:26px;text-transform:capitalize}
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:16px;text-align:center}
@@ -1003,7 +1003,7 @@ html.js .rv.on{opacity:1;transform:none}
 <script>
 {
 document.documentElement.classList.add('js');
-const BUILD='1796731923';
+const BUILD='1796732697';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PAYPAL='FeffysLinienwerk',OWNER='FeffysLinienwerk',REPO='FeffysLinienwerk.github.io',BR='main';
