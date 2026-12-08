@@ -538,9 +538,15 @@ html.on-start.scrolled .top{opacity:1;pointer-events:auto}
 .webbtn i{font-style:normal;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;transition:transform .3s}
 .webbtn:hover{border-color:#fff;background:rgba(255,255,255,.07)}.webbtn:hover i{transform:translateX(3px)}
 .hint.clash{display:none!important}
-.grid button.busy{color:#8a8782;cursor:not-allowed}
-.grid button.busy::before,.grid button.busy::after{content:"";position:absolute;left:22%;right:22%;top:50%;height:1px;margin:0;border-radius:1px;background:rgba(243,241,237,.45);animation:none;width:auto;bottom:auto}
-.grid button.busy::before{transform:rotate(45deg)}.grid button.busy::after{transform:rotate(-45deg)}
+.grid button.busy{cursor:not-allowed;border-radius:14px;color:transparent;border:1px solid rgba(255,255,255,.16);background:repeating-linear-gradient(135deg,rgba(255,255,255,.055) 0 1px,transparent 1px 6px),rgba(255,255,255,.02);overflow:hidden}
+.grid button.busy .bn{position:absolute;left:7px;top:4px;font-size:10.5px;line-height:1;color:rgba(243,241,237,.45);letter-spacing:.02em}
+.grid button.busy .ix{position:absolute;left:20%;top:20%;width:60%;height:60%;fill:#f3f1ed;filter:drop-shadow(0 0 6px rgba(255,255,255,.18))}
+.grid button.busy .ix path{transform-origin:20% 20%;transform:scale(0);animation:xink .5s cubic-bezier(.6,.1,.2,1) forwards;animation-delay:calc(var(--i,0)*14ms + .3s)}
+.grid button.busy .ix .s2{transform-origin:80% 20%;animation-delay:calc(var(--i,0)*14ms + .55s)}
+@keyframes xink{to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.grid button.busy .ix path{animation:none;transform:none}}
+.calkey .kf{display:inline-block;width:14px;height:14px;border-radius:4px;background:#f3f1ed;vertical-align:-2px;margin-right:6px}
+.calkey .kb{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid rgba(255,255,255,.25);background:repeating-linear-gradient(135deg,rgba(255,255,255,.12) 0 1px,transparent 1px 4px);vertical-align:-2px;margin-right:6px}
 .slot.busyc{border-style:dashed}
 .calkey{display:flex;gap:16px;justify-content:center;font-size:12.5px;color:var(--mute);margin:8px 0 0}.calkey i{font-style:normal;color:var(--ink);margin-right:5px}
 .setf{display:grid;gap:8px}.sgrp{border-top:1px solid var(--line);padding:18px 0 6px;display:grid;gap:10px}.sgrp:first-child{border-top:0;padding-top:0}
@@ -711,7 +717,7 @@ html.js .rv.on{opacity:1;transform:none}
     <div class="cal" id="calBox">
       <div class="calh"><button type="button" class="rnd" id="prev" aria-label="Vorheriger Monat">‹</button><h3 id="mon"></h3><button type="button" class="rnd" id="next" aria-label="Nächster Monat">›</button></div>
       <div class="grid" id="grid"></div>
-      <p class="calkey"><span><i>•</i>freie Zeiten</span><span><i>✕</i>belegt</span></p>
+      <p class="calkey"><span><i class="kf" aria-hidden="true"></i>freie Zeiten</span><span><i class="kb" aria-hidden="true"></i>belegt</span></p>
       <div class="slots" id="slots"></div>
       <button type="button" class="btn pri wide" id="avGo" hidden>Mit diesem Termin anfragen <span class="ar">→</span></button>
     </div>
@@ -997,7 +1003,7 @@ html.js .rv.on{opacity:1;transform:none}
 <script>
 {
 document.documentElement.classList.add('js');
-const BUILD='1796731820';
+const BUILD='1796731923';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PAYPAL='FeffysLinienwerk',OWNER='FeffysLinienwerk',REPO='FeffysLinienwerk.github.io',BR='main';
@@ -1006,6 +1012,7 @@ const SB_URL='https://eixresoktnoejcfoesxm.supabase.co',SB_KEY='sb_publishable_D
 const SBH={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'};
 let taken=new Set(),busy=new Set();
 const freeTimes=k=>busy.has(k)?[]:(slots[k]||[]).filter(t=>!taken.has(k+'|'+t));
+const IX='<svg class="ix" viewBox="0 0 24 24" aria-hidden="true"><path class="s1" d="M5.2 4.6C9.4 9 14 13.8 19.4 19.6c.2.3-.1.6-.4.4C13.4 14.6 8.6 9.6 4.6 5.4c-.3-.4.2-1 .6-.8z"/><path class="s2" d="M19 4.8c-4.6 4.4-9 9.2-13.6 14.6-.3.3 0 .7.4.5C10.6 15.4 15 10.6 19.6 5.4c.3-.4-.2-.9-.6-.6z"/></svg>';
 const isBusy=k=>k>=todayK&&(busy.has(k)||((slots[k]||[]).length>0&&!freeTimes(k).length));
 async function loadTaken(){try{const r=await fetch(SB_URL+'/rest/v1/rpc/taken_slots',{method:'POST',headers:SBH,body:'{}'});if(r.ok){taken=new Set((await r.json()).map(x=>x.day+'|'+x.tm));renderCal()}}catch(e){}}
 const DLAB={klein:'bis 3 Std.',halb:'ab 3 Std.',gross:'Großes Projekt'};
@@ -1136,7 +1143,7 @@ function renderCal(){
  const first=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate();
  let h=['Mo','Di','Mi','Do','Fr','Sa','So'].map(w=>`<span class="wd">${w}</span>`).join('')+'<span></span>'.repeat(first);
  for(let d=1;d<=days;d++){const k=fmt(new Date(Date.UTC(y,m,d)));const f=k>=todayK&&freeTimes(k).length;
-  const bz=!f&&isBusy(k);h+=`<button type="button" style="--i:${d}" ${f?`class="free${k===selDay?' sel':''}" data-d="${k}" aria-label="${d}. – freie Zeiten"`:bz?`class="busy" disabled aria-label="${d}. – belegt"`:'disabled'}>${d}</button>`}
+  const bz=!f&&isBusy(k);h+=`<button type="button" style="--i:${d}" ${f?`class="free${k===selDay?' sel':''}" data-d="${k}" aria-label="${d}. – freie Zeiten"`:bz?`class="busy" disabled aria-label="${d}. – belegt"`:'disabled'}>${bz?`<span class="bn">${d}</span>`+IX:d}</button>`}
  $('#grid').innerHTML=h;$('#grid').classList.toggle('nopop',!popCal);popCal=false;
  const any=futureDays().length;
  $('#slots').innerHTML=selDay&&freeTimes(selDay).length?freeTimes(selDay).map((t,i)=>`<button type="button" class="slot${t===selTime?' sel':''}" data-t="${esc(t)}" style="animation-delay:${i*.06}s">${esc(t)} Uhr</button>`).join(''):
