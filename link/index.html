@@ -538,6 +538,11 @@ html.on-start.scrolled .top{opacity:1;pointer-events:auto}
 .webbtn i{font-style:normal;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;transition:transform .3s}
 .webbtn:hover{border-color:#fff;background:rgba(255,255,255,.07)}.webbtn:hover i{transform:translateX(3px)}
 .hint.clash{display:none!important}
+.grid button.busy{color:#8a8782;cursor:not-allowed}
+.grid button.busy::before,.grid button.busy::after{content:"";position:absolute;left:22%;right:22%;top:50%;height:1px;margin:0;border-radius:1px;background:rgba(243,241,237,.45);animation:none;width:auto;bottom:auto}
+.grid button.busy::before{transform:rotate(45deg)}.grid button.busy::after{transform:rotate(-45deg)}
+.slot.busyc{border-style:dashed}
+.calkey{display:flex;gap:16px;justify-content:center;font-size:12.5px;color:var(--mute);margin:8px 0 0}.calkey i{font-style:normal;color:var(--ink);margin-right:5px}
 .setf{display:grid;gap:8px}.sgrp{border-top:1px solid var(--line);padding:18px 0 6px;display:grid;gap:10px}.sgrp:first-child{border-top:0;padding-top:0}
 .sgrp h4{margin:0;font:500 13px Jost,sans-serif;letter-spacing:.08em;color:var(--mute)}
 .fld textarea.big{min-height:260px;font-size:14px;line-height:1.5}
@@ -706,6 +711,7 @@ html.js .rv.on{opacity:1;transform:none}
     <div class="cal" id="calBox">
       <div class="calh"><button type="button" class="rnd" id="prev" aria-label="Vorheriger Monat">‹</button><h3 id="mon"></h3><button type="button" class="rnd" id="next" aria-label="Nächster Monat">›</button></div>
       <div class="grid" id="grid"></div>
+      <p class="calkey"><span><i>•</i>freie Zeiten</span><span><i>✕</i>belegt</span></p>
       <div class="slots" id="slots"></div>
       <button type="button" class="btn pri wide" id="avGo" hidden>Mit diesem Termin anfragen <span class="ar">→</span></button>
     </div>
@@ -917,7 +923,11 @@ html.js .rv.on{opacity:1;transform:none}
       <div class="box"><h3>Freie Termine</h3>
         <form id="slotForm"><div class="two"><div class="fld"><label for="s-tag">Tag</label><input type="date" id="s-tag"></div><div class="fld"><label for="s-zeit">Uhrzeit</label><input type="time" id="s-zeit" value="11:00"></div></div>
         <button class="btn sm pri" type="submit">Freigeben</button></form>
-        <div id="admSlots" class="slots"></div><p class="note">Antippen entfernt einen Termin.</p></div>
+        <div id="admSlots" class="slots"></div><p class="note">Antippen entfernt einen Termin.</p>
+        <h4 style="margin:22px 0 8px;font:500 12px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)">Belegte Tage (privat, Urlaub, ausgebucht)</h4>
+        <form id="busyForm"><div class="two"><div class="fld"><label for="b-von">Von</label><input type="date" id="b-von"></div><div class="fld"><label for="b-bis">Bis (optional)</label><input type="date" id="b-bis"></div></div>
+        <button class="btn sm pri" type="submit">Als belegt markieren</button></form>
+        <div id="admBusy" class="slots"></div><p class="note">Diese Tage erscheinen im Kalender mit ✕. Antippen gibt einen Tag wieder frei. Kunden sehen nur „belegt“, nie den Grund.</p></div>
       <div class="box"><h3>Meine Arbeiten</h3>
         <form id="wkForm"><label class="drop"><span class="th">＋</span><span id="wkName" style="color:var(--ink)">Fotos wählen (mehrere möglich)</span><input type="file" id="w-img" accept="image/*" multiple></label><button class="btn sm pri" type="submit">Hochladen</button></form>
         <div class="row" style="justify-content:space-between;margin-top:16px"><span class="note">Gedrückt halten und ziehen zum Sortieren</span><button type="button" class="btn sm" id="wSelToggle">Auswählen</button></div>
@@ -987,15 +997,16 @@ html.js .rv.on{opacity:1;transform:none}
 <script>
 {
 document.documentElement.classList.add('js');
-const BUILD='1795906889';
+const BUILD='1796731820';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PAYPAL='FeffysLinienwerk',OWNER='FeffysLinienwerk',REPO='FeffysLinienwerk.github.io',BR='main';
 const DEP={klein:50,halb:100,gross:null};
 const SB_URL='https://eixresoktnoejcfoesxm.supabase.co',SB_KEY='sb_publishable_DHBN6kmIzmM-WpFKLHESPw_JPCGXNJn';
 const SBH={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'};
-let taken=new Set();
-const freeTimes=k=>(slots[k]||[]).filter(t=>!taken.has(k+'|'+t));
+let taken=new Set(),busy=new Set();
+const freeTimes=k=>busy.has(k)?[]:(slots[k]||[]).filter(t=>!taken.has(k+'|'+t));
+const isBusy=k=>k>=todayK&&(busy.has(k)||((slots[k]||[]).length>0&&!freeTimes(k).length));
 async function loadTaken(){try{const r=await fetch(SB_URL+'/rest/v1/rpc/taken_slots',{method:'POST',headers:SBH,body:'{}'});if(r.ok){taken=new Set((await r.json()).map(x=>x.day+'|'+x.tm));renderCal()}}catch(e){}}
 const DLAB={klein:'bis 3 Std.',halb:'ab 3 Std.',gross:'Großes Projekt'};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1012,8 +1023,8 @@ const fresh={};
 const imgSrc=p=>fresh[p]||(/^img\/[\w\/.-]+$/.test(p||'')?'/'+p:'');
 async function loadJSON(p,def){try{const r=await fetch('/'+p+'?v='+Date.now(),{cache:'no-store'});return r.ok?await r.json():def}catch(e){return def}}
 async function loadAll(){
- const [w,f,s,cfg]=await Promise.all([loadJSON('data/arbeiten.json',[]),loadJSON('data/wannados.json',[]),loadJSON('data/termine.json',{}),loadJSON('data/settings.json',{})]);
- works=Array.isArray(w)?w:[];flash=Array.isArray(f)?f:[];slots=s&&typeof s==='object'?s:{};mergeS(cfg);applySettings();
+ const [w,f,s,cfg,bz]=await Promise.all([loadJSON('data/arbeiten.json',[]),loadJSON('data/wannados.json',[]),loadJSON('data/termine.json',{}),loadJSON('data/settings.json',{}),loadJSON('data/belegt.json',[])]);
+ busy=new Set(Array.isArray(bz)?bz.filter(x=>/^\d{4}-\d\d-\d\d$/.test(x)):[]);works=Array.isArray(w)?w:[];flash=Array.isArray(f)?f:[];slots=s&&typeof s==='object'?s:{};mergeS(cfg);applySettings();
  const fd=futureDays()[0];if(fd){const d=new Date(fd+'T12:00');mon=new Date(d.getFullYear(),d.getMonth(),1)}
  renderAll();}
 function mergeS(c){c=c&&typeof c==='object'?c:{};S={...JSON.parse(JSON.stringify(DEF)),...c,gReviews:Array.isArray(c.gReviews)?c.gReviews:[],dep:{...DEF.dep,...(c.dep||{})},legal:{...(c.legal||{})},infos:Array.isArray(c.infos)?c.infos:JSON.parse(JSON.stringify(DEF.infos))}}
@@ -1125,7 +1136,7 @@ function renderCal(){
  const first=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate();
  let h=['Mo','Di','Mi','Do','Fr','Sa','So'].map(w=>`<span class="wd">${w}</span>`).join('')+'<span></span>'.repeat(first);
  for(let d=1;d<=days;d++){const k=fmt(new Date(Date.UTC(y,m,d)));const f=k>=todayK&&freeTimes(k).length;
-  h+=`<button type="button" style="--i:${d}" ${f?`class="free${k===selDay?' sel':''}" data-d="${k}" aria-label="${d}. – freie Zeiten"`:'disabled'}>${d}</button>`}
+  const bz=!f&&isBusy(k);h+=`<button type="button" style="--i:${d}" ${f?`class="free${k===selDay?' sel':''}" data-d="${k}" aria-label="${d}. – freie Zeiten"`:bz?`class="busy" disabled aria-label="${d}. – belegt"`:'disabled'}>${d}</button>`}
  $('#grid').innerHTML=h;$('#grid').classList.toggle('nopop',!popCal);popCal=false;
  const any=futureDays().length;
  $('#slots').innerHTML=selDay&&freeTimes(selDay).length?freeTimes(selDay).map((t,i)=>`<button type="button" class="slot${t===selTime?' sel':''}" data-t="${esc(t)}" style="animation-delay:${i*.06}s">${esc(t)} Uhr</button>`).join(''):
@@ -1236,7 +1247,7 @@ async function adminLogin(){
  if(dirty()){pubUI();return}
  st('Lade Daten …');
  try{const r=await api('');if(!r.permissions||!r.permissions.push)throw Object.assign(new Error('Der Schlüssel darf nicht schreiben (Contents: Read and write fehlt).'),{status:403});
-  const [w,f,s,cfg]=await Promise.all([readAPI('data/arbeiten.json',[]),readAPI('data/wannados.json',[]),readAPI('data/termine.json',{}),readAPI('data/settings.json',{})]);works=w;flash=f;slots=s;mergeS(cfg);applySettings();fillSet();loadRQ();renderAll();st('Angemeldet ✓');}
+  const [w,f,s,cfg,bz]=await Promise.all([readAPI('data/arbeiten.json',[]),readAPI('data/wannados.json',[]),readAPI('data/termine.json',{}),readAPI('data/settings.json',{}),readAPI('data/belegt.json',[])]);works=w;flash=f;slots=s;busy=new Set(Array.isArray(bz)?bz:[]);mergeS(cfg);applySettings();fillSet();loadRQ();renderAll();st('Angemeldet ✓');}
  catch(e){st('');$('#tokErr').textContent=e.status===401?'Der Schlüssel stimmt nicht oder ist abgelaufen.':e.message;logout(false)}}
 function logout(clear=true){TOKEN=null;try{localStorage.removeItem('fl_tok')}catch(e){}$('#admLogin').hidden=false;$('#admArea').hidden=true;if(clear)$('#tokErr').textContent='';}
 $('#tokForm').addEventListener('submit',e=>{e.preventDefault();const t=$('#tok').value.trim();if(!t)return;TOKEN=t;try{localStorage.setItem('fl_tok',t)}catch(e){}$('#tok').value='';$('#tokErr').textContent='';adminLogin();});
@@ -1246,10 +1257,16 @@ const confirmBar=()=>true;
 function renderAdmin(){if(!$('#admSlots'))return;
  const ks=Object.keys(slots).filter(k=>k>=todayK).sort();
  $('#admSlots').innerHTML=ks.flatMap(k=>(slots[k]||[]).map(t=>`<button type="button" class="slot" data-k="${esc(k)}" data-t="${esc(t)}" aria-label="Termin entfernen">${dDE(k)} · ${esc(t)}${(()=>{const q=RQ.find(x=>x.day===k&&x.tm===t&&['neu','bestaetigt','bezahlt'].includes(x.status));return q?' · '+esc(q.first_name):''})()} ✕</button>`)).join('')||'<span class="note">Noch keine freien Termine eingetragen.</span>';
+ if($('#admBusy')){const bk=[...busy].filter(k=>k>=todayK).sort();$('#admBusy').innerHTML=bk.map(k=>`<button type="button" class="slot busyc" data-bk="${esc(k)}" aria-label="Wieder freigeben">✕ ${dDE(k)}</button>`).join('')||'<span class="note">Keine belegten Tage eingetragen.</span>'}
  renderWorksAdm();
  $('#admFlash').innerHTML=flash.map((f,i)=>`<div class="arow"><img src="${esc(imgSrc(f.src))}" alt=""><div><b>${esc(f.t)}</b><br><span class="note">${esc(f.cm)} cm · ${esc(f.p)} € · ${DLAB[f.d]}${f.gone?' · vergeben':''}</span></div><button type="button" class="btn sm" data-fedit="${i}">Bearbeiten</button><div class="seg" role="group" aria-label="Status"><button type="button" data-fset="${i}" data-v="0" aria-pressed="${!f.gone}">Frei</button><button type="button" data-fset="${i}" data-v="1" aria-pressed="${!!f.gone}">Vergeben</button></div><button type="button" class="btn sm" data-fdel="${i}">Löschen</button></div>`).join('')||'<span class="note">Noch keine Wannados.</span>';}
 $('#slotForm').addEventListener('submit',e=>{e.preventDefault();const k=$('#s-tag').value,t=$('#s-zeit').value;if(!k||!t)return;if(k<todayK){st('Der Tag liegt in der Vergangenheit.');return}
  run('Speichere Termin',async()=>{const a=slots[k]=slots[k]||[];if(!a.includes(t)){a.push(t);a.sort()}for(const x of Object.keys(slots))if(x<todayK||!slots[x].length)delete slots[x];await saveJSON('data/termine.json',slots,'Termin '+k+' '+t)});});
+function saveBusy(msg){for(const k of [...busy])if(k<todayK)busy.delete(k);return saveJSON('data/belegt.json',[...busy].sort(),msg)}
+$('#busyForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#b-von').value,b=$('#b-bis').value||v;if(!v)return;if(b<v){st('„Bis“ liegt vor „Von“.');return}
+ const ds=[];for(let d=new Date(v+'T12:00:00Z');fmt(d)<=b&&ds.length<370;d.setUTCDate(d.getUTCDate()+1))ds.push(fmt(d));
+ run(ds.length>1?`Markiere ${ds.length} Tage als belegt`:'Markiere Tag als belegt',async()=>{ds.filter(k=>k>=todayK).forEach(k=>busy.add(k));await saveBusy('Belegt '+v+(b!==v?' bis '+b:''));e.target.reset()})});
+$('#admBusy').addEventListener('click',e=>{const x=e.target.closest('[data-bk]');if(!x)return;const k=x.dataset.bk;run('Gebe Tag wieder frei',async()=>{busy.delete(k);await saveBusy('Frei '+k)})});
 $('#admSlots').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k,t=b.dataset.t;
  run('Entferne Termin',async()=>{slots[k]=(slots[k]||[]).filter(x=>x!==t);if(!slots[k].length)delete slots[k];await saveJSON('data/termine.json',slots,'Termin entfernt '+k+' '+t)});});
 $('#wkForm').addEventListener('submit',e=>{e.preventDefault();const fs=[...$('#w-img').files];if(!fs.length)return;
