@@ -1,23 +1,5 @@
 [
  {
-  "id": 1795955340731,
-  "t": "Teufel/Engel",
-  "cm": "20",
-  "p": 300,
-  "d": "klein",
-  "src": "img/wannados/1795955340731.jpg",
-  "gone": false
- },
- {
-  "id": 1795942276320,
-  "t": "Schmetterling",
-  "cm": "15-17 cm",
-  "p": 300,
-  "d": "klein",
-  "src": "img/wannados/1795942276320.jpg",
-  "gone": false
- },
- {
   "id": 1795942092193,
   "t": "Engel",
   "cm": "25-30",
